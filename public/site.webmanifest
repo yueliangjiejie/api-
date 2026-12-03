@@ -1,0 +1,16 @@
+{
+  "name": "API 聚合网站",
+  "short_name": "API 聚合网站",
+  "description": "选一个模型，填每月用量，一屏看到各聚合站按公开单价算出的月账单与差额；每条价格带出处与核对日期，没核对的不给数字。",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#1a1613",
+  "theme_color": "#1a1613",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

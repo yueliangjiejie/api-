@@ -1,0 +1,21 @@
+{
+  "available": [
+    "/images/date-stamp.png",
+    "/images/example-sum.jpg",
+    "/images/hero-bill.png",
+    "/images/invoice-papers.jpg",
+    "/images/price-sheet.jpg",
+    "/images/vision-manifest.json",
+    "/images/writing-letter.jpg",
+    "/images/entities/rs-gemini-3-8-flash.svg",
+    "/images/entities/cr-gemini-3-8-flash.svg",
+    "/images/entities/apimart-gemini-3-8-flash.svg",
+    "/images/entities/apimart-gpt-image-2-ext-1k.svg",
+    "/images/entities/billing-method.svg",
+    "/images/entities/where-it-runs.svg",
+    "/images/entities/cloud-quota.svg",
+    "/images/entities/quota-reset.svg",
+    "/images/entities/who-it-suits.svg"
+  ],
+  "missing": []
+}

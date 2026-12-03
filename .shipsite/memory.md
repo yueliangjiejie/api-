@@ -1,0 +1,26 @@
+# Site memory
+
+<!-- site-memory/1 -->
+
+What this site's agents (the engineer, its repairs, the designer and the maker) decided and learned, so a mistake fixed once stays fixed.
+Every build, repair and design run reads it first. It is your file: edit, add or delete any line, and add sections of your own.
+One line per entry: `- date · what — why: reason (from where)`.
+An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
+
+## Owner decisions
+_(none yet)_
+
+## Never do
+- 2026-12-02 · 压深青绿 #17715F 只许用在票据纸上；墨褐案面 #26211B 上的正文链接一律用强调色 #2FB39B（对案面 6.1:1）。两个颜色不要在同一个上下文里混用。 — why: 草稿曾把 #17715F 设为全局链接色，压在 #26211B 上只有 2.7:1，内页正文里的站内链接会读不清；已在 design_system.variant_defaults.link 与 visual_recipe.css 分开指定并按纸面/案面分工。 (from run_ef5004c8-047-design)
+- 2026-12-02 · 首页首屏不许预置任何示例结果：token 数填进去才出账单，示例只放在下面 example 段。 — why: 平台规则「访客输入前结果区不摆做好的示例结果」与冻结文案 tool 段（先填两个数）一致；PRD 里「默认预填示例用量并直接出结果」的写法与它冲突，以后者为准。 (from run_ef5004c8-047-design)
+
+## Product decisions
+- 2026-12-03 · 中文站的标题走系统宋体（Songti SC / 思源宋体 / Noto Serif CJK / STSong），正文走系统黑体（PingFang SC / 思源黑体 / 微软雅黑），不把 Noto Serif SC / Noto Sans SC 写进 design_system 的字体栈。 — why: 本工作区近期站点已把 Noto Serif SC 用烂（撞 6 次）、Noto Sans SC 3 次；系统宋黑在没有网络字体时也能在 macOS / Windows / Android 上落成宋体或思源，标题的书卷感和正文的清晰度都保得住。 (from run_200ecd95-aaa-design)
+- 2026-12-02 · 免费比价在访客浏览器里按随页面打包的单价算完，付费只卖云端核价（专业版 $6/月 150 次、年付 $60、7 天包 $3 含 20 次）；免费结果完整、可存图、不加遮挡，绝不做免费云端试算。 — why: 站长指令「保留收费，换实现方式」，PRD 2.5 把免费那一半整体搬进浏览器，收费位置从展示位换到核价。 (from run_ef5004c8-047-design)
+
+## Open issues
+_(none yet)_
+
+## Lessons
+- 2026-12-03 · 首页对账台的差额画法：所有已核对站共用同一 0→最高价刻度，最短那行填满核对青，最贵那行在同长处接一截实心墨写着差额；未核对的站整行灰字、横条留空、不给数字。 — why: 这是本站唯一别人没有的读图方式（一眼看出贵出来的那一截），改版时不要退化成三张并列价格卡或纯数字表格。 (from run_200ecd95-aaa-design)
+- 2026-12-02 · visual_recipe.css 是整份字符串字段，改它必须整份重发；每轮收尾前用 read_design("visual_recipe") 读回核对，别凭上一轮的交接说明当已改。 — why: 第 3 轮交接说全局链接色与 13px 下限已改，读回发现存储的还是旧版（a{color:var(--accent-ink)} 压在 #26211B 上只有 2.7:1，ladder-head/site-model/tag-cheap/stamp 仍是 12–12.5px，金额 20px 而非 26px）；第 4 轮整份重写后才与 design_system 一致。 (from run_ef5004c8-047-design)
