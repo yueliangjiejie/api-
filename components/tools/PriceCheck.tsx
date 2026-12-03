@@ -25,7 +25,7 @@ const OPTIONS = [
 export function PriceCheck({ strings }: { strings: UiStrings }) {
   const t = strings.check;
   const [site, setSite] = useState("relayswitch");
-  const [state, setState] = useState<"idle" | "working" | "done" | "error">("idle");
+  const [state, setState] = useState<"idle" | "working" | "done" | "error" | "unavailable">("idle");
   const [result, setResult] = useState<CheckResult | null>(null);
   const [message, setMessage] = useState("");
 
@@ -40,6 +40,11 @@ export function PriceCheck({ strings }: { strings: UiStrings }) {
         body: JSON.stringify({ site }),
       });
       const data = (await response.json().catch(() => ({}))) as CheckResult & { message?: string; error?: string };
+      if ((data as any).notConnected || (data as any).ok === false) {
+        setState("unavailable");
+        setMessage(data.message || t.errorGeneric);
+        return;
+      }
       if (!response.ok) {
         setState("error");
         setMessage(data.message || t.errorGeneric);
@@ -81,6 +86,11 @@ export function PriceCheck({ strings }: { strings: UiStrings }) {
               <span className="progress__fill" />
             </span>
           </div>
+        ) : null}
+        {state === "unavailable" ? (
+          <p className="check-note" role="status">
+            {message}
+          </p>
         ) : null}
         {state === "error" ? (
           <p className="check-error" role="status">

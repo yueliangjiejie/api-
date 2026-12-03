@@ -363,7 +363,7 @@ async function handlePriceCheck(request, env) {
   if (!site) return jsonResponse({ error: "missing_site" }, 400);
   const apiKey = env.LLM_API_KEY;
   if (!apiKey) {
-    return jsonResponse({ error: "api_key_missing", message: "云端核价还没有开通：要先购买专业版，并由站长接入模型服务之后才可用。" }, 503);
+    return jsonResponse({ ok: false, notConnected: true, error: "api_key_missing", message: "云端核价还没有开通：要先购买专业版，并由站长接入模型服务之后才可用。" }, 200);
   }
   const model = env.LLM_MODEL || "gemini-2.5-flash";
   const baseUrl = env.LLM_BASE_URL || "https://generativelanguage.googleapis.com/v1beta";

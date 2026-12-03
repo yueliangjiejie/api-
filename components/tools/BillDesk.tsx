@@ -66,6 +66,7 @@ export function BillDesk({ strings }: Props) {
       id="tool"
       aria-labelledby="bill-title"
       data-capability="cross-site-token-bill"
+      data-also="output-unit-bill multi-month-total"
       data-capabilities="cross-site-token-bill multi-month-total"
       data-operation="tool-spec"
       data-state={error ? "error" : bill ? "success" : "idle"}
