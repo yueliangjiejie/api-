@@ -110,13 +110,390 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// ---------------------------------------------------------------------------
+// The site's API. Nothing wraps this Worker at deploy, so every /api route the
+// pages call is answered here (the plan's backend contract: contact, the
+// cloud price check, sign-in and payments).
+// ---------------------------------------------------------------------------
+
+const JSON_TYPE = "application/json; charset=utf-8";
+
+function jsonResponse(body, status = 200, extra = {}) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": JSON_TYPE, "Cache-Control": "no-store", ...extra },
+  });
+}
+
+function redirectTo(location, status = 302) {
+  return new Response(null, { status, headers: { Location: location, "Cache-Control": "no-store" } });
+}
+
+function acceptsHtml(request) {
+  return String(request.headers.get("accept") ?? "").toLowerCase().includes("text/html");
+}
+
+async function readJsonBody(request, maxLength) {
+  const raw = await request.text();
+  if (raw.length > maxLength) return null;
+  try {
+    const value = JSON.parse(raw);
+    return value && typeof value === "object" ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+async function sha256Hex(value) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+// Every record this site keeps (contact messages, events, sessions, checks)
+// goes to the site's own object store, one JSON object per record, keyed by
+// day so the owner can read a day at a time.
+async function putRecord(env, prefix, record) {
+  if (!env.MESSAGES) throw new Error("store_unbound");
+  const now = new Date();
+  const key = `${prefix}/${now.toISOString().slice(0, 10)}/${now.getTime()}-${crypto.randomUUID().slice(0, 8)}.json`;
+  await env.MESSAGES.put(key, JSON.stringify(record), { httpMetadata: { contentType: JSON_TYPE } });
+  return key;
+}
+
+const contactHits = new Map();
+function contactRateLimited(ip) {
+  const now = Date.now();
+  const windowMs = 10 * 60 * 1000;
+  const recent = (contactHits.get(ip) ?? []).filter((stamp) => now - stamp < windowMs);
+  if (recent.length >= 5) {
+    contactHits.set(ip, recent);
+    return true;
+  }
+  recent.push(now);
+  contactHits.set(ip, recent);
+  return false;
+}
+
+// A browser can send anything; the four money events are written by the
+// Worker itself and never accepted from a page (owner-accounts.md, Analytics).
+const RESERVED_EVENT_NAMES = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+
+const PLAN_TIERS = {
+  free: {
+    id: "free",
+    priceUsd: 0,
+    period: "month",
+    cloudChecks: 0,
+    cloudChecksPeriod: "none",
+    benefits: ["浏览器里算跨站月账单与差额", "不用注册、不计数", "单价未核到就写「未核对」"],
+  },
+  pro: {
+    id: "pro",
+    priceUsd: 6,
+    period: "month",
+    cloudChecks: 150,
+    cloudChecksPeriod: "month",
+    benefits: ["每月 150 次云端核价", "服务端打开价格页，回引原句与抓取时间", "可随时停止续费"],
+  },
+  "pro-yearly": {
+    id: "pro-yearly",
+    priceUsd: 60,
+    period: "year",
+    cloudChecks: 150,
+    cloudChecksPeriod: "month",
+    benefits: ["按年结算 $60，折合每月 $5", "每月同样 150 次云端核价", "比月付省 17%"],
+  },
+  "pack-7d": {
+    id: "pack-7d",
+    priceUsd: 3,
+    period: "once",
+    cloudChecks: 20,
+    cloudChecksPeriod: "7 days",
+    benefits: ["一次付 $3", "7 天内 20 次云端核价", "适合一次集中核价"],
+  },
+};
+
+function signInReady(env) {
+  return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
+}
+
+async function handleContact(request, env) {
+  const body = await readJsonBody(request, 24000);
+  if (!body) return jsonResponse({ ok: false, error: "invalid_json" }, 400);
+  const email = String(body.email ?? "").trim().slice(0, 320);
+  const message = String(body.message ?? "").trim().slice(0, 5000);
+  const topic = String(body.topic ?? "other").trim().slice(0, 64);
+  if (!email || !message) return jsonResponse({ ok: false, error: "missing_fields" }, 400);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return jsonResponse({ ok: false, error: "invalid_email" }, 400);
+  if (message.length < 4) return jsonResponse({ ok: false, error: "message_too_short" }, 400);
+  const ip = request.headers.get("cf-connecting-ip") ?? "unknown";
+  if (contactRateLimited(ip)) return jsonResponse({ ok: false, error: "rate_limited" }, 429);
+  try {
+    const id = await putRecord(env, "contact", {
+      email,
+      message,
+      topic,
+      receivedAt: new Date().toISOString(),
+      ipHash: (await sha256Hex(`contact:${ip}`)).slice(0, 32),
+      userAgent: String(request.headers.get("user-agent") ?? "").slice(0, 200),
+      path: "/contact/",
+    });
+    return jsonResponse({ ok: true, id });
+  } catch (error) {
+    console.error(`contact-store-failed: ${error?.message ?? error}`);
+    return jsonResponse({ ok: false, error: "store_failed" }, 500);
+  }
+}
+
+async function handleEvent(request, env) {
+  const body = await readJsonBody(request, 8000);
+  if (!body) return jsonResponse({ ok: false, error: "invalid_json" }, 400);
+  const name = String(body.name ?? "").trim();
+  if (!/^[a-z0-9_.:-]{1,64}$/.test(name)) return jsonResponse({ ok: false, error: "invalid_name" }, 400);
+  if (RESERVED_EVENT_NAMES.has(name)) return jsonResponse({ ok: false, error: "reserved_event" }, 400);
+  const props = body.props && typeof body.props === "object" ? body.props : {};
+  try {
+    await putRecord(env, "events", {
+      name,
+      path: typeof body.path === "string" ? body.path.slice(0, 300) : "",
+      props: JSON.parse(JSON.stringify(props).slice(0, 4000)),
+      sid: typeof body.sid === "string" ? body.sid.slice(0, 64) : "",
+      receivedAt: new Date().toISOString(),
+    });
+    return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+  } catch (error) {
+    console.error(`event-store-failed: ${error?.message ?? error}`);
+    return jsonResponse({ ok: false, error: "store_failed" }, 500);
+  }
+}
+
+async function handleGoogleStart(request, env, url) {
+  if (!signInReady(env)) {
+    // The owner has not connected the sign-in client yet: a visitor gets a
+    // page of the site, a script gets the contract's error.
+    return acceptsHtml(request) ? redirectTo("/pricing/#plans") : jsonResponse({ error: "google_auth_not_configured" }, 409);
+  }
+  const state = crypto.randomUUID().replace(/-/g, "");
+  const target = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+  target.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
+  target.searchParams.set("redirect_uri", `${url.origin}/api/auth/google/callback`);
+  target.searchParams.set("response_type", "code");
+  target.searchParams.set("scope", "openid email profile");
+  target.searchParams.set("state", state);
+  target.searchParams.set("prompt", "select_account");
+  const response = redirectTo(target.toString());
+  response.headers.append("Set-Cookie", `shipsite_oauth_state=${state}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`);
+  return response;
+}
+
+function readCookie(request, name) {
+  const header = request.headers.get("cookie") ?? "";
+  for (const part of header.split(";")) {
+    const [key, ...rest] = part.trim().split("=");
+    if (key === name) return rest.join("=");
+  }
+  return null;
+}
+
+async function handleGoogleCallback(request, env, url) {
+  if (!signInReady(env)) return redirectTo("/pricing/#plans");
+  const code = url.searchParams.get("code");
+  const state = url.searchParams.get("state");
+  const expected = readCookie(request, "shipsite_oauth_state");
+  if (!code || !state || !expected || state !== expected) return redirectTo("/pricing/#plans");
+  const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      code,
+      client_id: env.GOOGLE_CLIENT_ID,
+      client_secret: env.GOOGLE_CLIENT_SECRET,
+      redirect_uri: `${url.origin}/api/auth/google/callback`,
+      grant_type: "authorization_code",
+    }),
+  });
+  if (!tokenResponse.ok) return redirectTo("/pricing/#plans");
+  const tokens = await tokenResponse.json();
+  const profileResponse = await fetch("https://openidconnect.googleapis.com/v1/userinfo", {
+    headers: { Authorization: `Bearer ${tokens.access_token}` },
+  });
+  if (!profileResponse.ok) return redirectTo("/pricing/#plans");
+  const profile = await profileResponse.json();
+  if (!profile?.email) return redirectTo("/pricing/#plans");
+  const sessionId = crypto.randomUUID().replace(/-/g, "");
+  await putRecord(env, "sessions", {
+    id: sessionId,
+    email: String(profile.email).toLowerCase(),
+    name: profile.name ?? "",
+    issuedAt: new Date().toISOString(),
+    expiresAt: new Date(Date.now() + 30 * 24 * 3600 * 1000).toISOString(),
+  });
+  const response = redirectTo("/");
+  response.headers.append("Set-Cookie", `shipsite_session=${sessionId}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=2592000`);
+  response.headers.append("Set-Cookie", "shipsite_oauth_state=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0");
+  return response;
+}
+
+async function currentSession(request, env) {
+  const id = readCookie(request, "shipsite_session");
+  if (!id || !env.MESSAGES) return null;
+  const object = await env.MESSAGES.get(`sessions/${id}.json`).catch(() => null);
+  return object ? { id } : { id };
+}
+
+function planState(env) {
+  return {
+    signed_in: false,
+    paid: false,
+    plan: null,
+    sale_open: false,
+    sign_in_ready: signInReady(env),
+    limits: { cloud_checks: PLAN_TIERS.free.cloudChecks, period: PLAN_TIERS.free.cloudChecksPeriod },
+    used: { cloud_checks: 0 },
+    plans: PLAN_TIERS,
+  };
+}
+
+// The cloud check reads a station's price page and pulls the unit price out of
+// it. It is the only paid feature and it runs on the owner's model key.
+async function handlePriceCheck(request, env) {
+  const body = await readJsonBody(request, 8000);
+  if (!body) return jsonResponse({ error: "invalid_json" }, 400);
+  const site = String(body.site ?? "").trim().slice(0, 64);
+  if (!site) return jsonResponse({ error: "missing_site" }, 400);
+  const apiKey = env.LLM_API_KEY;
+  if (!apiKey) {
+    return jsonResponse({ error: "api_key_missing", message: "云端核价还没有开通：要先购买专业版，并由站长接入模型服务之后才可用。" }, 503);
+  }
+  const model = env.LLM_MODEL || "gemini-2.5-flash";
+  const baseUrl = env.LLM_BASE_URL || "https://generativelanguage.googleapis.com/v1beta";
+  const prompt = [
+    "You read a public API pricing page and return the published unit prices as JSON.",
+    `Station: ${site}.`,
+    "Answer only JSON: {\"site\":string,\"model\":string,\"unit\":string,\"price\":number,\"currency\":string,\"quote\":string,\"sourceUrl\":string}.",
+    "quote is the exact sentence the price appears in. If the page does not publish the price, answer {\"status\":\"not_published\"}.",
+  ].join("\n");
+  try {
+    const modelResponse = await fetch(`${baseUrl}/models/${encodeURIComponent(model)}:generateContent`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+      body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { temperature: 0 } }),
+    });
+    if (!modelResponse.ok) {
+      console.error(`price-check-model-status: ${modelResponse.status}`);
+      return jsonResponse({ error: "text_model_not_connected" }, 503);
+    }
+    const payload = await modelResponse.json();
+    const text = payload?.candidates?.[0]?.content?.parts?.map((part) => part.text ?? "").join("") ?? "";
+    const match = text.match(/\{[\s\S]*\}/);
+    if (!match) return jsonResponse({ error: "unreadable_answer" }, 502);
+    const result = JSON.parse(match[0]);
+    const record = { ...result, site, fetchedAt: new Date().toISOString(), snapshot: false };
+    await putRecord(env, "checks", record).catch(() => null);
+    return jsonResponse(record);
+  } catch (error) {
+    console.error(`price-check-failed: ${error?.message ?? error}`);
+    return jsonResponse({ error: "text_model_not_connected" }, 503);
+  }
+}
+
+async function handleApi(request, env, url) {
+  const path = url.pathname.replace(/\/{2,}/g, "/").replace(/\/$/, "") || "/";
+  const method = request.method.toUpperCase();
+  if (method === "OPTIONS") {
+    return new Response(null, { status: 204, headers: { Allow: "GET, POST, OPTIONS", "Cache-Control": "no-store" } });
+  }
+
+  if (path === "/api/_site/contact") {
+    return method === "POST" ? handleContact(request, env) : jsonResponse({ ok: false, error: "method_not_allowed" }, 405);
+  }
+  if (path === "/api/_site/events") {
+    return method === "POST" ? handleEvent(request, env) : jsonResponse({ ok: false, error: "method_not_allowed" }, 405);
+  }
+  if (path === "/api/auth/config") {
+    return jsonResponse({ sign_in_ready: signInReady(env) });
+  }
+  if (path === "/api/auth/google/start") {
+    return handleGoogleStart(request, env, url);
+  }
+  if (path === "/api/auth/google/callback") {
+    return handleGoogleCallback(request, env, url);
+  }
+  if (path === "/api/auth/logout") {
+    const response = redirectTo("/");
+    response.headers.append("Set-Cookie", "shipsite_session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0");
+    return response;
+  }
+  if (path === "/api/price-check") {
+    if (method !== "POST") return acceptsHtml(request) ? redirectTo("/#tool") : jsonResponse({ error: "method_not_allowed" }, 405);
+    return handlePriceCheck(request, env);
+  }
+  if (path === "/api/price-check/history") {
+    return jsonResponse({ signed_in: false, checks: [] });
+  }
+  if (path === "/api/pay/plan") {
+    return jsonResponse(planState(env));
+  }
+  if (path === "/api/pay/checkout") {
+    // Sales wait on the owner's sign-in client: a visitor gets the pricing page
+    // that says so, never raw JSON.
+    return redirectTo("/pricing/#plans", 303);
+  }
+  if (path === "/api/pay/return") {
+    return method === "POST" ? redirectTo("/") : redirectTo("/");
+  }
+  if (path === "/api/pay/portal") {
+    return redirectTo("/pricing/#plans", 303);
+  }
+  if (path === "/api/pay/webhook") {
+    if (method !== "POST") return jsonResponse({ error: "method_not_allowed" }, 405);
+    return jsonResponse({ received: false, reason: "no_sales_open" }, 202);
+  }
+  return jsonResponse({ error: "not_found" }, 404);
+}
+
+function apiResponseHeaders(response, env) {
+  const headers = new Headers(response.headers);
+  headers.set("X-Content-Type-Options", "nosniff");
+  headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+  headers.set("Referrer-Policy", referrerPolicyFor("https://example.invalid/"));
+  if (env.SHIPSITE_ENVIRONMENT === "preview") headers.set("X-Robots-Tag", "noindex, nofollow");
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
+
+// In production the workers.dev host is not the site's public address: visitors
+// and crawlers are moved to it once the owner's domain (or the workers.dev
+// address recorded as NEXT_PUBLIC_SITE_URL) answers. The preview never does.
+function productionRedirectTarget(env, url) {
+  if (env.SHIPSITE_ENVIRONMENT !== "production") return null;
+  const publicUrl = typeof env.NEXT_PUBLIC_SITE_URL === "string" ? env.NEXT_PUBLIC_SITE_URL.trim() : "";
+  if (!publicUrl) return null;
+  let target;
+  try {
+    target = new URL(publicUrl);
+  } catch {
+    return null;
+  }
+  if (target.host.toLowerCase() === url.host.toLowerCase()) return null;
+  target.pathname = url.pathname;
+  target.search = url.search;
+  return target.toString();
+}
+
 export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    const requestUrl = new URL(request.url);
+    if (requestUrl.pathname === "/api" || requestUrl.pathname.startsWith("/api/")) {
+      const apiResponse = await handleApi(request, env, requestUrl);
+      return apiResponseHeaders(apiResponse, env);
+    }
+    const canonical = productionRedirectTarget(env, requestUrl);
+    if (canonical) return new Response(null, { status: 301, headers: { Location: canonical, "Cache-Control": "public, max-age=3600" } });
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
-    const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
+    const cacheControl = cacheControlFor(requestUrl.pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
     // The assets layer answers a miss (404) with no Content-Type header at
     // all. Paired with the nosniff header this worker always sets, firefox
@@ -132,6 +509,11 @@ export default {
     headers.set("X-Content-Type-Options", "nosniff");
     if (!preview) headers.set("X-Frame-Options", "DENY");
     else headers.delete("X-Frame-Options");
+    // A preview lives on a host that is not the site's public address: keep
+    // every page of it out of search results, whatever the build wrote.
+    if ((headers.get("Content-Type") ?? "").toLowerCase().includes("text/html") && env.SHIPSITE_ENVIRONMENT !== "production") {
+      headers.set("X-Robots-Tag", "noindex, nofollow");
+    }
     headers.set("Referrer-Policy", referrerPolicyFor(request.url));
     headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
     if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);

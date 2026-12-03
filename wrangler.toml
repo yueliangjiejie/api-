@@ -42,6 +42,12 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-151396ac-f12-api.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 
+# Contact messages and the site's own event log (R2: the account's D1 quota is
+# full, so the site keeps its records in a bucket of its own per environment).
+[[env.preview.r2_buckets]]
+binding = "MESSAGES"
+bucket_name = "api-bill-preview"
+
 [env.production]
 name = "shipsite-site-prj-151396ac-f12-api"
 workers_dev = true
@@ -61,3 +67,7 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-151396ac-f12-api.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+
+[[env.production.r2_buckets]]
+binding = "MESSAGES"
+bucket_name = "api-bill-prod"
