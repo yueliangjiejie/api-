@@ -115,12 +115,8 @@ export function BillDesk({ strings }: Props) {
             placeholder="例如 10000000"
             value={outTokens}
             onChange={(event) => setOutTokens(event.target.value)}
-            aria-describedby="bill-out-hint"
             aria-invalid={error === t.errorOutput || error === t.errorBoth ? true : undefined}
           />
-          <p className="field__hint" id="bill-out-hint">
-            {t.unitHint}
-          </p>
         </div>
         <div className="field">
           <label htmlFor="month-count">{t.months}</label>

@@ -57,6 +57,9 @@ export function DocumentPage({ content }: { content: DocContent }) {
         <div className="container doc-hero">
           <h1>{title}</h1>
           {lede ? <p className="doc-lede">{lede}</p> : null}
+          <p className="doc-updated">
+            最后更新 <time dateTime="2026-12-03">2026-12-03</time>
+          </p>
         </div>
         <div className="container doc-shell">
           <nav className="doc-toc" aria-label={s.doc.onThisPage}>
@@ -119,7 +122,7 @@ export function DocumentPage({ content }: { content: DocContent }) {
               </section>
             ) : null}
             <p className="doc-back">
-              <a href="/#bill">{s.doc.backToBill}</a>
+              <a href="/#tool">{s.doc.backToBill}</a>
             </p>
             <p className="doc-contact">
               <a href="/contact/">{s.doc.contactLink}</a>

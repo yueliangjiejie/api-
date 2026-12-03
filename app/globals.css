@@ -937,3 +937,39 @@ a:hover { color: #4fd3bb; }
   .desk--empty .desk__form > .desk__actions { flex: 1 1 100%; align-items: center; }
   .desk__what { margin: 0 0 0 4px; color: var(--muted); font-size: var(--step-small); }
 }
+
+/* ---- last-updated marker on the policy and contact pages ---- */
+.doc-updated { margin: 12px 0 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
+.doc-updated time { font-variant-numeric: tabular-nums; }
+
+/* ---- pricing: the paid lanes are not on sale yet ---- */
+.plan-card__soon { margin: 10px 0 0; font-size: 14px; line-height: 1.6; color: var(--paper-muted); }
+
+/* ---- home: the aggregated price board (every station, one model) ---- */
+.band--catalog { padding: clamp(36px, 5vw, 60px) 0; }
+.catalog-grid { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); margin-top: 22px; }
+@media (min-width: 900px) { .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.catalog-model { background: var(--paper-2); color: var(--paper-ink); border-radius: var(--radius-lg); padding: 20px 22px 12px; }
+.catalog-model__head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.catalog-model__head h3 { margin: 0; font-size: 17px; line-height: 1.4; }
+.catalog-model__unit { font-size: 14px; color: var(--paper-muted); }
+.catalog-prices { list-style: none; margin: 10px 0 0; padding: 0; }
+.catalog-price { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: baseline; padding: 9px 0; }
+.catalog-price__site { font-size: 15px; }
+.catalog-price__value { display: flex; align-items: baseline; gap: 8px; font-size: 15px; font-variant-numeric: tabular-nums; }
+.catalog-price[data-verified="false"] .catalog-price__value { color: var(--paper-muted); }
+.catalog-price__low { font-size: 13px; font-weight: 600; color: var(--accent); }
+.catalog-price__src { grid-column: 1 / -1; display: flex; gap: 10px; align-items: baseline; font-size: 14px; color: var(--paper-muted); }
+.catalog-price__src a { color: var(--accent); }
+.catalog-note { max-width: 72ch; margin: 20px 0 0; font-size: 15px; line-height: 1.75; color: var(--muted); }
+
+/* Pricing plans: a section heading on the page's own content edge. */
+.price-plans__head { display: grid; gap: 8px; margin-bottom: clamp(20px, 2.6vw, 28px); }
+.price-plans__head h2 { margin: 0; font-size: clamp(22px, 2.2vw, 27px); font-family: var(--font-display); }
+.price-plans__head p { margin: 0; max-width: 62ch; color: var(--muted); }
+
+/* Policy pages read as body text, never as small print. */
+.doc-section p, .doc-section li { font-size: 16px; line-height: 1.75; }
+
+/* Pricing cards are dark surfaces: the not-on-sale line reads as card body text. */
+.plan-card .plan-card__soon { margin: 0; font-size: 14px; color: #c9bfae; }

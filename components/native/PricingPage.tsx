@@ -39,7 +39,7 @@ type Figure = {
   specs: string[];
   cta: string;
   href: string;
-  checkout?: boolean;
+  primary?: boolean;
   flag?: string;
 };
 
@@ -48,11 +48,12 @@ const FREE: Figure = {
   name: "免费版",
   figure: "$0",
   per: "永久",
-  then: "不登录、不上传、不限次数",
-  benefits: ["浏览器里立刻算出几家站点各自的月账单与差额", "每条价格旁标着核对日期和出处链接", "关掉网络也照常重算"],
+  then: "免注册，在浏览器里算",
+  benefits: ["几家站的月账单与差额，一屏算完", "关掉网络也照常重算", "不限次数，不用注册"],
   specs: ["云端核价不在免费版", "CSV 导出不在免费版"],
   cta: "先算一遍免费账单",
-  href: "/#bill",
+  href: "/#tool",
+  primary: true,
 };
 
 const PRO_MONTHLY: Figure = {
@@ -61,11 +62,14 @@ const PRO_MONTHLY: Figure = {
   figure: "$6",
   per: "/ 月",
   then: "按月续费，随时可停",
-  benefits: ["今天的单价由服务端现开该站价格页核出", "回引站方原句与抓取时间，并和上一份快照并排", "核价记录与 CSV 导出"],
+  benefits: [
+    "不用自己一个个开价格页：服务端当日去核",
+    "每次核价留下抓取时间，方便对账",
+    "核价记录可导出 CSV",
+  ],
   specs: ["每月 150 次云端核价", "额度每月重置，不累计"],
-  cta: "购买专业版（月付）",
-  href: "/api/pay/checkout?plan=pro",
-  checkout: true,
+  cta: "开放时通知我",
+  href: "/contact/",
   flag: "每月都要核价",
 };
 
@@ -76,11 +80,14 @@ const PRO_YEARLY: Figure = {
   per: "/ 月",
   strike: "$6",
   then: "省 17%，按年 $60 计费",
-  benefits: ["和专业版同样的现核、原句回引与快照并排", "一次付清一年，不用每月续费", "核价记录与 CSV 导出"],
-  specs: ["每月 150 次云端核价", "额度每月重置，不累计"],
-  cta: "购买专业版（年付）",
-  href: "/api/pay/checkout?plan=pro-yearly",
-  checkout: true,
+  benefits: [
+    "同样的当日核价，一次付清一年",
+    "不用每月续费，额度仍是每月 150 次",
+    "核价记录可导出 CSV",
+  ],
+  specs: ["每年 1,800 次云端核价，按月发放", "额度每月重置，不累计"],
+  cta: "开放时通知我",
+  href: "/contact/",
 };
 
 const PACK: Figure = {
@@ -89,11 +96,14 @@ const PACK: Figure = {
   figure: "$3",
   per: "一次性",
   then: "7 天内 20 次，到期不续费",
-  benefits: ["就这一次决定：核完就走，不留订阅", "和在订阅里核出来的一模一样", "当日单价、站方原文、抓取时间"],
+  benefits: [
+    "就这一次决定：核完就走，不留订阅",
+    "和订阅里核出来的一样",
+    "留下抓取时间，方便回看",
+  ],
   specs: ["7 天有效，20 次核价", "$3 一次性付款"],
-  cta: "购买 7 天核价包",
-  href: "/api/pay/checkout?plan=pack-7d",
-  checkout: true,
+  cta: "开放时通知我",
+  href: "/contact/",
 };
 
 function PlanCard({ plan }: { plan: Figure }) {
@@ -105,7 +115,7 @@ function PlanCard({ plan }: { plan: Figure }) {
         <span className="plan-card__per">{plan.per}</span>
         {plan.strike ? (
           <span className="plan-card__strike">
-            <s>{plan.strike}</s>/ 月
+            <s>{plan.strike}</s> / 月
           </span>
         ) : null}
       </p>
@@ -121,17 +131,10 @@ function PlanCard({ plan }: { plan: Figure }) {
           <li key={line}>{line}</li>
         ))}
       </ul>
-      <a
-        className={`btn ${plan.checkout && plan.flag ? "btn--primary" : "btn--ghost"}${
-          plan.checkout ? " plan-card__cta" : ""
-        }`}
-        href={plan.href}
-        {...(plan.checkout
-          ? { "data-shipsite-checkout": "true", "data-product": plan.id }
-          : {})}
-      >
+      <a className={`btn ${plan.primary ? "btn--primary" : "btn--ghost"}`} href={plan.href}>
         {plan.cta}
       </a>
+      {plan.primary ? null : <p className="plan-card__soon">付费通道即将开放，现在不收款。</p>}
     </article>
   );
 }
@@ -147,7 +150,9 @@ export function PricingPage() {
         <section className="price-hero">
           <div className="container">
             <h1>{content.h1}</h1>
-            <p className="lead"><CopyLine text={content.heroText} /></p>
+            <p className="lead">
+              <CopyLine text={content.heroText} />
+            </p>
             <div className="price-hero__bar">
               <div className="billing-toggle" role="group" aria-label="计费周期">
                 <button
@@ -172,6 +177,10 @@ export function PricingPage() {
 
         <section id="plans" className="price-plans" aria-label="方案">
           <div className="container">
+            <div className="price-plans__head">
+              <h2>选一个方案</h2>
+              <p>免费版不用注册；付费版按次做云端核价，付费通道还没开放，今天不必付款。</p>
+            </div>
             <div className="pricing-grid">
               <PlanCard plan={FREE} />
               <PlanCard plan={billing === "monthly" ? PRO_MONTHLY : PRO_YEARLY} />
@@ -180,7 +189,7 @@ export function PricingPage() {
           </div>
         </section>
 
-        <div className="container">
+        <div className="container price-body">
           {sections.map((section) => {
             if (section.id === "plans") return null;
             if (section.id === "compare" && section.table) {
@@ -263,7 +272,7 @@ export function PricingPage() {
           </p>
         </div>
       </main>
-      <SiteFooter config={undefined} />
+      <SiteFooter />
     </div>
   );
 }

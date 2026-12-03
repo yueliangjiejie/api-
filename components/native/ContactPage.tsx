@@ -18,6 +18,9 @@ export function ContactPage() {
         <div className="container contact-hero">
           <h1>{content.h1 ?? content.title}</h1>
           <p className="doc-lede">{content.heroText ?? content.description}</p>
+          <p className="doc-updated">
+            最后更新 <time dateTime="2026-12-03">2026-12-03</time>
+          </p>
         </div>
         <div className="container contact-grid">
           <div className="contact-form-card">
