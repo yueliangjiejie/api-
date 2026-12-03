@@ -8,7 +8,7 @@
       "label": "购买专业版（月付）",
       "href": "/pricing/",
       "primary": true,
-      "action": "checkout",
+      "action": "link",
       "product": "pro",
       "provider": "stripe"
     },
@@ -16,7 +16,7 @@
       "label": "购买专业版（年付）",
       "href": "/pricing/",
       "primary": false,
-      "action": "checkout",
+      "action": "link",
       "product": "pro-yearly",
       "provider": "stripe"
     },
@@ -24,7 +24,7 @@
       "label": "购买 7 天核价包",
       "href": "/pricing/",
       "primary": false,
-      "action": "checkout",
+      "action": "link",
       "product": "pack-7d",
       "provider": "stripe"
     }

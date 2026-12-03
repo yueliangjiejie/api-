@@ -134,7 +134,6 @@ function PlanCard({ plan }: { plan: Figure }) {
       <a className={`btn ${plan.primary ? "btn--primary" : "btn--ghost"}`} href={plan.href}>
         {plan.cta}
       </a>
-      {plan.primary ? null : <p className="plan-card__soon">付费通道即将开放，现在不收款。</p>}
     </article>
   );
 }
@@ -170,7 +169,7 @@ export function PricingPage() {
                   年付 <span className="billing-toggle__save">省 17%</span>
                 </button>
               </div>
-              <p className="price-hero__note">价格以美元结算，额度当月用不完不累计。</p>
+              <p className="price-hero__note">价格以美元结算，额度当月用不完不累计；付费通道即将开放，现在不收款。</p>
             </div>
           </div>
         </section>

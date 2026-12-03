@@ -2,7 +2,6 @@ import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { CopyText, CopyLine } from "../site/CopyText";
 import { BillDesk } from "../tools/BillDesk";
 import { MediaBill } from "../tools/MediaBill";
-import { ModelCatalog } from "../tools/ModelCatalog";
 import { PriceCheck } from "../tools/PriceCheck";
 import { PriceFinder } from "../tools/PriceFinder";
 import { MegapixelFold } from "../tools/MegapixelFold";
@@ -102,8 +101,6 @@ export function HomePage({ content, config }: PageProps) {
             </section>
           ) : null}
         </div>
-
-        <ModelCatalog />
 
         {rest.map((s: any) => {
           if (s.id === "example") {
