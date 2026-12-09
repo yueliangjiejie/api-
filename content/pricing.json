@@ -1,0 +1,245 @@
+{
+  "title": "API 聚合网站价格：专业版与 7 天核价包",
+  "description": "云端核价按次计费：专业版每月 $6 含 150 次，年付 $60 折合每月 $5，7 天核价包 $3 含 20 次。结账由支付服务商完成，可随时停止续费。",
+  "h1": "API 聚合网站价格：专业版与 7 天核价包",
+  "heroText": "这些方案给每月都要核价的人：服务端打开该站价格页，抽出单价并回引原句与抓取时间。",
+  "ctas": [
+    {
+      "label": "购买专业版（月付）",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "link",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "购买专业版（年付）",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "link",
+      "product": "pro-yearly",
+      "provider": "stripe"
+    },
+    {
+      "label": "购买 7 天核价包",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "link",
+      "product": "pack-7d",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "方案与价格",
+      "body": "按你的核价节奏挑一个方案，价格以美元结算。",
+      "items": [
+        {
+          "title": "免费版",
+          "body": "$0，比价在浏览器里完成，不计数、不用登录；云端核价不包含在内。"
+        },
+        {
+          "title": "专业版（月付）",
+          "body": "每月 $6，含每月 150 次云端核价；不想一次付一年的人选这个。"
+        },
+        {
+          "title": "专业版（年付）",
+          "body": "每月 $5，按年结算 $60，比月付省 17%，每月同样 150 次云端核价。"
+        },
+        {
+          "title": "7 天核价包",
+          "body": "$3 一次，7 天内 20 次云端核价，适合一次集中核价。"
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "四个方案的差别",
+      "body": "免费版与三个付费方案的产出不同，差别在计费方式和额度周期。",
+      "table": {
+        "caption": "免费版、专业版与 7 天核价包的计费差别",
+        "columns": [
+          "项目",
+          "免费版",
+          "专业版（月付）",
+          "专业版（年付）",
+          "7 天核价包"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "计费方式",
+              "免费",
+              "每月扣费",
+              "每年扣费",
+              "一次性付费"
+            ],
+            "status": "working",
+            "recordKey": "billing-method",
+            "observedAt": "2026-12-01T17:50:32.580Z"
+          },
+          {
+            "cells": [
+              "比价在哪算",
+              "你的浏览器",
+              "服务端",
+              "服务端",
+              "服务端"
+            ],
+            "status": "working",
+            "recordKey": "where-it-runs",
+            "observedAt": "2026-12-01T17:50:32.580Z"
+          },
+          {
+            "cells": [
+              "云端核价额度",
+              "不含",
+              "每月 150 次",
+              "每月 150 次",
+              "7 天内 20 次"
+            ],
+            "status": "working",
+            "recordKey": "cloud-quota",
+            "observedAt": "2026-12-01T17:50:32.580Z"
+          },
+          {
+            "cells": [
+              "额度重置",
+              "不涉及",
+              "每月重置",
+              "每月重置",
+              "7 天后作废"
+            ],
+            "status": "working",
+            "recordKey": "quota-reset",
+            "observedAt": "2026-12-01T17:50:32.580Z"
+          },
+          {
+            "cells": [
+              "适合谁",
+              "偶尔算一次账",
+              "每月都要核价",
+              "一年内持续核价",
+              "一次集中核价"
+            ],
+            "status": "working",
+            "recordKey": "who-it-suits",
+            "observedAt": "2026-12-01T17:50:32.580Z"
+          }
+        ],
+        "lastCheckedAt": "2026-12-01"
+      }
+    },
+    {
+      "id": "checkout",
+      "title": "结账与发票",
+      "body": "结账由支付服务商完成，可随时停止续费；需要发票或对账单，用[联系页](/contact/)的表单说明。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "云端核价比我在首页用的免费比价多做什么？",
+      "answer": "免费比价在浏览器里按已打包的价格算，得出月账单与同币种差额；云端核价在服务端打开该站价格页，抽出单价，回引原句与抓取时间，并与该站上一份快照并排。[回到首页算一次](/)"
+    },
+    {
+      "question": "专业版的额度什么时候重置？",
+      "answer": "月付每月重置一次；年付按年结算，但每月同样是 150 次，没用的次数不累计到下个月。"
+    },
+    {
+      "question": "可以随时停止续费吗？",
+      "answer": "可以。停止后当前周期内剩余的核价仍可用到期满，下一期不再扣费。"
+    },
+    {
+      "question": "用不完的核价能退吗？",
+      "answer": "7 天内一次没用过可以全额退款，已交付的核价不退；申请方式写在[退款说明](/refunds/)里。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/pricing/",
+        "url": "https://site.example/pricing/",
+        "name": "API 聚合网站价格：专业版与 7 天核价包",
+        "inLanguage": "zh-CN",
+        "publisher": {
+          "@type": "Organization",
+          "name": "API 聚合网站"
+        }
+      },
+      {
+        "@type": "ItemList",
+        "name": "免费版、专业版与 7 天核价包",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "name": "免费版",
+            "price": "0",
+            "priceCurrency": "USD",
+            "description": "比价在浏览器内完成，不含云端核价"
+          },
+          {
+            "@type": "Offer",
+            "name": "专业版（月付）",
+            "price": "6",
+            "priceCurrency": "USD",
+            "description": "每月 150 次云端核价"
+          },
+          {
+            "@type": "Offer",
+            "name": "专业版（年付）",
+            "price": "60",
+            "priceCurrency": "USD",
+            "description": "按年结算，每月 150 次云端核价"
+          },
+          {
+            "@type": "Offer",
+            "name": "7 天核价包",
+            "price": "3",
+            "priceCurrency": "USD",
+            "description": "7 天内 20 次云端核价"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "云端核价比我在首页用的免费比价多做什么？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "免费比价在浏览器里按已打包的价格算，得出月账单与同币种差额；云端核价在服务端打开该站价格页，抽出单价，回引原句与抓取时间，并与该站上一份快照并排。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "专业版的额度什么时候重置？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "月付每月重置一次；年付按年结算，但每月同样是 150 次，没用的次数不累计到下个月。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "可以随时停止续费吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "可以。停止后当前周期内剩余的核价仍可用到期满，下一期不再扣费。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "用不完的核价能退吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "7 天内一次没用过可以全额退款，已交付的核价不退。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

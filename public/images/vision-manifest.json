@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-03T12:43:13.756Z",
+  "assets": {
+    "/images/date-stamp.png": {
+      "path": "/images/date-stamp.png",
+      "width": 1880,
+      "height": 1162,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A metal date stamp and wooden-handled stamp rest on forms and papers on a dark wooden desk, alongside a stamp tray, a worn booklet or wallet, and part of a machine.",
+      "subjectTags": [
+        "date-stamp",
+        "paperwork",
+        "desk",
+        "office",
+        "ink-stamp",
+        "vintage"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T12:43:13.756Z",
+      "sourceEtag": "3946a30d5cd4a39ec635e111ca08cd54"
+    },
+    "/images/example-sum.jpg": {
+      "path": "/images/example-sum.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "木桌上摊着成沓的百元美钞、黑色计算器、笔记本电脑和写有算式与金额的笔记本，一人一手按计算器、一手拿笔。",
+      "subjectTags": [
+        "cash",
+        "calculator",
+        "notebook",
+        "laptop",
+        "budgeting",
+        "desk"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T18:51:52.002Z",
+      "sourceEtag": "a09de963e21f7ab4467da9e98b6ce050"
+    },
+    "/images/hero-bill.png": {
+      "path": "/images/hero-bill.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "白色桌面上放着多张橙色收据、粉色计算器、打印文件、笔和手机，一名穿浅蓝衬衫的人双手正在操作计算器，左上角有深色杯子。",
+      "subjectTags": [
+        "receipts",
+        "calculator",
+        "accounting",
+        "hands",
+        "paperwork",
+        "desk"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T18:51:52.002Z",
+      "sourceEtag": "413967d67b8153cc55c49ae970677703"
+    },
+    "/images/invoice-papers.jpg": {
+      "path": "/images/invoice-papers.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "木桌上叠放着多张信用卡申请表格和宣传页，上面放着一张绿色银行卡，表格中有大量填写栏与说明文字。",
+      "subjectTags": [
+        "credit-card",
+        "forms",
+        "paperwork",
+        "application",
+        "wood-table",
+        "finance"
+      ],
+      "composition": "full-scene",
+      "textDensity": "heavy",
+      "qualityScore": 89,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "reference-only",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T18:51:52.002Z",
+      "sourceEtag": "3669aeb6ef4d1cd258fc56fd1613aac7"
+    },
+    "/images/price-sheet.jpg": {
+      "path": "/images/price-sheet.jpg",
+      "width": 975,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "黑色相框内是一张手写风格价格牌，顶部红底黑字写着“PRINTS”，下方列出1-$20、2-$30、3-$40，旁边有金属链条和木制品。",
+      "subjectTags": [
+        "price-sign",
+        "prints",
+        "pricing",
+        "frame",
+        "signage",
+        "chain"
+      ],
+      "composition": "text-heavy-graphic",
+      "textDensity": "heavy",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "reference-only",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T18:51:52.002Z",
+      "sourceEtag": "4375180f736e683a874d60e16333ef79"
+    },
+    "/images/writing-letter.jpg": {
+      "path": "/images/writing-letter.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Overhead view of a person writing with a dip pen on papers covered in cursive script; ink bottles, wax seal stamps, and small tools sit on a light desk.",
+      "subjectTags": [
+        "handwriting",
+        "dip-pen",
+        "desk",
+        "ink-bottles",
+        "wax-seals",
+        "person"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T18:51:52.002Z",
+      "sourceEtag": "c37fc86b0cacb72dbd65a0a97259800b"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-03T12:43:13.756Z"
+  }
+}

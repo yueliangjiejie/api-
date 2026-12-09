@@ -1,0 +1,88 @@
+{
+  "title": "API 聚合网站使用条款：价格按原样提供，不构成担保",
+  "description": "本站按厂商公布的每百万 token 与按输出单位单价折算月账单，每条数字带来源与核对日期。不代管 API Key、不转发调用，服务状态与关停记录公开。",
+  "h1": "API 聚合网站使用条款：价格按原样提供，不构成担保",
+  "heroText": "用本站之前先看清这份条款：它说明数字怎么算、哪些事本站不做，以及价格变动时你的账单以什么为准。",
+  "ctas": [
+    {
+      "label": "看退款怎么处理",
+      "href": "/refunds/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-we-do",
+      "title": "本站做的事",
+      "body": "把厂商公布的单价按你的用量折算成跨站月账单，是本站唯一的产品；比价在你的设备上完成。"
+    },
+    {
+      "id": "price-units",
+      "title": "价格口径：每百万 token 与按输出单位",
+      "body": "文本模型按厂商公布的每百万 token 输入与输出单价折算，生成媒体按秒、按张、按百万像素或按千字符折算；方案与额度见[价格页](/pricing/)。",
+      "items": [
+        {
+          "title": "同币种比较",
+          "body": "只比同币种金额，不做汇率换算。"
+        },
+        {
+          "title": "出处与日期",
+          "body": "每条金额旁给价格页链接与核对日期，未核对的站显示「未核对」。"
+        }
+      ]
+    },
+    {
+      "id": "no-key",
+      "title": "不代管 API Key，不转发调用",
+      "body": "本站不是 API 中转站：不接收你的 API Key，也不代你调用任何模型。",
+      "items": [
+        {
+          "title": "调用在哪发生",
+          "body": "真正的调用在你自己的账号里完成，本站只把价格算清。"
+        }
+      ]
+    },
+    {
+      "id": "status",
+      "title": "服务状态与关停记录",
+      "body": "厂商会改价、改版或下线；本站公开服务状态与关停记录，写明哪一条已经失效。",
+      "items": [
+        {
+          "title": "关停记录",
+          "body": "被关停或迁移的站点标注日期与原因，历史账单按当时价格保留。"
+        }
+      ]
+    },
+    {
+      "id": "warranty",
+      "title": "责任范围",
+      "body": "数据按原样提供，不构成任何担保；最终账单以厂商结算为准，隐私怎么处理见[隐私说明](/privacy/)。"
+    },
+    {
+      "id": "independence",
+      "title": "独立性与商标",
+      "body": "本站独立运营，与 OpenRouter、RelaySwitch、APIMart、Crazyrouter 及各模型厂商没有隶属、代理或背书关系。"
+    },
+    {
+      "id": "changes",
+      "title": "条款变更",
+      "body": "条款更新直接写在本页，继续使用即视为接受更新后的版本；有异议可以用[联系页](/contact/)的表单提出。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://site.example/terms/",
+    "headline": "API 聚合网站使用条款：价格按原样提供，不构成担保",
+    "inLanguage": "zh-CN",
+    "mainEntityOfPage": "https://site.example/terms/",
+    "author": {
+      "@type": "Organization",
+      "name": "API 聚合网站"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "API 聚合网站"
+    }
+  }
+}

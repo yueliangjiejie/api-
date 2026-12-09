@@ -1,0 +1,277 @@
+"use client";
+
+import { useState } from "react";
+import pricing from "../../content/pricing.json";
+import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { CopyLine, CopyText } from "../site/CopyText";
+
+type Item = { title?: string; body?: string };
+type Row = { cells?: string[] };
+type Table = {
+  caption?: string;
+  columns?: string[];
+  rows?: Row[];
+  lastCheckedAt?: string;
+};
+type Section = {
+  id?: string;
+  title?: string;
+  body?: string;
+  items?: Item[];
+  table?: Table;
+};
+
+const content = pricing as {
+  h1: string;
+  heroText: string;
+  sections: Section[];
+  faq?: { question: string; answer: string }[];
+};
+
+type Figure = {
+  id: string;
+  name: string;
+  figure: string;
+  per: string;
+  strike?: string;
+  then: string;
+  benefits: string[];
+  specs: string[];
+  cta: string;
+  href: string;
+  primary?: boolean;
+  flag?: string;
+};
+
+const FREE: Figure = {
+  id: "free",
+  name: "免费版",
+  figure: "$0",
+  per: "永久",
+  then: "免注册，在浏览器里算",
+  benefits: ["几家站的月账单与差额，一屏算完", "关掉网络也照常重算", "不限次数，不用注册"],
+  specs: ["云端核价不在免费版", "CSV 导出不在免费版"],
+  cta: "先算一遍免费账单",
+  href: "/#tool",
+  primary: true,
+};
+
+const PRO_MONTHLY: Figure = {
+  id: "pro",
+  name: "专业版（月付）",
+  figure: "$6",
+  per: "/ 月",
+  then: "按月续费，随时可停",
+  benefits: [
+    "不用自己一个个开价格页：服务端当日去核",
+    "每次核价留下抓取时间，方便对账",
+    "核价记录可导出 CSV",
+  ],
+  specs: ["每月 150 次云端核价", "额度每月重置，不累计"],
+  cta: "开放时通知我",
+  href: "/contact/",
+  flag: "每月都要核价",
+};
+
+const PRO_YEARLY: Figure = {
+  id: "pro-yearly",
+  name: "专业版（年付）",
+  figure: "$5",
+  per: "/ 月",
+  strike: "$6",
+  then: "省 17%，按年 $60 计费",
+  benefits: [
+    "同样的当日核价，一次付清一年",
+    "不用每月续费，额度仍是每月 150 次",
+    "核价记录可导出 CSV",
+  ],
+  specs: ["每年 1,800 次云端核价，按月发放", "额度每月重置，不累计"],
+  cta: "开放时通知我",
+  href: "/contact/",
+};
+
+const PACK: Figure = {
+  id: "pack-7d",
+  name: "7 天核价包",
+  figure: "$3",
+  per: "一次性",
+  then: "7 天内 20 次，到期不续费",
+  benefits: [
+    "就这一次决定：核完就走，不留订阅",
+    "和订阅里核出来的一样",
+    "留下抓取时间，方便回看",
+  ],
+  specs: ["7 天有效，20 次核价", "$3 一次性付款"],
+  cta: "开放时通知我",
+  href: "/contact/",
+};
+
+function PlanCard({ plan }: { plan: Figure }) {
+  return (
+    <article className={`plan-card${plan.flag ? " plan-card--featured" : ""}`} data-plan={plan.id}>
+      <h3>{plan.name}</h3>
+      <p className="plan-card__price">
+        <span className="plan-card__figure">{plan.figure}</span>
+        <span className="plan-card__per">{plan.per}</span>
+        {plan.strike ? (
+          <span className="plan-card__strike">
+            <s>{plan.strike}</s> / 月
+          </span>
+        ) : null}
+      </p>
+      <p className="plan-card__then">{plan.then}</p>
+      <ul className="plan-card__for">
+        {plan.benefits.map((line) => (
+          <li key={line}>{line}</li>
+        ))}
+      </ul>
+      {plan.flag ? <p className="plan-card__flag">{plan.flag}</p> : null}
+      <ul className="plan-card__specs">
+        {plan.specs.map((line) => (
+          <li key={line}>{line}</li>
+        ))}
+      </ul>
+      <a className={`btn ${plan.primary ? "btn--primary" : "btn--ghost"}`} href={plan.href}>
+        {plan.cta}
+      </a>
+    </article>
+  );
+}
+
+export function PricingPage() {
+  const [billing, setBilling] = useState<"monthly" | "yearly">("monthly");
+  const sections = content.sections ?? [];
+
+  return (
+    <div className="site">
+      <SiteHeader currentPath="/pricing/" />
+      <main id="main">
+        <section className="price-hero">
+          <div className="container">
+            <h1>{content.h1}</h1>
+            <p className="lead">
+              <CopyLine text={content.heroText} />
+            </p>
+            <div className="price-hero__bar">
+              <div className="billing-toggle" role="group" aria-label="计费周期">
+                <button
+                  type="button"
+                  aria-pressed={billing === "monthly"}
+                  onClick={() => setBilling("monthly")}
+                >
+                  月付
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={billing === "yearly"}
+                  onClick={() => setBilling("yearly")}
+                >
+                  年付 <span className="billing-toggle__save">省 17%</span>
+                </button>
+              </div>
+              <p className="price-hero__note">价格以美元结算，额度当月用不完不累计；付费通道即将开放，现在不收款。</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="plans" className="price-plans" aria-label="方案">
+          <div className="container">
+            <div className="price-plans__head">
+              <h2>选一个方案</h2>
+              <p>免费版不用注册；付费版按次做云端核价，付费通道还没开放，今天不必付款。</p>
+            </div>
+            <div className="pricing-grid">
+              <PlanCard plan={FREE} />
+              <PlanCard plan={billing === "monthly" ? PRO_MONTHLY : PRO_YEARLY} />
+              <PlanCard plan={PACK} />
+            </div>
+          </div>
+        </section>
+
+        <div className="container price-body">
+          {sections.map((section) => {
+            if (section.id === "plans") return null;
+            if (section.id === "compare" && section.table) {
+              const table = section.table;
+              return (
+                <section className="compare-wrap" id="compare" key={section.id}>
+                  <h2>{section.title}</h2>
+                  {table.caption ? <p className="muted">{table.caption}</p> : null}
+                  <div className="compare-scroll">
+                    <table className="compare-table">
+                      <thead>
+                        <tr>
+                          {(table.columns ?? []).map((column) => (
+                            <th key={column} scope="col">
+                              {column}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {(table.rows ?? []).map((row, index) => (
+                          <tr key={index}>
+                            {(row.cells ?? []).map((cell, cellIndex) =>
+                              cellIndex === 0 ? (
+                                <th key={cellIndex} scope="row">
+                                  {cell}
+                                </th>
+                              ) : (
+                                <td key={cellIndex}>{cell}</td>
+                              ),
+                            )}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  {table.lastCheckedAt ? (
+                    <p className="compare-note">
+                      本站价格于{" "}
+                      <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time> 核对。
+                    </p>
+                  ) : null}
+                </section>
+              );
+            }
+            if (section.id === "checkout") {
+              return (
+                <section className="price-note" id="checkout" key={section.id}>
+                  <h2>{section.title}</h2>
+                  <CopyText text={section.body ?? ""} className="muted" />
+                </section>
+              );
+            }
+            return (
+              <section className="price-note" id={section.id} key={section.id}>
+                {section.title ? <h2>{section.title}</h2> : null}
+                {section.body ? <CopyText text={section.body} /> : null}
+              </section>
+            );
+          })}
+
+          {content.faq && content.faq.length > 0 ? (
+            <section className="faq-block" id="faq">
+              <h2>常见问题</h2>
+              <dl className="faq-list">
+                {content.faq.map((entry) => (
+                  <div className="faq-item" key={entry.question}>
+                    <dt>{entry.question}</dt>
+                    <dd>
+                      <CopyText text={entry.answer} />
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          ) : null}
+
+          <p className="trust-line">
+            退款与取消写在<a href="/refunds/">退款说明</a>里；结账由支付服务商完成，卡号不进本站。
+          </p>
+        </div>
+      </main>
+      <SiteFooter />
+    </div>
+  );
+}
