@@ -190,7 +190,7 @@ a:hover { color: #4fd3bb; }
   background: #2c3e39;
   border-color: #2c3e39;
   color: #93a9a3;
-  cursor: not-allowed;
+  cursor: pointer;
 }
 .btn--paper {
   background: var(--accent);

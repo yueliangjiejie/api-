@@ -11,6 +11,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Never do
+- 2026-12-03 · Never put aria-disabled="true" on an enabled tool start button: Playwright/Puppeteer treat it as not enabled and the acceptance samples fail with "could not be pressed". — why: Cost two rounds on output-unit-bill/missing-units and cross-site-token-bill/missing-output; the not-ready look is .btn--primary.is-waiting plus the field error on press. (from run_c93090e6-26c)
 - 2026-12-02 · 压深青绿 #17715F 只许用在票据纸上；墨褐案面 #26211B 上的正文链接一律用强调色 #2FB39B（对案面 6.1:1）。两个颜色不要在同一个上下文里混用。 — why: 草稿曾把 #17715F 设为全局链接色，压在 #26211B 上只有 2.7:1，内页正文里的站内链接会读不清；已在 design_system.variant_defaults.link 与 visual_recipe.css 分开指定并按纸面/案面分工。 (from run_ef5004c8-047-design)
 - 2026-12-02 · 首页首屏不许预置任何示例结果：token 数填进去才出账单，示例只放在下面 example 段。 — why: 平台规则「访客输入前结果区不摆做好的示例结果」与冻结文案 tool 段（先填两个数）一致；PRD 里「默认预填示例用量并直接出结果」的写法与它冲突，以后者为准。 (from run_ef5004c8-047-design)
 
@@ -19,7 +20,8 @@ _(none yet)_
 - 2026-12-02 · 免费比价在访客浏览器里按随页面打包的单价算完，付费只卖云端核价（专业版 $6/月 150 次、年付 $60、7 天包 $3 含 20 次）；免费结果完整、可存图、不加遮挡，绝不做免费云端试算。 — why: 站长指令「保留收费，换实现方式」，PRD 2.5 把免费那一半整体搬进浏览器，收费位置从展示位换到核价。 (from run_ef5004c8-047-design)
 
 ## Open issues
-_(none yet)_
+- 2026-12-03 · The home's billing desk must expose each of its three tool ids as its own surface (cross-site-token-bill, output-unit-bill, multi-month-total) — QA finds a tool only by the exact [data-capability="<id>"] selector, so one — why: verify_live turn 18: output-unit-bill and multi-month-total were "not in the plan/report as a control" against the desk's single attribute, and contact-message read "no tool surface on /". Fix by wrapping the real parts of the desk in nested [data-capability]  (from run_c93090e6-26c)
+- 2026-12-03 · verify_live's real-use steps still fail on /: both tools need a [data-capability="<tool id>"] surface (multi-month-total, contact-message), and the cloud price check must not POST /api/price-check into a 503 while the ke — why: Turn 15's verify_live reported "no tool surface [data-capability=multi-month-total] on /" and "the tool showed its error state 0.1 s after the start", plus 503 /api/price-check in both Chromium and WebKit; the build check does not press those hooks, so only ve (from run_c93090e6-26c)
 
 ## Lessons
 - 2026-12-03 · 首页对账台的差额画法：所有已核对站共用同一 0→最高价刻度，最短那行填满核对青，最贵那行在同长处接一截实心墨写着差额；未核对的站整行灰字、横条留空、不给数字。 — why: 这是本站唯一别人没有的读图方式（一眼看出贵出来的那一截），改版时不要退化成三张并列价格卡或纯数字表格。 (from run_200ecd95-aaa-design)

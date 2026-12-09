@@ -6,538 +6,314 @@
   "language": "zh",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "API 聚合网站：按用量算清跨站月账单，免费免注册",
-    "description": "API 聚合网站：填一次每月的输入与输出 token 量，看到几家中转站各自的月账单和与最便宜一家的差额；每条金额带出处页与核对日期，浏览器内算，免费免注册。",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "首页",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "0637c2be9b032ea7fe2736c7f9248ee5a8c5c0fe8f4d2d3e1d62129eb3c3f0e9",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:9c005653e669fd04d1ebd13bb5af1adcb618bf3ef996c439e2015bd9bf66c471",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-03"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "联系 API 聚合网站：纠错、补录与下架请求",
-    "description": "价格写错、站点改价或关停、想收录或想下架、订单与删除请求，都用本页的表单写来。写清站点、模型、日期与出处，处理得更快。",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "联系",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "29667109270a54ad3b87baf92d9c90b961afcb304c0c963f4a198eee2c563b58",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:3b9925846429196aae432f14c3a16b561e38ed40700c573e46cf25e5d6a1f0eb",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-03"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "API 聚合网站隐私政策：收集什么、不收集什么",
-    "description": "免费比价在浏览器内完成，用量不上传；只有你主动运行云端核价时，用量与所选站点才会送到服务端。本站不收 API Key、不设访客账号。",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "隐私",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "c33df2660f88cca323afef925f6721583eed18e6442f51b2395f6ebc74d932ca",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:cf4931c494e4aabaf1b31d53c0608e9bf9d870a375786fc9226b0df59f290fd4",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-03"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "API 聚合网站使用条款：价格按原样提供，不构成担保",
-    "description": "本站按厂商公布的每百万 token 与按输出单位单价折算月账单，每条数字带来源与核对日期。不代管 API Key、不转发调用，服务状态与关停记录公开。",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "条款",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "a5783b17c6539587460e46431e8987ee191a7ff331cb6dad32ed40cfd5c39ac6",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:e9f20ba91db3392711d13b2b8ed9e5fcccde1bd2f8676d1000b9283dec131967",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-03"
-  },
-  {
-    "path": "/refunds/",
-    "contentKey": "refunds",
-    "title": "API 聚合网站退款说明：哪些核价可以退",
-    "description": "免费比价不收费，不涉及退款。云端核价在返回价格原文行与抓取时间后才计入额度；7 天内一次没用过的购买可以申请全额退款。",
-    "index": true,
-    "canonical": "/refunds/",
-    "navLabel": "API 聚合网站退款说明：哪些核价可以退",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refunds/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "882cdd9731f693f390d8578c5629b3e8cd512787987e915fc04ace650de90821",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:f20e87cf38fbdb9a1150b3fd2f63df8ce30331c11e3ca0fd4dd4c50280e938d1",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-03"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "API 聚合网站价格：专业版与 7 天核价包",
-    "description": "云端核价按次计费：专业版每月 $6 含 150 次，年付 $60 折合每月 $5，7 天核价包 $3 含 20 次。结账由支付服务商完成，可随时停止续费。",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "API 聚合网站价格：专业版与 7 天核价包",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "2225f6106cdae9005972800a87854103b1f6f480f497b1d5e8e623f88dd7f422",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:4ed6592e20436eb786813ddf434f3da0b22ad87bef34c0cf8f82e27b65f4d2bf",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-03"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "API 聚合网站 Cookie 说明：只用登录会话，不做跟踪",
-    "description": "API 聚合网站的 Cookie 说明：免费使用不写跟踪 Cookie，购买核价登录后只有一个会话标识；外部支付与登录服务商自己设置的那部分、清除与拒绝的方法都写在这页。",
-    "index": true,
-    "canonical": "/cookies/",
-    "navLabel": "API 聚合网站 Cookie 说明：只用登录会话，不做跟踪",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "a2de67ebae6462dec92170bb387bb6849df65aa16804fdfd83791406bc9fbb6f",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:dcbae1c617e15a7161fdc3b0d68dc7f8274c364808e2374c018f0bf40d3acf7b",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-03"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "API 聚合网站：按用量算清跨站月账单，免费免注册",
+      "description": "API 聚合网站：填一次每月的输入与输出 token 量，看到几家中转站各自的月账单和与最便宜一家的差额；每条金额带出处页与核对日期，浏览器内算，免费免注册。",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "首页",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "0637c2be9b032ea7fe2736c7f9248ee5a8c5c0fe8f4d2d3e1d62129eb3c3f0e9",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:9c005653e669fd04d1ebd13bb5af1adcb618bf3ef996c439e2015bd9bf66c471",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "联系 API 聚合网站：纠错、补录与下架请求",
+      "description": "价格写错、站点改价或关停、想收录或想下架、订单与删除请求，都用本页的表单写来。写清站点、模型、日期与出处，处理得更快。",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "联系",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "29667109270a54ad3b87baf92d9c90b961afcb304c0c963f4a198eee2c563b58",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:3b9925846429196aae432f14c3a16b561e38ed40700c573e46cf25e5d6a1f0eb",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "API 聚合网站隐私政策：收集什么、不收集什么",
+      "description": "免费比价在浏览器内完成，用量不上传；只有你主动运行云端核价时，用量与所选站点才会送到服务端。本站不收 API Key、不设访客账号。",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "隐私",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "c33df2660f88cca323afef925f6721583eed18e6442f51b2395f6ebc74d932ca",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:cf4931c494e4aabaf1b31d53c0608e9bf9d870a375786fc9226b0df59f290fd4",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "API 聚合网站使用条款：价格按原样提供，不构成担保",
+      "description": "本站按厂商公布的每百万 token 与按输出单位单价折算月账单，每条数字带来源与核对日期。不代管 API Key、不转发调用，服务状态与关停记录公开。",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "条款",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "a5783b17c6539587460e46431e8987ee191a7ff331cb6dad32ed40cfd5c39ac6",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:e9f20ba91db3392711d13b2b8ed9e5fcccde1bd2f8676d1000b9283dec131967",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/refunds/",
+      "contentKey": "refunds",
+      "title": "API 聚合网站退款说明：哪些核价可以退",
+      "description": "免费比价不收费，不涉及退款。云端核价在返回价格原文行与抓取时间后才计入额度；7 天内一次没用过的购买可以申请全额退款。",
+      "index": true,
+      "canonical": "/refunds/",
+      "navLabel": "API 聚合网站退款说明：哪些核价可以退",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refunds/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "882cdd9731f693f390d8578c5629b3e8cd512787987e915fc04ace650de90821",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:f20e87cf38fbdb9a1150b3fd2f63df8ce30331c11e3ca0fd4dd4c50280e938d1",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "API 聚合网站价格：专业版与 7 天核价包",
+      "description": "云端核价按次计费：专业版每月 $6 含 150 次，年付 $60 折合每月 $5，7 天核价包 $3 含 20 次。结账由支付服务商完成，可随时停止续费。",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "API 聚合网站价格：专业版与 7 天核价包",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "2225f6106cdae9005972800a87854103b1f6f480f497b1d5e8e623f88dd7f422",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:4ed6592e20436eb786813ddf434f3da0b22ad87bef34c0cf8f82e27b65f4d2bf",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "API 聚合网站 Cookie 说明：只用登录会话，不做跟踪",
+      "description": "API 聚合网站的 Cookie 说明：免费使用不写跟踪 Cookie，购买核价登录后只有一个会话标识；外部支付与登录服务商自己设置的那部分、清除与拒绝的方法都写在这页。",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "API 聚合网站 Cookie 说明：只用登录会话，不做跟踪",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "a2de67ebae6462dec92170bb387bb6849df65aa16804fdfd83791406bc9fbb6f",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:dcbae1c617e15a7161fdc3b0d68dc7f8274c364808e2374c018f0bf40d3acf7b",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    }
+  ],
   "nav": [
-  {
-    "label": "首页",
-    "href": "/"
-  },
-  {
-    "label": "价格",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "首页",
+      "href": "/"
+    },
+    {
+      "label": "价格",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#1a1613",
-  "surface": "#26211b",
-  "text": "#f3ede2",
-  "accent": "#17715f",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "首屏＝左标题右照片的一条上带，下面整幅横铺一块两栏的对账台；往下按访客的疑问顺序走：算例、口径、边界、核对与核价、收尾回",
-  "navigationModel": "页眉左侧是双横标与宋体字标，首页 / 价格 / 联系三链接成组紧随靠左，右端一枚纸色描边按钮「算月账单」指回工具；页脚三",
-  "heroComposition": "左上宋体两行标题＋一句导语＋两枚下划线文字链接，右上 4:3 小幅压暗照片与一行图注，二者同一顶线；工具在其下方横跨整幅",
-  "radiusFamily": "一个圆角族：面板 6px、控件 4px、图片 6px、按钮 4px，不做胶囊",
-  "buttonGeometry": "实心矩形，48px 高、4px 圆角、左右 20px 内边距；主按钮唯一核对青填充配纸色字；次按钮透明底＋1.5px 纸",
-  "surfaceTreatment": "两级明度：案面 #1A1613 与面板 #26211B；票据白 #F6F1E6 是第二表面，只给对账台、价目表、方案卡与",
-  "backgroundTexture": "无纹理：案子是平净的深褐，唯一的『质地』是代码画出来的差额条与表格行距",
-  "dataDisplay": "真表格＋差额条：数字一律等宽右对齐，行间用纸色明度交替而不用线；没核到的站整行灰字、金额留空档；金额 26px/600，",
-  "iconLanguage": "1.5px 描边线性图标（24 栅格），只在必要处出现：外链、复制、核对戳；不给每张卡配图标，也不做彩色底块",
-  "sectionSequence": [
-    "opening",
-    "tool",
-    "example",
-    "how-we-calc",
-    "limits",
-    "data-freshness",
-    "closing",
-    "faq"
-  ],
-  "density": "compact",
-  "motion": "subtle",
-  "motionMotifs": [
-    "结果各行自上而下就位 240ms，差额条从 0 长到金额长度",
-    "主按钮按下下沉 1px，状态由青转深青",
-    "核价运行时抬头带下方一条进度条随抓取推进，reduced-motion 直接到终态"
-  ],
-  "typeScale": 1.5,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 72,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#1a1613",
     "surface": "#26211b",
     "text": "#f3ede2",
     "accent": "#17715f",
-    "secondary": "#f6f1e6",
-    "gradient": {
-      "angle": 195,
-      "from": "#1a211c",
-      "to": "#19312a"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "首屏＝左标题右照片的一条上带，下面整幅横铺一块两栏的对账台；往下按访客的疑问顺序走：算例、口径、边界、核对与核价、收尾回",
+    "navigationModel": "页眉左侧是双横标与宋体字标，首页 / 价格 / 联系三链接成组紧随靠左，右端一枚纸色描边按钮「算月账单」指回工具；页脚三",
+    "heroComposition": "左上宋体两行标题＋一句导语＋两枚下划线文字链接，右上 4:3 小幅压暗照片与一行图注，二者同一顶线；工具在其下方横跨整幅",
+    "radiusFamily": "一个圆角族：面板 6px、控件 4px、图片 6px、按钮 4px，不做胶囊",
+    "buttonGeometry": "实心矩形，48px 高、4px 圆角、左右 20px 内边距；主按钮唯一核对青填充配纸色字；次按钮透明底＋1.5px 纸",
+    "surfaceTreatment": "两级明度：案面 #1A1613 与面板 #26211B；票据白 #F6F1E6 是第二表面，只给对账台、价目表、方案卡与",
+    "backgroundTexture": "无纹理：案子是平净的深褐，唯一的『质地』是代码画出来的差额条与表格行距",
+    "dataDisplay": "真表格＋差额条：数字一律等宽右对齐，行间用纸色明度交替而不用线；没核到的站整行灰字、金额留空档；金额 26px/600，",
+    "iconLanguage": "1.5px 描边线性图标（24 栅格），只在必要处出现：外链、复制、核对戳；不给每张卡配图标，也不做彩色底块",
+    "sectionSequence": [
+      "opening",
+      "tool",
+      "example",
+      "how-we-calc",
+      "limits",
+      "data-freshness",
+      "closing",
+      "faq"
+    ],
+    "density": "compact",
+    "motion": "subtle",
+    "motionMotifs": [
+      "结果各行自上而下就位 240ms，差额条从 0 长到金额长度",
+      "主按钮按下下沉 1px，状态由青转深青",
+      "核价运行时抬头带下方一条进度条随抓取推进，reduced-motion 直接到终态"
+    ],
+    "typeScale": 1.5,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#1a1613",
+      "surface": "#26211b",
+      "text": "#f3ede2",
+      "accent": "#17715f",
+      "secondary": "#f6f1e6",
+      "gradient": {
+        "angle": 195,
+        "from": "#1a211c",
+        "to": "#19312a"
+      },
+      "font": "\"PingFang SC\",\"Source Han Sans SC\",\"Noto Sans CJK SC\",\"Microsoft YaHei\",sans-serif",
+      "headingFont": "\"Songti SC\",\"Source Han Serif SC\",\"Noto Serif CJK SC\",\"STSong\",serif"
     },
-    "font": "\"PingFang SC\",\"Source Han Sans SC\",\"Noto Sans CJK SC\",\"Microsoft YaHei\",sans-serif",
-    "headingFont": "\"Songti SC\",\"Source Han Serif SC\",\"Noto Serif CJK SC\",\"STSong\",serif"
-  },
-  "variantDefaults": {
-    "hero": "宋体 600，clamp(30px,3.6vw,46px)，行高 1.26，左对齐，两行为限；导语 17px/1.78，",
-    "button": "primary 主按钮：核对青 #17715F 实心、纸色字 #F6F1E6、48px 高、左右 20px 内边距、4p",
-    "input": "文字输入框：高 48px、1.5px #6E655A 边、4px 圆角、#FFFDF7 底、墨字 17px；hover",
-    "select": "下拉框：与 input 同族，appearance:none、右侧自绘 45° 双线段箭头（width 9px、2px",
-    "tool": "对账台：票据白面板、6px 圆角、顶部核对青抬头带放 h2；本体两栏 340px / 自适应，栏距 32px，内边距 2",
-    "table": "真表格：首列行标签左对齐，数字列右对齐等宽；行间 #F6F1E6 / #EFE9DB 交替，只有表头下一条 1.5px",
-    "cards": "纸面卡：24px 内边距、无描边无投影、标题 17px 黑体、正文 15px、一组卡等高",
-    "faq": "单列问答：问句 17px 黑体 600、答句正文色 17px；问答之间 20px、两组之间 32px，不画线不折叠",
-    "media": "照片一律圆角 6px、saturate .86、brightness .94，不加投影与描边；图注 13px 次级色、限",
-    "footer": "面板色反白：三组链接 15px、组标题 14px 次级色、一行 13px 小字；靠 48px 间距分组，不画分隔线",
-    "textarea": "多行文本域：与 input 同族，min-height 144px，行高 1.7，右下角可拖拽",
-    "upload": "本站没有上传区（工具吃数字，不吃文件）。若日后出现：2px 虚线投放区、可见边界、区内一枚「选择文件」实心按钮，拖过时描"
-  },
-  "aestheticDirection": "墨案对账",
-  "customDialect": {
-    "space": {
-      "related": 0.9,
-      "group": 1.1,
-      "section": 1.25
+    "variantDefaults": {
+      "hero": "宋体 600，clamp(30px,3.6vw,46px)，行高 1.26，左对齐，两行为限；导语 17px/1.78，",
+      "button": "primary 主按钮：核对青 #17715F 实心、纸色字 #F6F1E6、48px 高、左右 20px 内边距、4p",
+      "input": "文字输入框：高 48px、1.5px #6E655A 边、4px 圆角、#FFFDF7 底、墨字 17px；hover",
+      "select": "下拉框：与 input 同族，appearance:none、右侧自绘 45° 双线段箭头（width 9px、2px",
+      "tool": "对账台：票据白面板、6px 圆角、顶部核对青抬头带放 h2；本体两栏 340px / 自适应，栏距 32px，内边距 2",
+      "table": "真表格：首列行标签左对齐，数字列右对齐等宽；行间 #F6F1E6 / #EFE9DB 交替，只有表头下一条 1.5px",
+      "cards": "纸面卡：24px 内边距、无描边无投影、标题 17px 黑体、正文 15px、一组卡等高",
+      "faq": "单列问答：问句 17px 黑体 600、答句正文色 17px；问答之间 20px、两组之间 32px，不画线不折叠",
+      "media": "照片一律圆角 6px、saturate .86、brightness .94，不加投影与描边；图注 13px 次级色、限",
+      "footer": "面板色反白：三组链接 15px、组标题 14px 次级色、一行 13px 小字；靠 48px 间距分组，不画分隔线",
+      "textarea": "多行文本域：与 input 同族，min-height 144px，行高 1.7，右下角可拖拽",
+      "upload": "本站没有上传区（工具吃数字，不吃文件）。若日后出现：2px 虚线投放区、可见边界、区内一枚「选择文件」实心按钮，拖过时描"
     },
-    "displayFloorBoost": 1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.8,
-      "distance": 1,
-      "ease": "cubic-bezier(0.2,0,0,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "按自己的用量，算出跨站月账单",
-    "lede": "填上每月的 token 用量，看几家站在同一张表上各要多少钱、差多少，每个数字都带出处与核对日期。"
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav",
-        "variant": "细页眉：左侧 26px 双横标与宋体字标「API 聚合网站」，首页 / 价格 / 联系三个链接成组紧随靠左，右端一枚纸色",
-        "label": "站点头部"
+    "aestheticDirection": "墨案对账",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1.1,
+        "section": 1.25
       },
-      {
-        "type": "row",
-        "variant": "首屏上带：左 7 栏是宋体两行标题、一句导语与两枚带下划线的安静链接；右 4 栏是压暗的小幅照片与一行图注，同一顶线；≤",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "hero",
-                "variant": "宋体 clamp(30px,3.6vw,46px) 两行标题＋17px 导语（opening 段原文）＋「算我的月账单」",
-                "emphasis": "lead",
-                "motion": "无入场动画；导语按 opacity 120ms 淡入"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 4,
-            "collapse": "hide",
-            "children": [
-              {
-                "type": "media",
-                "variant": "4:3 小幅照片，压暗 94%，圆角 6px，图注 13px 在其下；不与对账台相接",
-                "source": "tool",
-                "motion": "无"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "variant": "对账台整幅横铺，与标题区共用同一条左边缘",
-        "children": [
-          {
-            "type": "group",
-            "span": 12,
-            "children": [
-              {
-                "type": "tool",
-                "variant": "票据白面板：顶部一条核对青抬头带放 h2「先算你自己的月账单」；左栏 300–340px 表单（模型下拉 / 每月输入",
-                "source": "tool",
-                "emphasis": "lead",
-                "capability": "cross-site-token-bill",
-                "motion": "主按钮按下下沉 1px；结果各行自上而下就位 240ms，差额条从 0 长到金额长度；prefers-reduced-m"
-              },
-              {
-                "type": "tool",
-                "variant": "同一块面板的第二档，不另起一张卡：模型换成按张 / 按秒 / 按百万像素 / 按千字符计时，两个 token 字段合并成",
-                "source": "tool",
-                "capability": "output-unit-bill"
-              },
-              {
-                "type": "tool",
-                "variant": "同一块面板的累计口径：月数 1/3/6/12，每条结果右侧追加这段月数的累计支出与累计差额",
-                "source": "tool",
-                "capability": "multi-month-total"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "variant": "算例：文字 8 栏、照片 4 栏",
-        "children": [
-          {
-            "type": "group",
-            "span": 8,
-            "children": [
-              {
-                "type": "table",
-                "variant": "真表格七列：站点 / 模型与单位 / 公布单价 / 示例月账单 / 与最低差额 / 出处页 / 核对日期；数字列右对齐等",
-                "source": "example",
-                "mobilePresentation": "cards",
-                "motion": "无"
-              },
-              {
-                "type": "tool",
-                "variant": "表格上方一枚安静检索：输入站点或模型名筛出价目行；无匹配时给一行「这条还没收录」，不留空表",
-                "source": "example",
-                "capability": "price-table-finder"
-              },
-              {
-                "type": "cards",
-                "variant": "表下三条 15px 小注（为什么只算一个模型 / 按张的条目怎么乘 / 表里那条未核对），横排三栏，无图标无边框",
-                "source": "example"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 4,
-            "children": [
-              {
-                "type": "media",
-                "variant": "竖幅 4:5 照片贴右栏顶线，图注 13px 两行",
-                "source": "example"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "variant": "口径：文字 7 栏、折算条与照片 5 栏",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "六条口径按 2×3 排出，每条 h3 17px 黑体＋p 15px；无图标、无边框，靠 20px 间距分组",
-                "source": "how-we-calc"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "tool",
-                "variant": "一条窄折算条：张数输入＋分辨率下拉＋一行结果「每月 524.29 百万像素」，票据白底、与下方照片同宽",
-                "source": "how-we-calc",
-                "capability": "megapixel-fold"
-              },
-              {
-                "type": "media",
-                "variant": "4:3 照片，圆角 6px，图注 13px",
-                "source": "how-we-calc"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 12,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "五条边界分两栏的横条，标题 17px 黑体、正文 15px；条间不画线",
-                "source": "limits"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "variant": "核对与核价入口：文字 7 栏、核价面板 5 栏",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "prose",
-                "variant": "h2＋一段正文＋三条要点竖排，要点标题 17px、正文 15px",
-                "source": "data-freshness"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "tool",
-                "variant": "核价入口：一枚站点下拉＋「核价这一站」按钮；未购买时同形降到纸面灰并写明「先购买核价次数」并链到价格页；成功后在同一位置",
-                "source": "data-freshness",
-                "capability": "cloud-price-check"
-              },
-              {
-                "type": "media",
-                "variant": "1:1 小幅照片，图注 13px",
-                "source": "data-freshness"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "group",
-        "children": [
-          {
-            "type": "prose",
-            "variant": "收尾：宋体一句 26px＋正文一句，单独一段，不与上一段的留白相同（68px 上一档 40px）",
-            "source": "closing"
-          },
-          {
-            "type": "actions",
-            "variant": "一枚主按钮样式的页内链接 href=#tool，文字用工具自己的动词「用我上个月的用量算一遍」",
-            "label": "回到工具"
-          }
-        ]
-      },
-      {
-        "type": "faq",
-        "variant": "单列五问：问句 17px 黑体 600、答句正文色 17px；问答之间 20px，两组之间 32px，不画线不折叠"
-      },
-      {
-        "type": "footer",
-        "variant": "面板色反白：三组链接（价格与核价 / 本站 / 规则）＋字标＋一行 13px 小字，靠 48px 间距分组不画线"
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.8,
+        "distance": 1,
+        "ease": "cubic-bezier(0.2,0,0,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/": {
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "按自己的用量，算出跨站月账单",
+      "lede": "填上每月的 token 用量，看几家站在同一张表上各要多少钱、差多少，每个数字都带出处与核对日期。"
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -739,7 +515,7 @@
           "children": [
             {
               "type": "prose",
-              "variant": "收尾：宋体一句 26px＋正文一句，单独一段，与上一段的留白不同（68px 上一档 40px）",
+              "variant": "收尾：宋体一句 26px＋正文一句，单独一段，不与上一段的留白相同（68px 上一档 40px）",
               "source": "closing"
             },
             {
@@ -751,7 +527,7 @@
         },
         {
           "type": "faq",
-          "variant": "单列五问：问句 17px 黑体 600、答句正文色 17px；问答之间 20px、两组之间 32px，不画线不折叠"
+          "variant": "单列五问：问句 17px 黑体 600、答句正文色 17px；问答之间 20px，两组之间 32px，不画线不折叠"
         },
         {
           "type": "footer",
@@ -760,1374 +536,1621 @@
       ]
     }
   },
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "h1「API 聚合网站价格：专业版与 7 天核价包」＋一句导语＋三枚去结账的文字链接",
-          "emphasis": "lead"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 12,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "四张方案卡并排、等高：免费版 $0；专业版（月付）大字 $6/月，标「多数人选」；专业版（年付）大字 $5/月（折合），",
-                  "source": "plans",
-                  "motion": "无"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 12,
-              "children": [
-                {
-                  "type": "table",
-                  "variant": "四方案差别表：首列行标签，其余四列等宽；行间纸色明度交替，只有表头下一条 1.5px 墨线",
-                  "source": "compare",
-                  "mobilePresentation": "cards"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "prose",
-                  "variant": "结账与发票一段，17px，链到联系页",
-                  "source": "checkout"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 4,
-              "children": [
-                {
-                  "type": "media",
-                  "variant": "4:3 照片（打印单据与卡片），图注 13px",
-                  "source": "checkout"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "faq",
-          "variant": "四条问句单列，不折叠"
-        },
-        {
-          "type": "footer"
-        }
-      ]
+  "routeCompositions": {
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "细页眉：左侧 26px 双横标与宋体字标「API 聚合网站」，首页 / 价格 / 联系三个链接成组紧随靠左，右端一枚纸色",
+            "label": "站点头部"
+          },
+          {
+            "type": "row",
+            "variant": "首屏上带：左 7 栏是宋体两行标题、一句导语与两枚带下划线的安静链接；右 4 栏是压暗的小幅照片与一行图注，同一顶线；≤",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "宋体 clamp(30px,3.6vw,46px) 两行标题＋17px 导语（opening 段原文）＋「算我的月账单」",
+                    "emphasis": "lead",
+                    "motion": "无入场动画；导语按 opacity 120ms 淡入"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 4,
+                "collapse": "hide",
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "4:3 小幅照片，压暗 94%，圆角 6px，图注 13px 在其下；不与对账台相接",
+                    "source": "tool",
+                    "motion": "无"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "variant": "对账台整幅横铺，与标题区共用同一条左边缘",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "票据白面板：顶部一条核对青抬头带放 h2「先算你自己的月账单」；左栏 300–340px 表单（模型下拉 / 每月输入",
+                    "source": "tool",
+                    "emphasis": "lead",
+                    "capability": "cross-site-token-bill",
+                    "motion": "主按钮按下下沉 1px；结果各行自上而下就位 240ms，差额条从 0 长到金额长度；prefers-reduced-m"
+                  },
+                  {
+                    "type": "tool",
+                    "variant": "同一块面板的第二档，不另起一张卡：模型换成按张 / 按秒 / 按百万像素 / 按千字符计时，两个 token 字段合并成",
+                    "source": "tool",
+                    "capability": "output-unit-bill"
+                  },
+                  {
+                    "type": "tool",
+                    "variant": "同一块面板的累计口径：月数 1/3/6/12，每条结果右侧追加这段月数的累计支出与累计差额",
+                    "source": "tool",
+                    "capability": "multi-month-total"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "variant": "算例：文字 8 栏、照片 4 栏",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "table",
+                    "variant": "真表格七列：站点 / 模型与单位 / 公布单价 / 示例月账单 / 与最低差额 / 出处页 / 核对日期；数字列右对齐等",
+                    "source": "example",
+                    "mobilePresentation": "cards",
+                    "motion": "无"
+                  },
+                  {
+                    "type": "tool",
+                    "variant": "表格上方一枚安静检索：输入站点或模型名筛出价目行；无匹配时给一行「这条还没收录」，不留空表",
+                    "source": "example",
+                    "capability": "price-table-finder"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "表下三条 15px 小注（为什么只算一个模型 / 按张的条目怎么乘 / 表里那条未核对），横排三栏，无图标无边框",
+                    "source": "example"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 4,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "竖幅 4:5 照片贴右栏顶线，图注 13px 两行",
+                    "source": "example"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "variant": "口径：文字 7 栏、折算条与照片 5 栏",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "六条口径按 2×3 排出，每条 h3 17px 黑体＋p 15px；无图标、无边框，靠 20px 间距分组",
+                    "source": "how-we-calc"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "一条窄折算条：张数输入＋分辨率下拉＋一行结果「每月 524.29 百万像素」，票据白底、与下方照片同宽",
+                    "source": "how-we-calc",
+                    "capability": "megapixel-fold"
+                  },
+                  {
+                    "type": "media",
+                    "variant": "4:3 照片，圆角 6px，图注 13px",
+                    "source": "how-we-calc"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "五条边界分两栏的横条，标题 17px 黑体、正文 15px；条间不画线",
+                    "source": "limits"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "variant": "核对与核价入口：文字 7 栏、核价面板 5 栏",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "h2＋一段正文＋三条要点竖排，要点标题 17px、正文 15px",
+                    "source": "data-freshness"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "核价入口：一枚站点下拉＋「核价这一站」按钮；未购买时同形降到纸面灰并写明「先购买核价次数」并链到价格页；成功后在同一位置",
+                    "source": "data-freshness",
+                    "capability": "cloud-price-check"
+                  },
+                  {
+                    "type": "media",
+                    "variant": "1:1 小幅照片，图注 13px",
+                    "source": "data-freshness"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "收尾：宋体一句 26px＋正文一句，单独一段，与上一段的留白不同（68px 上一档 40px）",
+                "source": "closing"
+              },
+              {
+                "type": "actions",
+                "variant": "一枚主按钮样式的页内链接 href=#tool，文字用工具自己的动词「用我上个月的用量算一遍」",
+                "label": "回到工具"
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "variant": "单列五问：问句 17px 黑体 600、答句正文色 17px；问答之间 20px、两组之间 32px，不画线不折叠"
+          },
+          {
+            "type": "footer",
+            "variant": "面板色反白：三组链接（价格与核价 / 本站 / 规则）＋字标＋一行 13px 小字，靠 48px 间距分组不画线"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "h1「API 聚合网站价格：专业版与 7 天核价包」＋一句导语＋三枚去结账的文字链接",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "四张方案卡并排、等高：免费版 $0；专业版（月付）大字 $6/月，标「多数人选」；专业版（年付）大字 $5/月（折合），",
+                    "source": "plans",
+                    "motion": "无"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "table",
+                    "variant": "四方案差别表：首列行标签，其余四列等宽；行间纸色明度交替，只有表头下一条 1.5px 墨线",
+                    "source": "compare",
+                    "mobilePresentation": "cards"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "结账与发票一段，17px，链到联系页",
+                    "source": "checkout"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 4,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "4:3 照片（打印单据与卡片），图注 13px",
+                    "source": "checkout"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "variant": "四条问句单列，不折叠"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "h1「联系 API 聚合网站」＋一句导语，左对齐",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "variant": "表单在左、要写什么在右，表单粘附",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "票据白表单本体：邮箱输入框、来信类别下拉（自绘箭头）、正文多行文本域、实心青提交主按钮「把这封信发出去」；按钮下一行状态",
+                    "emphasis": "lead",
+                    "capability": "contact-message",
+                    "motion": "提交时按钮就地换成进度并禁用，成功后状态行淡入 160ms"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "16:9 照片，圆角 6px，图注 13px",
+                    "source": "what-to-write"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "五类来信竖排：h3 17px＋p 15px，类与类之间 20px，不画线",
+                    "source": "what-to-write"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "处理顺序一段＋两句说明",
+                    "source": "how-we-reply"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 4,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "四条帮不上的事，h3 17px＋p 15px 竖排；末尾一枚文字链接回首页工具",
+                    "source": "cannot-help"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "h1＋一段导语（opening 原文），左对齐"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "h2 26px＋正文 17px/1.78，限 36em；段间 20px、节间 32px",
+                    "source": "on-device"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "同上",
+                    "source": "cloud-run"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "同上，内部要点用 ul，行间 8px",
+                    "source": "not-collected"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "同上",
+                    "source": "requests"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "同上",
+                    "source": "scope"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 3,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "actions",
+                    "variant": "相关条款四条竖排文字链接（使用条款 / 退款与取消 / Cookie 说明 / 回首页工具），14px，之间 12px"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "h1＋一段导语（opening 原文），左对齐"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "h2 26px＋正文 17px/1.78，限 36em",
+                    "source": "what-we-do"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "同上；单位用真表格时按纸面表格样式",
+                    "source": "price-units"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "同上",
+                    "source": "no-key"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "同上",
+                    "source": "status"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "同上",
+                    "source": "warranty"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "同上",
+                    "source": "independence"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "同上",
+                    "source": "changes"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 3,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "actions",
+                    "variant": "相关条款四条竖排文字链接（隐私说明 / 退款与取消 / Cookie 说明 / 回首页工具），14px"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refunds/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "h1＋一段导语（opening 原文），左对齐"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "h2 26px＋正文 17px/1.78，限 36em",
+                    "source": "delivered"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "同上",
+                    "source": "refundable"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "同上，申请步骤用 ol 编号（真序列才编号）",
+                    "source": "how-to-ask"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "同上",
+                    "source": "cancel"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "同上",
+                    "source": "boundaries"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 3,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "actions",
+                    "variant": "相关条款四条竖排文字链接（价格页 / 联系 / 使用条款 / 回首页工具），14px"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "h1＋一段导语（opening 原文），左对齐"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "h2 26px＋正文 17px/1.78，四个要点用 ul，每个要点 h3 17px＋p 15px",
+                    "source": "free-lane"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "同上",
+                    "source": "session"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "同上",
+                    "source": "providers"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "同上",
+                    "source": "outbound"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "同上",
+                    "source": "clear"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 3,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "actions",
+                    "variant": "相关条款四条竖排文字链接（隐私说明 / 使用条款 / 价格页 / 回首页工具），14px"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
     }
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "h1「联系 API 聚合网站」＋一句导语，左对齐",
-          "emphasis": "lead"
-        },
-        {
-          "type": "row",
-          "variant": "表单在左、要写什么在右，表单粘附",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "sticky": true,
-              "children": [
-                {
-                  "type": "tool",
-                  "variant": "票据白表单本体：邮箱输入框、来信类别下拉（自绘箭头）、正文多行文本域、实心青提交主按钮「把这封信发出去」；按钮下一行状态",
-                  "emphasis": "lead",
-                  "capability": "contact-message",
-                  "motion": "提交时按钮就地换成进度并禁用，成功后状态行淡入 160ms"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "media",
-                  "variant": "16:9 照片，圆角 6px，图注 13px",
-                  "source": "what-to-write"
-                },
-                {
-                  "type": "cards",
-                  "variant": "五类来信竖排：h3 17px＋p 15px，类与类之间 20px，不画线",
-                  "source": "what-to-write"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "prose",
-                  "variant": "处理顺序一段＋两句说明",
-                  "source": "how-we-reply"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 4,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "四条帮不上的事，h3 17px＋p 15px 竖排；末尾一枚文字链接回首页工具",
-                  "source": "cannot-help"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "h1＋一段导语（opening 原文），左对齐"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 8,
-              "children": [
-                {
-                  "type": "prose",
-                  "variant": "h2 26px＋正文 17px/1.78，限 36em；段间 20px、节间 32px",
-                  "source": "on-device"
-                },
-                {
-                  "type": "prose",
-                  "variant": "同上",
-                  "source": "cloud-run"
-                },
-                {
-                  "type": "prose",
-                  "variant": "同上，内部要点用 ul，行间 8px",
-                  "source": "not-collected"
-                },
-                {
-                  "type": "prose",
-                  "variant": "同上",
-                  "source": "requests"
-                },
-                {
-                  "type": "prose",
-                  "variant": "同上",
-                  "source": "scope"
-                }
-              ]
-            },
-            {
-              "type": "aside",
-              "span": 3,
-              "sticky": true,
-              "children": [
-                {
-                  "type": "actions",
-                  "variant": "相关条款四条竖排文字链接（使用条款 / 退款与取消 / Cookie 说明 / 回首页工具），14px，之间 12px"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "h1＋一段导语（opening 原文），左对齐"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 8,
-              "children": [
-                {
-                  "type": "prose",
-                  "variant": "h2 26px＋正文 17px/1.78，限 36em",
-                  "source": "what-we-do"
-                },
-                {
-                  "type": "prose",
-                  "variant": "同上；单位用真表格时按纸面表格样式",
-                  "source": "price-units"
-                },
-                {
-                  "type": "prose",
-                  "variant": "同上",
-                  "source": "no-key"
-                },
-                {
-                  "type": "prose",
-                  "variant": "同上",
-                  "source": "status"
-                },
-                {
-                  "type": "prose",
-                  "variant": "同上",
-                  "source": "warranty"
-                },
-                {
-                  "type": "prose",
-                  "variant": "同上",
-                  "source": "independence"
-                },
-                {
-                  "type": "prose",
-                  "variant": "同上",
-                  "source": "changes"
-                }
-              ]
-            },
-            {
-              "type": "aside",
-              "span": 3,
-              "sticky": true,
-              "children": [
-                {
-                  "type": "actions",
-                  "variant": "相关条款四条竖排文字链接（隐私说明 / 退款与取消 / Cookie 说明 / 回首页工具），14px"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refunds/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "h1＋一段导语（opening 原文），左对齐"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 8,
-              "children": [
-                {
-                  "type": "prose",
-                  "variant": "h2 26px＋正文 17px/1.78，限 36em",
-                  "source": "delivered"
-                },
-                {
-                  "type": "prose",
-                  "variant": "同上",
-                  "source": "refundable"
-                },
-                {
-                  "type": "prose",
-                  "variant": "同上，申请步骤用 ol 编号（真序列才编号）",
-                  "source": "how-to-ask"
-                },
-                {
-                  "type": "prose",
-                  "variant": "同上",
-                  "source": "cancel"
-                },
-                {
-                  "type": "prose",
-                  "variant": "同上",
-                  "source": "boundaries"
-                }
-              ]
-            },
-            {
-              "type": "aside",
-              "span": 3,
-              "sticky": true,
-              "children": [
-                {
-                  "type": "actions",
-                  "variant": "相关条款四条竖排文字链接（价格页 / 联系 / 使用条款 / 回首页工具），14px"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "h1＋一段导语（opening 原文），左对齐"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 8,
-              "children": [
-                {
-                  "type": "prose",
-                  "variant": "h2 26px＋正文 17px/1.78，四个要点用 ul，每个要点 h3 17px＋p 15px",
-                  "source": "free-lane"
-                },
-                {
-                  "type": "prose",
-                  "variant": "同上",
-                  "source": "session"
-                },
-                {
-                  "type": "prose",
-                  "variant": "同上",
-                  "source": "providers"
-                },
-                {
-                  "type": "prose",
-                  "variant": "同上",
-                  "source": "outbound"
-                },
-                {
-                  "type": "prose",
-                  "variant": "同上",
-                  "source": "clear"
-                }
-              ]
-            },
-            {
-              "type": "aside",
-              "span": 3,
-              "sticky": true,
-              "children": [
-                {
-                  "type": "actions",
-                  "variant": "相关条款四条竖排文字链接（隐私说明 / 使用条款 / 价格页 / 回首页工具），14px"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  }
-},
   "capabilities": [
-  {
-    "id": "price-table-finder",
-    "title": "在价目表里找站点或模型",
-    "summary": "在首页算例那张价目表里按站点或模型名筛出价目行，看单价、出处与核对日期。",
-    "operation": "dataset-query",
-    "params": {
-      "source": "example",
-      "pageSize": 25,
-      "searchColumns": [
-        "0",
-        "1"
+    {
+      "id": "price-table-finder",
+      "title": "在价目表里找站点或模型",
+      "summary": "在首页算例那张价目表里按站点或模型名筛出价目行，看单价、出处与核对日期。",
+      "operation": "dataset-query",
+      "params": {
+        "source": "example",
+        "pageSize": 25,
+        "searchColumns": [
+          "0",
+          "1"
+        ],
+        "statusFilter": true
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "检索在浏览器内完成，不发送任何输入。",
+      "inputs": [
+        {
+          "id": "query",
+          "kind": "text",
+          "label": "站点或模型名",
+          "placeholder": "例如 RelaySwitch 或 Gemini"
+        }
       ],
-      "statusFilter": true
-    },
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "检索在浏览器内完成，不发送任何输入。",
-    "inputs": [
-      {
-        "id": "query",
-        "kind": "text",
-        "label": "站点或模型名",
-        "placeholder": "例如 RelaySwitch 或 Gemini"
-      }
-    ],
-    "outputs": [
-      {
-        "kind": "table",
-        "label": "筛出的价目行"
-      }
-    ],
-    "states": {
-      "idle": "表格按原样显示全部行",
-      "working": "随输入即时筛，不出进度",
-      "success": "只留匹配的行，行数与「共 N 条」",
-      "error": "检索不可用时退回整张表并说明",
-      "empty": "「这条还没收录，可以写信告诉本站」并链到 /contact/"
-    },
-    "validation": [
-      {
-        "id": "min-len",
-        "rule": "少于 2 个字符时不筛选",
-        "message": "至少写两个字再筛"
-      }
-    ],
-    "limits": {
-      "notes": "只筛这一页已有的价目行，不联网取价"
-    },
-    "telemetry": [
-      "search"
-    ]
-  },
-  {
-    "id": "megapixel-fold",
-    "title": "按百万像素折算每月生成量",
-    "summary": "把每月张数与分辨率折成百万像素，好与按 MP 标价的站放在同一把尺上。",
-    "operation": "formula",
-    "params": {
-      "expression": "images * megapixels_per_image",
-      "precision": 2,
-      "unit": "MP"
-    },
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "在浏览器内算，不上传。",
-    "inputs": [
-      {
-        "id": "images",
-        "kind": "number",
-        "label": "每月张数",
-        "placeholder": "500",
-        "required": true
+      "outputs": [
+        {
+          "kind": "table",
+          "label": "筛出的价目行"
+        }
+      ],
+      "states": {
+        "idle": "表格按原样显示全部行",
+        "working": "随输入即时筛，不出进度",
+        "success": "只留匹配的行，行数与「共 N 条」",
+        "error": "检索不可用时退回整张表并说明",
+        "empty": "「这条还没收录，可以写信告诉本站」并链到 /contact/"
       },
-      {
-        "id": "megapixels_per_image",
-        "kind": "select",
-        "label": "分辨率",
-        "required": true,
-        "options": [
-          {
-            "value": "1.048576",
-            "label": "1024×1024（1.05 MP）"
-          },
-          {
-            "value": "1.572864",
-            "label": "1536×1024（1.57 MP）"
-          },
-          {
-            "value": "4.194304",
-            "label": "2048×2048（4.19 MP）"
-          }
-        ]
-      }
-    ],
-    "outputs": [
-      {
-        "kind": "value",
-        "label": "每月百万像素"
-      }
-    ],
-    "states": {
-      "idle": "等你填张数",
-      "working": "即时计算",
-      "success": "每月 524.29 百万像素",
-      "error": "填的不是数字时提示「只填数字」",
-      "empty": "与 idle 相同"
+      "validation": [
+        {
+          "id": "min-len",
+          "rule": "少于 2 个字符时不筛选",
+          "message": "至少写两个字再筛"
+        }
+      ],
+      "limits": {
+        "notes": "只筛这一页已有的价目行，不联网取价"
+      },
+      "telemetry": [
+        "search"
+      ]
     },
-    "validation": [
-      {
-        "id": "non-negative",
-        "rule": "张数 ≥ 0",
-        "message": "张数不能是负数"
-      }
-    ],
-    "limits": {
-      "notes": "只做单位折算，不给价格"
-    },
-    "telemetry": [
-      "task-complete"
-    ]
-  }
-],
+    {
+      "id": "megapixel-fold",
+      "title": "按百万像素折算每月生成量",
+      "summary": "把每月张数与分辨率折成百万像素，好与按 MP 标价的站放在同一把尺上。",
+      "operation": "formula",
+      "params": {
+        "expression": "images * megapixels_per_image",
+        "precision": 2,
+        "unit": "MP"
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "在浏览器内算，不上传。",
+      "inputs": [
+        {
+          "id": "images",
+          "kind": "number",
+          "label": "每月张数",
+          "placeholder": "500",
+          "required": true
+        },
+        {
+          "id": "megapixels_per_image",
+          "kind": "select",
+          "label": "分辨率",
+          "required": true,
+          "options": [
+            {
+              "value": "1.048576",
+              "label": "1024×1024（1.05 MP）"
+            },
+            {
+              "value": "1.572864",
+              "label": "1536×1024（1.57 MP）"
+            },
+            {
+              "value": "4.194304",
+              "label": "2048×2048（4.19 MP）"
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "value",
+          "label": "每月百万像素"
+        }
+      ],
+      "states": {
+        "idle": "等你填张数",
+        "working": "即时计算",
+        "success": "每月 524.29 百万像素",
+        "error": "填的不是数字时提示「只填数字」",
+        "empty": "与 idle 相同"
+      },
+      "validation": [
+        {
+          "id": "non-negative",
+          "rule": "张数 ≥ 0",
+          "message": "张数不能是负数"
+        }
+      ],
+      "limits": {
+        "notes": "只做单位折算，不给价格"
+      },
+      "telemetry": [
+        "task-complete"
+      ]
+    }
+  ],
   "toolSpecs": [
-  {
-    "id": "cross-site-token-bill",
-    "title": "跨站 token 月账单",
-    "jtbd": "把访客填写的每月输入 token 数与输出 token 数，乘以随页面打包的几家站点各自公布的每百万 token 单价，逐站算出月账单金额与最便宜一家的差额，并在每个金额旁显示价格出处链接与核对日期，价格未经核对的站显示「未核对」而不给数字。",
-    "inputs": [
-      {
-        "id": "model",
-        "kind": "select",
-        "label": "模型（按每百万 token 计）",
-        "required": true,
-        "options": [
-          {
-            "value": "gemini-3-8-flash",
-            "label": "Gemini 3.8 Flash"
+    {
+      "id": "cross-site-token-bill",
+      "title": "跨站 token 月账单",
+      "jtbd": "把访客填写的每月输入 token 数与输出 token 数，乘以随页面打包的几家站点各自公布的每百万 token 单价，逐站算出月账单金额与最便宜一家的差额，并在每个金额旁显示价格出处链接与核对日期，价格未经核对的站显示「未核对」而不给数字。",
+      "inputs": [
+        {
+          "id": "model",
+          "kind": "select",
+          "label": "模型（按每百万 token 计）",
+          "required": true,
+          "options": [
+            {
+              "value": "gemini-3-8-flash",
+              "label": "Gemini 3.8 Flash"
+            },
+            {
+              "value": "deepseek-v4-1-flash",
+              "label": "DeepSeek V4.1 Flash"
+            }
+          ]
+        },
+        {
+          "id": "input-tokens",
+          "kind": "number",
+          "label": "每月输入 token",
+          "placeholder": "30000000",
+          "required": true
+        },
+        {
+          "id": "output-tokens",
+          "kind": "number",
+          "label": "每月输出 token",
+          "placeholder": "10000000",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "各站月账单与差额",
+        "description": "每个站一行：公布单价、月账单、与最低差额、出处页、核对日期；没核到的站写「未核对」且不给金额"
+      },
+      "acceptance": [
+        {
+          "id": "gemini-30m-10m",
+          "given": {
+            "model": "gemini-3-8-flash",
+            "input-tokens": "30000000",
+            "output-tokens": "10000000"
           },
-          {
-            "value": "deepseek-v4-1-flash",
-            "label": "DeepSeek V4.1 Flash"
-          }
-        ]
-      },
-      {
-        "id": "input-tokens",
-        "kind": "number",
-        "label": "每月输入 token",
-        "placeholder": "30000000",
-        "required": true
-      },
-      {
-        "id": "output-tokens",
-        "kind": "number",
-        "label": "每月输出 token",
-        "placeholder": "10000000",
-        "required": true
-      }
-    ],
-    "output": {
-      "label": "各站月账单与差额",
-      "description": "每个站一行：公布单价、月账单、与最低差额、出处页、核对日期；没核到的站写「未核对」且不给金额"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "$37.28"
+            },
+            {
+              "kind": "contains",
+              "value": "$60.00"
+            },
+            {
+              "kind": "contains",
+              "value": "贵 $22.72"
+            },
+            {
+              "kind": "contains",
+              "value": "未核对"
+            },
+            {
+              "kind": "contains",
+              "value": "2026-12-02"
+            }
+          ]
+        },
+        {
+          "id": "zero-usage",
+          "given": {
+            "model": "gemini-3-8-flash",
+            "input-tokens": "0",
+            "output-tokens": "0"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "$0.00"
+            },
+            {
+              "kind": "non-empty"
+            }
+          ]
+        },
+        {
+          "id": "missing-output",
+          "given": {
+            "model": "gemini-3-8-flash",
+            "input-tokens": "30000000",
+            "output-tokens": ""
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "每月输出 token"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "价格表与算式随页面打包，在访客浏览器里算完；用量不上传。"
     },
-    "acceptance": [
-      {
-        "id": "gemini-30m-10m",
-        "given": {
-          "model": "gemini-3-8-flash",
-          "input-tokens": "30000000",
-          "output-tokens": "10000000"
+    {
+      "id": "output-unit-bill",
+      "title": "按输出单位的月账单",
+      "jtbd": "把访客选的模型对应的每月生成量（按秒、按张、按百万像素或按千字符）乘以随页面打包的各站公布的同一个模型的输出单价，逐站算出月账单与同币种最便宜一家的差额，每个金额旁显示出处链接与核对日期，该站没公布这个模型的单价时显示「未核对」而不给数字。",
+      "inputs": [
+        {
+          "id": "media-model",
+          "kind": "select",
+          "label": "生成媒体模型与计价单位",
+          "required": true,
+          "options": [
+            {
+              "value": "gpt-image-2-ext-1024",
+              "label": "gpt-image-2-ext · 按张（1024×1024）"
+            },
+            {
+              "value": "kling-video-sec",
+              "label": "Kling Video · 按秒"
+            },
+            {
+              "value": "tts-1k-chars",
+              "label": "语音合成 · 按千字符"
+            }
+          ]
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "$37.28"
-          },
-          {
-            "kind": "contains",
-            "value": "$60.00"
-          },
-          {
-            "kind": "contains",
-            "value": "贵 $22.72"
-          },
-          {
-            "kind": "contains",
-            "value": "未核对"
-          },
-          {
-            "kind": "contains",
-            "value": "2026-12-02"
-          }
-        ]
+        {
+          "id": "monthly-units",
+          "kind": "number",
+          "label": "每月生成量（张 / 秒 / 千字符）",
+          "placeholder": "500",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "各站月账单与差额（按输出单位）",
+        "description": "每站一行：公布单价、月账单、与最低差额、出处页、核对日期；该站没公布这个模型时整行写「未核对」"
       },
-      {
-        "id": "zero-usage",
-        "given": {
-          "model": "gemini-3-8-flash",
-          "input-tokens": "0",
-          "output-tokens": "0"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "$0.00"
+      "acceptance": [
+        {
+          "id": "image-500",
+          "given": {
+            "media-model": "gpt-image-2-ext-1024",
+            "monthly-units": "500"
           },
-          {
-            "kind": "non-empty"
-          }
-        ]
-      },
-      {
-        "id": "missing-output",
-        "given": {
-          "model": "gemini-3-8-flash",
-          "input-tokens": "30000000",
-          "output-tokens": ""
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "$4.25"
+            },
+            {
+              "kind": "contains",
+              "value": "$0.0085"
+            },
+            {
+              "kind": "contains",
+              "value": "最低"
+            }
+          ]
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "每月输出 token"
-          }
-        ],
-        "expectedState": "error"
-      }
+        {
+          "id": "image-1",
+          "given": {
+            "media-model": "gpt-image-2-ext-1024",
+            "monthly-units": "1"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "$0.0085"
+            },
+            {
+              "kind": "non-empty"
+            }
+          ]
+        },
+        {
+          "id": "missing-units",
+          "given": {
+            "media-model": "gpt-image-2-ext-1024",
+            "monthly-units": ""
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "每月生成量"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "在浏览器里乘，不上传。"
+    },
+    {
+      "id": "multi-month-total",
+      "title": "乘上月数的累计支出",
+      "jtbd": "把前一步算出的每个站月账单乘以访客选的月数（1、3、6、12），逐站给出这段月数的累计支出与同币种差额，并在每一条旁保留单价出处链接与核对日期。",
+      "inputs": [
+        {
+          "id": "input-tokens",
+          "kind": "number",
+          "label": "每月输入 token",
+          "placeholder": "30000000",
+          "required": true
+        },
+        {
+          "id": "output-tokens",
+          "kind": "number",
+          "label": "每月输出 token",
+          "placeholder": "10000000",
+          "required": true
+        },
+        {
+          "id": "month-count",
+          "kind": "select",
+          "label": "月数",
+          "required": true,
+          "options": [
+            {
+              "value": "1",
+              "label": "1 个月"
+            },
+            {
+              "value": "3",
+              "label": "3 个月"
+            },
+            {
+              "value": "6",
+              "label": "6 个月"
+            },
+            {
+              "value": "12",
+              "label": "12 个月"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "每个站的累计支出与累计差额",
+        "description": "每站一行：累计支出、与最低一家的累计差额，旁带单价出处与核对日期"
+      },
+      "acceptance": [
+        {
+          "id": "three-months",
+          "given": {
+            "input-tokens": "30000000",
+            "output-tokens": "10000000",
+            "month-count": "3"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "111.8"
+            },
+            {
+              "kind": "contains",
+              "value": "$180.00"
+            },
+            {
+              "kind": "contains",
+              "value": "3 个月"
+            }
+          ]
+        },
+        {
+          "id": "twelve-months",
+          "given": {
+            "input-tokens": "30000000",
+            "output-tokens": "10000000",
+            "month-count": "12"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "$720.00"
+            },
+            {
+              "kind": "non-empty"
+            }
+          ]
+        },
+        {
+          "id": "one-month",
+          "given": {
+            "input-tokens": "30000000",
+            "output-tokens": "10000000",
+            "month-count": "1"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "$37.28"
+            },
+            {
+              "kind": "non-empty"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "月数与累计都在浏览器里算，不上传。"
+    },
+    {
+      "id": "cloud-price-check",
+      "title": "云端核价",
+      "jtbd": "在访客购买核价后，由站方后端读取所选站点公开价格页的原文，用文本模型抽出该站每个模型的输入与输出单价，回引价格所在的原文句与抓取时间，并把这次结果与该站上一份快照价并排显示。",
+      "inputs": [
+        {
+          "id": "site",
+          "kind": "select",
+          "label": "核哪一站",
+          "required": true,
+          "options": [
+            {
+              "value": "relayswitch",
+              "label": "RelaySwitch"
+            },
+            {
+              "value": "crazyrouter",
+              "label": "Crazyrouter"
+            },
+            {
+              "value": "apimart",
+              "label": "APIMart"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "该站每个模型的单价、原文句与抓取时间",
+        "description": "一张表：模型、输入价、输出价、原文句、抓取时间，右侧并排该站上一份快照价"
+      },
+      "acceptance": [
+        {
+          "id": "one-site-check",
+          "given": {
+            "site": "relayswitch"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "抓取时间"
+            },
+            {
+              "kind": "contains",
+              "value": "原文句"
+            }
+          ]
+        },
+        {
+          "id": "needs-plan",
+          "given": {
+            "site": "crazyrouter"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "先购买"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "server",
+      "privacy": "upload-ephemeral",
+      "privacyNote": "这一次核价会把所选站点的地址与你的核价次数记到账号下，并送到站方服务器；免费比价不经过服务器。站点原文在抓取后按隐私说明保留快照。"
+    },
+    {
+      "id": "contact-message",
+      "title": "联系本站的表单",
+      "jtbd": "把访客写来的信件（邮箱、来信类别、正文）提交给本站，并在页面上显示这一封信的送达状态与回信会发到哪个邮箱。",
+      "inputs": [
+        {
+          "id": "email",
+          "kind": "text",
+          "label": "你的邮箱",
+          "placeholder": "name@example.com",
+          "required": true
+        },
+        {
+          "id": "topic",
+          "kind": "select",
+          "label": "来信类别",
+          "required": true,
+          "options": [
+            {
+              "value": "wrong-price",
+              "label": "价格写错了"
+            },
+            {
+              "value": "changed",
+              "label": "站点改价或关停"
+            },
+            {
+              "value": "listing",
+              "label": "想收录或想下架"
+            },
+            {
+              "value": "order",
+              "label": "订单、退款与次数"
+            },
+            {
+              "value": "privacy",
+              "label": "隐私与删除"
+            }
+          ]
+        },
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "正文：站点、模型、单价、页面链接与日期",
+          "placeholder": "哪一家站、哪条价格、哪一天核的",
+          "required": true,
+          "multiline": true
+        }
+      ],
+      "output": {
+        "label": "送达状态一行",
+        "description": "一行状态，说明这封信送出没有，以及回信发到哪个邮箱"
+      },
+      "acceptance": [
+        {
+          "id": "price-fix",
+          "given": {
+            "email": "dev@example.com",
+            "topic": "wrong-price",
+            "message": "Crazyrouter Gemini 3.8 Flash 输入价写成 $0.75，2026-12-02 我看页面是 $0.70"
+          },
+          "expect": [
+            {
+              "kind": "non-empty"
+            }
+          ]
+        },
+        {
+          "id": "missing-email",
+          "given": {
+            "email": "",
+            "topic": "wrong-price",
+            "message": "价格写错了"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "邮箱"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "server",
+      "privacy": "upload-ephemeral",
+      "privacyNote": "信件内容只送到本站的联系入口，用来回信；不收 API Key。"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "formula",
+      "dataset-query"
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "价格表与算式随页面打包，在访客浏览器里算完；用量不上传。"
+    "toolPromises": [
+      "把访客填写的每月输入 token 数与输出 token 数，乘以随页面打包的几家站点各自公布的每百万 token 单价，逐站算出月账单金额与最便宜一家的差额，并在每个金额旁显示价格出处链接与核对日期，价格未经核对的站显示「未核对」而不给数字。",
+      "把访客选的模型对应的每月生成量（按秒、按张、按百万像素或按千字符）乘以随页面打包的各站公布的同一个模型的输出单价，逐站算出月账单与同币种最便宜一家的差额，每个金额旁显示出处链接与核对日期，该站没公布这个模型的单价时显示「未核对」而不给数字。",
+      "把前一步算出的每个站月账单乘以访客选的月数（1、3、6、12），逐站给出这段月数的累计支出与同币种差额，并在每一条旁保留单价出处链接与核对日期。",
+      "在访客购买核价后，由站方后端读取所选站点公开价格页的原文，用文本模型抽出该站每个模型的输入与输出单价，回引价格所在的原文句与抓取时间，并把这次结果与该站上一份快照价并排显示。"
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
   },
-  {
-    "id": "output-unit-bill",
-    "title": "按输出单位的月账单",
-    "jtbd": "把访客选的模型对应的每月生成量（按秒、按张、按百万像素或按千字符）乘以随页面打包的各站公布的同一个模型的输出单价，逐站算出月账单与同币种最便宜一家的差额，每个金额旁显示出处链接与核对日期，该站没公布这个模型的单价时显示「未核对」而不给数字。",
-    "inputs": [
-      {
-        "id": "media-model",
-        "kind": "select",
-        "label": "生成媒体模型与计价单位",
-        "required": true,
-        "options": [
-          {
-            "value": "gpt-image-2-ext-1024",
-            "label": "gpt-image-2-ext · 按张（1024×1024）"
-          },
-          {
-            "value": "kling-video-sec",
-            "label": "Kling Video · 按秒"
-          },
-          {
-            "value": "tts-1k-chars",
-            "label": "语音合成 · 按千字符"
-          }
-        ]
-      },
-      {
-        "id": "monthly-units",
-        "kind": "number",
-        "label": "每月生成量（张 / 秒 / 千字符）",
-        "placeholder": "500",
-        "required": true
-      }
-    ],
-    "output": {
-      "label": "各站月账单与差额（按输出单位）",
-      "description": "每站一行：公布单价、月账单、与最低差额、出处页、核对日期；该站没公布这个模型时整行写「未核对」"
-    },
-    "acceptance": [
-      {
-        "id": "image-500",
-        "given": {
-          "media-model": "gpt-image-2-ext-1024",
-          "monthly-units": "500"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "$4.25"
-          },
-          {
-            "kind": "contains",
-            "value": "$0.0085"
-          },
-          {
-            "kind": "contains",
-            "value": "最低"
-          }
-        ]
-      },
-      {
-        "id": "image-1",
-        "given": {
-          "media-model": "gpt-image-2-ext-1024",
-          "monthly-units": "1"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "$0.0085"
-          },
-          {
-            "kind": "non-empty"
-          }
-        ]
-      },
-      {
-        "id": "missing-units",
-        "given": {
-          "media-model": "gpt-image-2-ext-1024",
-          "monthly-units": ""
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "每月生成量"
-          }
-        ],
-        "expectedState": "error"
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "在浏览器里乘，不上传。"
-  },
-  {
-    "id": "multi-month-total",
-    "title": "乘上月数的累计支出",
-    "jtbd": "把前一步算出的每个站月账单乘以访客选的月数（1、3、6、12），逐站给出这段月数的累计支出与同币种差额，并在每一条旁保留单价出处链接与核对日期。",
-    "inputs": [
-      {
-        "id": "input-tokens",
-        "kind": "number",
-        "label": "每月输入 token",
-        "placeholder": "30000000",
-        "required": true
-      },
-      {
-        "id": "output-tokens",
-        "kind": "number",
-        "label": "每月输出 token",
-        "placeholder": "10000000",
-        "required": true
-      },
-      {
-        "id": "month-count",
-        "kind": "select",
-        "label": "月数",
-        "required": true,
-        "options": [
-          {
-            "value": "1",
-            "label": "1 个月"
-          },
-          {
-            "value": "3",
-            "label": "3 个月"
-          },
-          {
-            "value": "6",
-            "label": "6 个月"
-          },
-          {
-            "value": "12",
-            "label": "12 个月"
-          }
-        ]
-      }
-    ],
-    "output": {
-      "label": "每个站的累计支出与累计差额",
-      "description": "每站一行：累计支出、与最低一家的累计差额，旁带单价出处与核对日期"
-    },
-    "acceptance": [
-      {
-        "id": "three-months",
-        "given": {
-          "input-tokens": "30000000",
-          "output-tokens": "10000000",
-          "month-count": "3"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "111.8"
-          },
-          {
-            "kind": "contains",
-            "value": "$180.00"
-          },
-          {
-            "kind": "contains",
-            "value": "3 个月"
-          }
-        ]
-      },
-      {
-        "id": "twelve-months",
-        "given": {
-          "input-tokens": "30000000",
-          "output-tokens": "10000000",
-          "month-count": "12"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "$720.00"
-          },
-          {
-            "kind": "non-empty"
-          }
-        ]
-      },
-      {
-        "id": "one-month",
-        "given": {
-          "input-tokens": "30000000",
-          "output-tokens": "10000000",
-          "month-count": "1"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "$37.28"
-          },
-          {
-            "kind": "non-empty"
-          }
-        ]
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "月数与累计都在浏览器里算，不上传。"
-  },
-  {
-    "id": "cloud-price-check",
-    "title": "云端核价",
-    "jtbd": "在访客购买核价后，由站方后端读取所选站点公开价格页的原文，用文本模型抽出该站每个模型的输入与输出单价，回引价格所在的原文句与抓取时间，并把这次结果与该站上一份快照价并排显示。",
-    "inputs": [
-      {
-        "id": "site",
-        "kind": "select",
-        "label": "核哪一站",
-        "required": true,
-        "options": [
-          {
-            "value": "relayswitch",
-            "label": "RelaySwitch"
-          },
-          {
-            "value": "crazyrouter",
-            "label": "Crazyrouter"
-          },
-          {
-            "value": "apimart",
-            "label": "APIMart"
-          }
-        ]
-      }
-    ],
-    "output": {
-      "label": "该站每个模型的单价、原文句与抓取时间",
-      "description": "一张表：模型、输入价、输出价、原文句、抓取时间，右侧并排该站上一份快照价"
-    },
-    "acceptance": [
-      {
-        "id": "one-site-check",
-        "given": {
-          "site": "relayswitch"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "抓取时间"
-          },
-          {
-            "kind": "contains",
-            "value": "原文句"
-          }
-        ]
-      },
-      {
-        "id": "needs-plan",
-        "given": {
-          "site": "crazyrouter"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "先购买"
-          }
-        ],
-        "expectedState": "error"
-      }
-    ],
-    "execution": "server",
-    "privacy": "upload-ephemeral",
-    "privacyNote": "这一次核价会把所选站点的地址与你的核价次数记到账号下，并送到站方服务器；免费比价不经过服务器。站点原文在抓取后按隐私说明保留快照。"
-  },
-  {
-    "id": "contact-message",
-    "title": "联系本站的表单",
-    "jtbd": "把访客写来的信件（邮箱、来信类别、正文）提交给本站，并在页面上显示这一封信的送达状态与回信会发到哪个邮箱。",
-    "inputs": [
-      {
-        "id": "email",
-        "kind": "text",
-        "label": "你的邮箱",
-        "placeholder": "name@example.com",
-        "required": true
-      },
-      {
-        "id": "topic",
-        "kind": "select",
-        "label": "来信类别",
-        "required": true,
-        "options": [
-          {
-            "value": "wrong-price",
-            "label": "价格写错了"
-          },
-          {
-            "value": "changed",
-            "label": "站点改价或关停"
-          },
-          {
-            "value": "listing",
-            "label": "想收录或想下架"
-          },
-          {
-            "value": "order",
-            "label": "订单、退款与次数"
-          },
-          {
-            "value": "privacy",
-            "label": "隐私与删除"
-          }
-        ]
-      },
-      {
-        "id": "message",
-        "kind": "text",
-        "label": "正文：站点、模型、单价、页面链接与日期",
-        "placeholder": "哪一家站、哪条价格、哪一天核的",
-        "required": true,
-        "multiline": true
-      }
-    ],
-    "output": {
-      "label": "送达状态一行",
-      "description": "一行状态，说明这封信送出没有，以及回信发到哪个邮箱"
-    },
-    "acceptance": [
-      {
-        "id": "price-fix",
-        "given": {
-          "email": "dev@example.com",
-          "topic": "wrong-price",
-          "message": "Crazyrouter Gemini 3.8 Flash 输入价写成 $0.75，2026-12-02 我看页面是 $0.70"
-        },
-        "expect": [
-          {
-            "kind": "non-empty"
-          }
-        ]
-      },
-      {
-        "id": "missing-email",
-        "given": {
-          "email": "",
-          "topic": "wrong-price",
-          "message": "价格写错了"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "邮箱"
-          }
-        ],
-        "expectedState": "error"
-      }
-    ],
-    "execution": "server",
-    "privacy": "upload-ephemeral",
-    "privacyNote": "信件内容只送到本站的联系入口，用来回信；不收 API Key。"
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["formula","dataset-query"],"toolPromises":["把访客填写的每月输入 token 数与输出 token 数，乘以随页面打包的几家站点各自公布的每百万 token 单价，逐站算出月账单金额与最便宜一家的差额，并在每个金额旁显示价格出处链接与核对日期，价格未经核对的站显示「未核对」而不给数字。","把访客选的模型对应的每月生成量（按秒、按张、按百万像素或按千字符）乘以随页面打包的各站公布的同一个模型的输出单价，逐站算出月账单与同币种最便宜一家的差额，每个金额旁显示出处链接与核对日期，该站没公布这个模型的单价时显示「未核对」而不给数字。","把前一步算出的每个站月账单乘以访客选的月数（1、3、6、12），逐站给出这段月数的累计支出与同币种差额，并在每一条旁保留单价出处链接与核对日期。","在访客购买核价后，由站方后端读取所选站点公开价格页的原文，用文本模型抽出该站每个模型的输入与输出单价，回引价格所在的原文句与抓取时间，并把这次结果与该站上一份快照价并排显示。"],"requiresAuth":true,"requiresBilling":false},
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "37ba7c2f97964b10c3143ce5bf7b2393d59f83ceb3e8d166583cb2b2e8b36713",
   "assetPlan": [
-  {
-    "path": "/images/hero-bill.png",
-    "subject": "",
-    "purpose": "",
-    "alt": "hero subject",
-    "source": "https://images.pexels.com/photos/7680744/pexels-photo-7680744.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/person-holding-oink-calculator-7680744/",
-    "license": "pexels-license",
-    "attribution": "kaboompics via Pexels",
-    "kind": "decorative",
-    "role": "hero-subject",
-    "route": "/",
-    "sectionId": null,
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "只占首屏右上四栏，4:3 压暗（brightness .94、saturate .86），圆角 6px，不加边框与投影；图注 13px 次级色压在图下，与对账台相距 32px，窄屏整块隐去",
-    "shape": "4:3 横片，右栏顶线对齐标题区"
-  },
-  {
-    "path": "/images/price-sheet.jpg",
-    "subject": "",
-    "purpose": "",
-    "alt": "section media",
-    "source": "https://images.pexels.com/photos/39654138/pexels-photo-39654138.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/framed-prints-pricing-display-at-art-fair-39654138/",
-    "license": "pexels-license",
-    "attribution": "Eddie O. via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "example",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "竖幅 4:5，贴右栏顶线，与左侧表格的顶线对齐；饱和度压到 .86、亮度 .94，圆角 6px；图注 13px 两行以内",
-    "shape": "4:5 竖幅"
-  },
-  {
-    "path": "/images/example-sum.jpg",
-    "subject": "",
-    "purpose": "",
-    "alt": "section media",
-    "source": "https://images.pexels.com/photos/5466810/pexels-photo-5466810.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/a-person-holding-black-desk-calculator-5466810/",
-    "license": "pexels-license",
-    "attribution": "olia danilevich via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "how-we-calc",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "4:3，压在百万像素折算条下方，与折算条同宽；圆角 6px、压暗；图注 13px",
-    "shape": "4:3 横片"
-  },
-  {
-    "path": "/images/date-stamp.png",
-    "subject": "",
-    "purpose": "",
-    "alt": "section media",
-    "source": "https://images.pexels.com/photos/18687845/pexels-photo-18687845.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/desk-with-documents-and-stamps-18687845/",
-    "license": "pexels-license",
-    "attribution": "Ylanite Koppens via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "data-freshness",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "1:1 小幅，放在核价面板下方、与面板同宽；圆角 6px、压暗；图注 13px",
-    "shape": "1:1 方片"
-  },
-  {
-    "path": "/images/writing-letter.jpg",
-    "subject": "",
-    "purpose": "",
-    "alt": "section media",
-    "source": "https://images.pexels.com/photos/7333517/pexels-photo-7333517.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/a-person-writing-on-a-paper-7333517/",
-    "license": "pexels-license",
-    "attribution": "MART PRODUCTION via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/contact/",
-    "sectionId": "what-to-write",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "16:9 横片压在该栏顶部，圆角 6px、压暗；图注 13px 一行，与下面的要点条目相距 20px",
-    "shape": "16:9 横片"
-  },
-  {
-    "path": "/images/invoice-papers.jpg",
-    "subject": "",
-    "purpose": "",
-    "alt": "section media",
-    "source": "https://images.pexels.com/photos/7821472/pexels-photo-7821472.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/green-credit-card-on-top-of-papers-7821472/",
-    "license": "pexels-license",
-    "attribution": "RDNE Stock project via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/pricing/",
-    "sectionId": "checkout",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "4:3，贴在结账段右侧、与段落顶线对齐；圆角 6px、压暗；图注 13px",
-    "shape": "4:3 横片"
-  },
-  {
-    "path": "/images/entities/rs-gemini-3-8-flash.svg",
-    "subject": "RelaySwitch",
-    "purpose": "",
-    "alt": "RelaySwitch",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "rs-gemini-3-8-flash",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cr-gemini-3-8-flash.svg",
-    "subject": "Crazyrouter",
-    "purpose": "",
-    "alt": "Crazyrouter",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cr-gemini-3-8-flash",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/apimart-gemini-3-8-flash.svg",
-    "subject": "APIMart",
-    "purpose": "",
-    "alt": "APIMart",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "apimart-gemini-3-8-flash",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/apimart-gpt-image-2-ext-1k.svg",
-    "subject": "APIMart",
-    "purpose": "",
-    "alt": "APIMart",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "apimart-gpt-image-2-ext-1k",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/billing-method.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "billing-method",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/where-it-runs.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "where-it-runs",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cloud-quota.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cloud-quota",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/quota-reset.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "quota-reset",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/who-it-suits.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "who-it-suits",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/hero-bill.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "hero subject",
+      "source": "https://images.pexels.com/photos/7680744/pexels-photo-7680744.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/person-holding-oink-calculator-7680744/",
+      "license": "pexels-license",
+      "attribution": "kaboompics via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "只占首屏右上四栏，4:3 压暗（brightness .94、saturate .86），圆角 6px，不加边框与投影；图注 13px 次级色压在图下，与对账台相距 32px，窄屏整块隐去",
+      "shape": "4:3 横片，右栏顶线对齐标题区"
+    },
+    {
+      "path": "/images/price-sheet.jpg",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/39654138/pexels-photo-39654138.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/framed-prints-pricing-display-at-art-fair-39654138/",
+      "license": "pexels-license",
+      "attribution": "Eddie O. via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "example",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "竖幅 4:5，贴右栏顶线，与左侧表格的顶线对齐；饱和度压到 .86、亮度 .94，圆角 6px；图注 13px 两行以内",
+      "shape": "4:5 竖幅"
+    },
+    {
+      "path": "/images/example-sum.jpg",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/5466810/pexels-photo-5466810.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/a-person-holding-black-desk-calculator-5466810/",
+      "license": "pexels-license",
+      "attribution": "olia danilevich via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "how-we-calc",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "4:3，压在百万像素折算条下方，与折算条同宽；圆角 6px、压暗；图注 13px",
+      "shape": "4:3 横片"
+    },
+    {
+      "path": "/images/date-stamp.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/18687845/pexels-photo-18687845.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/desk-with-documents-and-stamps-18687845/",
+      "license": "pexels-license",
+      "attribution": "Ylanite Koppens via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "data-freshness",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "1:1 小幅，放在核价面板下方、与面板同宽；圆角 6px、压暗；图注 13px",
+      "shape": "1:1 方片"
+    },
+    {
+      "path": "/images/writing-letter.jpg",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/7333517/pexels-photo-7333517.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/a-person-writing-on-a-paper-7333517/",
+      "license": "pexels-license",
+      "attribution": "MART PRODUCTION via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/contact/",
+      "sectionId": "what-to-write",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "16:9 横片压在该栏顶部，圆角 6px、压暗；图注 13px 一行，与下面的要点条目相距 20px",
+      "shape": "16:9 横片"
+    },
+    {
+      "path": "/images/invoice-papers.jpg",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/7821472/pexels-photo-7821472.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/green-credit-card-on-top-of-papers-7821472/",
+      "license": "pexels-license",
+      "attribution": "RDNE Stock project via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/pricing/",
+      "sectionId": "checkout",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "4:3，贴在结账段右侧、与段落顶线对齐；圆角 6px、压暗；图注 13px",
+      "shape": "4:3 横片"
+    },
+    {
+      "path": "/images/entities/rs-gemini-3-8-flash.svg",
+      "subject": "RelaySwitch",
+      "purpose": "",
+      "alt": "RelaySwitch",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "rs-gemini-3-8-flash",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cr-gemini-3-8-flash.svg",
+      "subject": "Crazyrouter",
+      "purpose": "",
+      "alt": "Crazyrouter",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cr-gemini-3-8-flash",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/apimart-gemini-3-8-flash.svg",
+      "subject": "APIMart",
+      "purpose": "",
+      "alt": "APIMart",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "apimart-gemini-3-8-flash",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/apimart-gpt-image-2-ext-1k.svg",
+      "subject": "APIMart",
+      "purpose": "",
+      "alt": "APIMart",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "apimart-gpt-image-2-ext-1k",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/billing-method.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "billing-method",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/where-it-runs.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "where-it-runs",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cloud-quota.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cloud-quota",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/quota-reset.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "quota-reset",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/who-it-suits.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "who-it-suits",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#1A1613;--surface:#26211B;--paper:#F6F1E6;--text:#F3EDE2;--text-muted:#B4AA9B;--ink:#26211B;--ink-muted:#5C5449;--rule:#DCD2BE;--rule-strong:#C9BDA6;--accent:#17715F;--accent-lit:#2FB39B;--accent-ink:#F6F1E6;--error:#8C1D18;--s-related:8px;--s-group:20px;--s-block:32px;--s-section:68px;--r-panel:6px;--r-control:4px;--fs-micro:13px;--fs-small:14px;--fs-body:17px;--fs-h2:26px;--fs-display:clamp(30px,3.6vw,46px);--lh-body:1.78;--measure:36em;--container:1200px;--font-display:\"Songti SC\",\"Source Han Serif SC\",\"Noto Serif CJK SC\",\"STSong\",serif;--font-body:\"PingFang SC\",\"Source Han Sans SC\",\"Noto Sans CJK SC\",\"Microsoft YaHei\",sans-serif;--dur:.28s;--ease:cubic-bezier(.2,0,0,1)}\n*,*::before,*::after{box-sizing:border-box}\nhtml{-webkit-text-size-adjust:100%}\nbody{margin:0;background:var(--background);color:var(--text);font-family:var(--font-body);font-size:var(--fs-body);line-height:var(--lh-body);font-variant-numeric:tabular-nums}\n.page{max-width:var(--container);margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}\nh1,h2{font-family:var(--font-display);font-weight:600;margin:0;line-height:1.3;letter-spacing:0;text-wrap:balance;color:var(--text)}\nh1{font-size:var(--fs-display);line-height:1.26}\nh2{font-size:var(--fs-h2)}\nh3{font-family:var(--font-body);font-size:var(--fs-body);font-weight:600;line-height:1.5;margin:0}\np{margin:0 0 var(--s-related);max-width:var(--measure);text-wrap:pretty}\nul,ol{margin:0 0 var(--s-group);padding-left:1.15em;max-width:var(--measure)}\nli{margin-bottom:var(--s-related)}\na{color:var(--accent-lit);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}\na:hover{color:var(--text)}\na:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent-lit);outline-offset:3px;border-radius:var(--r-control)}\n.site-header .page{display:flex;align-items:center;gap:24px;min-height:64px}\n.brand{display:inline-flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-family:var(--font-display);font-size:18px;font-weight:600}\n.brand svg{width:26px;height:26px;display:block}\n.nav{display:flex;gap:22px}\n.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;color:var(--text);text-decoration:none;font-size:15px}\n.nav a:hover{color:var(--accent-lit);text-decoration:underline}\n.site-header .btn{margin-left:auto}\n.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border:0;border-radius:var(--r-control);font-family:var(--font-body);font-size:var(--fs-body);font-weight:600;line-height:1;cursor:pointer;text-decoration:none;transition:background var(--dur) var(--ease),color var(--dur) var(--ease),transform .12s var(--ease)}\n.btn--primary{background:var(--accent);color:var(--accent-ink)}\n.btn--primary:hover{background:#11584A;color:var(--paper)}\n.btn--primary:active{background:#0D463A;transform:translateY(1px)}\n.btn--primary[aria-disabled=\"true\"],.btn--primary:disabled{background:#3A3B34;color:#C9C3B6;cursor:not-allowed;transform:none}\n.btn--ghost{background:transparent;color:var(--text);border:1.5px solid rgba(243,237,226,.55)}\n.btn--ghost:hover{border-color:var(--accent-lit);color:#FFFFFF}\n.btn--ghost:active{background:rgba(47,179,155,.14)}\n.console{background:var(--paper);color:var(--ink);border-radius:var(--r-panel);overflow:hidden}\n.console__bar{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--accent);color:var(--paper);padding:14px 24px}\n.console__bar h2{color:var(--paper);font-size:20px}\n.console__bar .tiny{font-size:var(--fs-micro);color:#CFE6DF}\n.console__body{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:32px;padding:24px}\n.console a{color:var(--accent)}\n.console a:hover{color:var(--ink)}\n.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}\n.field>label{font-size:var(--fs-small);font-weight:500;color:var(--ink-muted)}\n.field input,.field select,.field textarea{min-height:48px;padding:10px 12px;border:1.5px solid #6E655A;border-radius:var(--r-control);background:#FFFDF7;color:var(--ink);font-family:var(--font-body);font-size:var(--fs-body);line-height:1.4}\n.field textarea{min-height:144px;line-height:1.7}\n.field input:hover,.field select:hover,.field textarea:hover{border-color:var(--ink)}\n.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--ink)}\n.field select{appearance:none;background-image:none;padding-right:38px}\n.field--select{position:relative}\n.field--select::after{content:\"\";position:absolute;right:14px;bottom:20px;width:9px;height:9px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);pointer-events:none}\n.field--invalid input,.field--invalid select,.field--invalid textarea{border-color:var(--error)}\n.field__msg{margin:0;font-size:var(--fs-micro);color:var(--error)}\n.sheet{width:100%;border-collapse:collapse;font-size:15px;color:var(--ink)}\n.sheet caption{text-align:left;font-size:var(--fs-micro);color:var(--ink-muted);padding-bottom:8px}\n.sheet th,.sheet td{padding:10px 12px;text-align:left;vertical-align:top}\n.sheet th{font-size:var(--fs-small);font-weight:600;color:var(--ink-muted);border-bottom:1.5px solid var(--ink)}\n.sheet tbody tr:nth-child(odd){background:#EFE9DB}\n.sheet td.num{text-align:right;font-variant-numeric:tabular-nums}\n.sheet td.delta{font-weight:600}\n.sheet tr.is-unchecked td{color:var(--ink-muted)}\n.bill{list-style:none;margin:0;padding:0}\n.bill li{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;margin:0}\n.bill li+li{border-top:1px solid var(--rule-strong)}\n.bill .site{font-weight:600}\n.bar{display:flex;height:14px;border-radius:2px;overflow:hidden;background:var(--rule)}\n.bar__low{background:var(--accent)}\n.bar__gap{background:var(--ink)}\n.bill .amount{font-size:var(--fs-h2);font-weight:600;font-variant-numeric:tabular-nums;text-align:right}\n.meta{margin:4px 0 0;font-size:var(--fs-micro);color:var(--ink-muted);max-width:46em}\n.stamp{font-size:var(--fs-micro);color:var(--ink-muted);white-space:nowrap}\n.stamp::before{content:\"\";display:inline-block;width:6px;height:6px;border-radius:1px;background:var(--accent);margin-right:6px;vertical-align:1px}\ntd.num .stamp::before{display:none}\nfigure.shot{margin:0 0 var(--s-group)}\nfigure.shot img{display:block;width:100%;height:auto;border-radius:var(--r-panel);filter:saturate(.86) brightness(.94)}\nfigure.shot figcaption{margin-top:8px;font-size:var(--fs-micro);color:var(--text-muted);line-height:1.6;max-width:34em}\n.plan{display:flex;flex-direction:column;gap:12px;background:var(--paper);color:var(--ink);border-radius:var(--r-panel);padding:24px}\n.plan--picked{background:#FFFDF7}\n.plan .price{font-family:var(--font-display);font-size:34px;font-weight:600;line-height:1.1}\n.plan .price small{font-family:var(--font-body);font-size:var(--fs-small);font-weight:500;color:var(--ink-muted)}\n.plan .strike{color:var(--ink-muted);text-decoration:line-through}\n.plan ul{margin:0;padding-left:1.1em}\n.plan .btn{margin-top:auto}\n.plan a{color:var(--accent)}\n.stack>*+*{margin-top:var(--s-group)}\n.section{padding-block:var(--s-section)}\n.section--tight{padding-block:40px}\n.site-footer{background:var(--surface);margin-top:var(--s-section);padding-block:48px}\n.site-footer .page{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}\n.site-footer h2{font-size:var(--fs-small);color:var(--text-muted);font-family:var(--font-body);font-weight:600;margin-bottom:10px}\n.site-footer a{display:block;color:var(--text);text-decoration:none;font-size:15px;padding:6px 0;min-height:32px}\n.site-footer a:hover{color:var(--accent-lit);text-decoration:underline}\n.site-footer .note{grid-column:1/-1;margin:16px 0 0;font-size:var(--fs-micro);color:var(--text-muted);max-width:60em}\n@media (max-width:900px){.console__body{grid-template-columns:1fr;gap:20px}.hero-media{display:none}h1{font-size:30px}.site-header .page{min-height:56px;gap:14px}.nav{gap:14px}.site-footer .page{grid-template-columns:1fr 1fr}}\n@media (max-width:760px){.sheet,.sheet thead,.sheet tbody,.sheet tr,.sheet th,.sheet td{display:block}.sheet thead{display:none}.sheet tr{background:var(--paper);padding:12px 0}.sheet tbody tr:nth-child(odd){background:#EFE9DB}.sheet td{padding:6px 12px;text-align:left}.sheet td.num{text-align:left}.sheet td::before{content:attr(data-label)\"　\";font-size:var(--fs-micro);color:var(--ink-muted)}.bill li{grid-template-columns:1fr auto}}\n@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.bar__gap{transition:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "price-table-finder",
-    "megapixel-fold",
-    "cross-site-token-bill",
-    "output-unit-bill",
-    "multi-month-total",
-    "cloud-price-check",
-    "contact-message"
-  ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
+    "executableCapabilityIds": [
+      "price-table-finder",
+      "megapixel-fold",
+      "cross-site-token-bill",
+      "output-unit-bill",
+      "multi-month-total",
+      "cloud-price-check",
+      "contact-message"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
   "fontLinks": [],
   "ogImage": "/images/hero-bill.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "价格与核价",
-    "links": [
-      {
-        "label": "价格与次数",
-        "href": "/pricing/"
-      },
-      {
-        "label": "退款与取消",
-        "href": "/refunds/"
-      }
-    ]
-  },
-  {
-    "title": "本站",
-    "links": [
-      {
-        "label": "联系",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "规则",
-    "links": [
-      {
-        "label": "隐私",
-        "href": "/privacy/"
-      },
-      {
-        "label": "条款",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookie",
-        "href": "/cookies/"
-      }
+    {
+      "title": "价格与核价",
+      "links": [
+        {
+          "label": "价格与次数",
+          "href": "/pricing/"
+        },
+        {
+          "label": "退款与取消",
+          "href": "/refunds/"
+        }
+      ]
+    },
+    {
+      "title": "本站",
+      "links": [
+        {
+          "label": "联系",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "规则",
+      "links": [
+        {
+          "label": "隐私",
+          "href": "/privacy/"
+        },
+        {
+          "label": "条款",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "本站由站长一人独立运行，与文中提到的中转站、聚合站与模型厂商没有隶属或合作关系；数字按各站公开单价算，是同一口径的比较，不构成担保。",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
     ]
   }
-],
-  "footerNote": "本站由站长一人独立运行，与文中提到的中转站、聚合站与模型厂商没有隶属或合作关系；数字按各站公开单价算，是同一口径的比较，不构成担保。"
 }

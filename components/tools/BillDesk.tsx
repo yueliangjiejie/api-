@@ -74,6 +74,12 @@ export function BillDesk({ strings }: Props) {
       <div className="desk__head">
         <h2 id="bill-title">{t.title}</h2>
       </div>
+      <div
+        className="desk__mmt"
+        data-capability="multi-month-total"
+        data-operation="tool-spec"
+        data-state={error ? "error" : bill ? "success" : "idle"}
+      >
       <div className="desk__form">
         <div className="field">
           <label htmlFor="model">{t.model}</label>
@@ -147,10 +153,10 @@ export function BillDesk({ strings }: Props) {
         </div>
       </div>
 
-      <div className="desk__results">
-        {bill ? (
-          <div className="slip" data-tool-output="bill">
-            <p className="slip__meta">
+        <div className="desk__results">
+          {bill ? (
+            <div className="slip" data-tool-output="bill">
+              <p className="slip__meta">
               {fill(t.usageLine, { input: formatNumber(inNum), output: formatNumber(outNum), model: bill.modelName })} · {fill(t.monthsUnit, { n: bill.months })}
             </p>
             <p className="slip__summary">
@@ -239,6 +245,7 @@ export function BillDesk({ strings }: Props) {
             </div>
           </div>
         ) : null}
+        </div>
       </div>
     </section>
   );
