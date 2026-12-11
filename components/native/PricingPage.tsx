@@ -106,6 +106,8 @@ const PACK: Figure = {
   href: "/contact/",
 };
 
+import { RealStats } from "../site/RealStats";
+
 function PlanCard({ plan }: { plan: Figure }) {
   return (
     <article className={`plan-card${plan.flag ? " plan-card--featured" : ""}`} data-plan={plan.id}>
@@ -184,6 +186,12 @@ export function PricingPage() {
               <PlanCard plan={FREE} />
               <PlanCard plan={billing === "monthly" ? PRO_MONTHLY : PRO_YEARLY} />
               <PlanCard plan={PACK} />
+            </div>
+            <div className="plans-trust">
+              <p className="plans-trust__refund">
+                退款与取消：购买后 7 天内、一次核价都没用过，可以申请全额退款；不想续费时停止续费即可，当前周期内的核价额度仍可用到期满。全文见<a href="/refunds/">退款说明</a>。
+              </p>
+              <RealStats />
             </div>
           </div>
         </section>

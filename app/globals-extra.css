@@ -75,6 +75,10 @@
 .faq-block dd{margin:0}
 .trust-line{margin:clamp(28px,3.4vw,44px) 0 clamp(48px,6vw,80px);font-size:15px;color:var(--text-soft,#c9bfae)}
 .trust-line a{color:var(--link,#2FB39B)}
+.plans-trust{margin-top:var(--space-4, 16px);display:grid;gap:10px;max-width:52em}
+.plans-trust__refund{margin:0;font-size:15px;color:var(--text-soft,#c9bfae)}
+.plans-trust__refund a{color:var(--link,#2FB39B)}
+.real-stats{margin:0;font-size:15px;color:var(--text-soft,#c9bfae)}
 
 @media (max-width:960px){
   .doc-shell,.contact-grid{grid-template-columns:minmax(0,1fr)}

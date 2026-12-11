@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { siteConfig, type SiteConfig } from "../../lib/site-config";
+import { SiteEvents } from "../SiteEvents";
 
 type NavLink = { label: string; href: string };
 type FooterGroup = { title: string; links: NavLink[] };
@@ -73,6 +74,9 @@ export function SiteFooter({
 
   return (
     <footer className="site-footer">
+      {/* The site uses its own chrome everywhere, never the platform Layout, so the
+          measurement kit mounts here: one page_view per page load. */}
+      <SiteEvents />
       <div className="container footer-grid">
         <div className="footer-brand">
           <a className="brand" href="/">

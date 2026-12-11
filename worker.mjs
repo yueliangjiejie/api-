@@ -397,6 +397,52 @@ async function handlePriceCheck(request, env) {
   }
 }
 
+// Reads the site's own event log back: how many visits and finished tool runs
+// the last 7 days really had. Only raw counts, never the records themselves —
+// the trust line beside the pricing plans shows exactly these numbers, so a
+// zero stays a zero and nothing is rounded or padded. Cached for a minute per
+// isolate so a busy page does not re-list the whole bucket per visitor.
+const SUMMARY_WINDOW_DAYS = 7;
+const SUMMARY_TTL_MS = 60_000;
+const summaryCache = { at: 0, body: null };
+async function handleSummary(env) {
+  const now = Date.now();
+  if (summaryCache.body && now - summaryCache.at < SUMMARY_TTL_MS) {
+    return jsonResponse(summaryCache.body, 200, { "Cache-Control": "public, max-age=30" });
+  }
+  if (!env.MESSAGES) return jsonResponse({ ok: false, error: "store_unbound" }, 503);
+  const counts = {};
+  const dayMs = 24 * 60 * 60 * 1000;
+  const firstDay = now - (SUMMARY_WINDOW_DAYS - 1) * dayMs;
+  const days = [];
+  for (let i = 0; i < SUMMARY_WINDOW_DAYS; i += 1) days.push(new Date(firstDay + i * dayMs).toISOString().slice(0, 10));
+  for (const day of days) {
+    let cursor;
+    do {
+      const page = await env.MESSAGES.list({ prefix: `events/${day}/`, cursor });
+      for (const object of page.objects) {
+        const record = await env.MESSAGES.get(object.key)
+          .then((stored) => (stored ? stored.json() : null))
+          .catch(() => null);
+        if (!record || typeof record.name !== "string") continue;
+        counts[record.name] = (counts[record.name] || 0) + 1;
+      }
+      cursor = page.truncated ? page.cursor : undefined;
+    } while (cursor);
+  }
+  const body = {
+    ok: true,
+    windowDays: SUMMARY_WINDOW_DAYS,
+    visits: counts.page_view || 0,
+    toolRuns: counts.task_start || 0,
+    results: counts.task_complete || 0,
+    generatedAt: new Date().toISOString(),
+  };
+  summaryCache.at = now;
+  summaryCache.body = body;
+  return jsonResponse(body, 200, { "Cache-Control": "public, max-age=30" });
+}
+
 async function handleApi(request, env, url) {
   const path = url.pathname.replace(/\/{2,}/g, "/").replace(/\/$/, "") || "/";
   const method = request.method.toUpperCase();
@@ -409,6 +455,9 @@ async function handleApi(request, env, url) {
   }
   if (path === "/api/_site/events") {
     return method === "POST" ? handleEvent(request, env) : jsonResponse({ ok: false, error: "method_not_allowed" }, 405);
+  }
+  if (path === "/api/_site/summary") {
+    return method === "GET" ? handleSummary(env) : jsonResponse({ ok: false, error: "method_not_allowed" }, 405);
   }
   if (path === "/api/auth/config") {
     return jsonResponse({ sign_in_ready: signInReady(env) });
