@@ -252,6 +252,12 @@ async function handleEvent(request, env) {
   if (!/^[a-z0-9_.:-]{1,64}$/.test(name)) return jsonResponse({ ok: false, error: "invalid_name" }, 400);
   if (RESERVED_EVENT_NAMES.has(name)) return jsonResponse({ ok: false, error: "reserved_event" }, 400);
   const props = body.props && typeof body.props === "object" ? body.props : {};
+  if (!env.MESSAGES) {
+    // Analytics are best-effort: without the store the event is accepted and
+    // dropped, so no page load or tool press ever fails on telemetry.
+    console.error("event-dropped: store_unbound");
+    return new Response(null, { status: 204, headers: { "Cache-Control": "no-store", "X-Events-Dropped": "store-unbound" } });
+  }
   try {
     await putRecord(env, "events", {
       name,
@@ -262,8 +268,10 @@ async function handleEvent(request, env) {
     });
     return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
   } catch (error) {
-    console.error(`event-store-failed: ${error?.message ?? error}`);
-    return jsonResponse({ ok: false, error: "store_failed" }, 500);
+    // The visitor's action already succeeded; a lost analytics record is
+    // logged, never turned into a 5xx against the page.
+    console.error(`event-dropped: ${error?.message ?? error}`);
+    return new Response(null, { status: 204, headers: { "Cache-Control": "no-store", "X-Events-Dropped": "store-error" } });
   }
 }
 
@@ -410,7 +418,11 @@ async function handleSummary(env) {
   if (summaryCache.body && now - summaryCache.at < SUMMARY_TTL_MS) {
     return jsonResponse(summaryCache.body, 200, { "Cache-Control": "public, max-age=30" });
   }
-  if (!env.MESSAGES) return jsonResponse({ ok: false, error: "store_unbound" }, 503);
+  if (!env.MESSAGES) {
+    // No store, no counts: answer 200 with the honest "cannot read" state —
+    // never a 5xx on a request the page makes, and never a fabricated zero.
+    return jsonResponse({ ok: false, error: "store_unbound" }, 200, { "Cache-Control": "no-store" });
+  }
   const counts = {};
   const dayMs = 24 * 60 * 60 * 1000;
   const firstDay = now - (SUMMARY_WINDOW_DAYS - 1) * dayMs;
