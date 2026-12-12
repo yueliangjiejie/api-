@@ -209,6 +209,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/station-prices/",
+      "contentKey": "station-prices",
+      "role": "tool_variant",
+      "title": "API 中转站价格与状态：逐家核价、带核对日期",
+      "description": "逐家核对 API 中转站价格与状态：每条单价带出处页与核对日期，核不到写「未核对」、绝不填数字。api 中转站还能用吗、现在卖多少钱、api 站关了吗，一张表摊开可查；再用月账单计算器按你自己的用量逐站算出每百万 token 口径的月支出，充值前心里有底。",
+      "index": true,
+      "navLabel": "中转站价格与状态",
+      "lastModified": "2026-12-12",
+      "canonical": "/station-prices/"
     }
   ],
   "nav": [
@@ -219,6 +230,10 @@
     {
       "label": "价格",
       "href": "/pricing/"
+    },
+    {
+      "label": "中转站价格与状态",
+      "href": "/station-prices/"
     }
   ],
   "navGroups": [],
@@ -2115,6 +2130,10 @@
         {
           "label": "退款与取消",
           "href": "/refunds/"
+        },
+        {
+          "label": "中转站价格与状态",
+          "href": "/station-prices/"
         }
       ]
     },

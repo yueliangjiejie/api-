@@ -44,7 +44,14 @@ function itemText(item: unknown): { title?: string; body?: string } {
 
 // One document sheet for the site's policy pages: the receipts' paper tone,
 // a sticky index of the sections on the left, running copy on the sheet.
-export function DocumentPage({ content }: { content: DocContent }) {
+export function DocumentPage({
+  content,
+  related,
+}: {
+  content: DocContent;
+  /** Extra cross-links the page owes the reader, rendered like doc-back. */
+  related?: { label: string; href: string }[];
+}) {
   const s = siteStringsFor("zh");
   const sections = (content.sections ?? []).filter((sec) => sec.title || sec.body);
   const title = content.h1 ?? content.title;
@@ -124,6 +131,11 @@ export function DocumentPage({ content }: { content: DocContent }) {
             <p className="doc-back">
               <a href="/#tool">{s.doc.backToBill}</a>
             </p>
+            {(related ?? []).map((link) => (
+              <p className="doc-back" key={link.href}>
+                <a href={link.href}>{link.label}</a>
+              </p>
+            ))}
             <p className="doc-contact">
               <a href="/contact/">{s.doc.contactLink}</a>
             </p>
