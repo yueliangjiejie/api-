@@ -32,7 +32,7 @@
 /* ---- contact page ---- */
 .contact-hero{padding:clamp(36px,5vw,64px) 0 clamp(18px,2.4vw,28px)}
 .contact-hero h1{font-size:clamp(30px,4vw,48px);line-height:1.26;max-width:24ch;margin:0 0 14px}
-.contact-grid{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start;padding-bottom:clamp(48px,6vw,88px)}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start;padding-bottom:clamp(48px,6vw,88px)}
 .contact-form-card{background:var(--paper,#f6f1e6);color:var(--ink,#1a1613);border-radius:18px;padding:clamp(20px,2.6vw,30px)}
 .contact-form-card h2{font-size:20px;margin:0 0 6px}
 .contact-time{margin:0 0 18px;font-size:14px;color:#5c5347}

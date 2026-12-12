@@ -585,6 +585,14 @@ a:hover { color: #4fd3bb; }
 .example-copy p { margin: 0 0 var(--space-3); color: var(--muted); max-width: 34em; }
 .example-copy p:last-child { margin-bottom: 0; }
 
+/* --- point list ---------------------------------------------------------- */
+/* Term above its value at every width: a value set beside a wrapped term
+   leaves the value a two-word column on a phone. */
+.point-list { display: grid; gap: var(--space-3); max-width: 62em; }
+.point-list .point { margin: 0; }
+.point-list dt { font-weight: 600; }
+.point-list dd { margin: 2px 0 0; }
+
 /* --- faq ---------------------------------------------------------------- */
 .faq-list { display: grid; gap: var(--space-3); max-width: 62em; }
 .faq-item h3 { font-size: 18px; }
@@ -718,9 +726,11 @@ a:hover { color: #4fd3bb; }
 .legal-back { margin-top: var(--space-4); }
 
 /* --- contact ------------------------------------------------------------ */
+/* The form leads and the explanations follow below it: the tool's first
+   screen keeps only what a letter needs. */
 .contact-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(24px, 5vw, 64px);
   align-items: start;
   padding-bottom: var(--space-5);
@@ -931,8 +941,6 @@ a:hover { color: #4fd3bb; }
   .brand__name { font-size: 15px; letter-spacing: 0; }
   .site-nav { gap: 12px; font-size: 14px; }
   .site-header .btn { display: none; }
-  .point-list dt, .point-list dd { display: block; width: auto; }
-  .point-list { grid-template-columns: minmax(0, 1fr) !important; }
 }
 @media (min-width: 720px) {
   .open { padding-block: 16px 0; }
