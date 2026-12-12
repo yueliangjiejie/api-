@@ -269,7 +269,9 @@ a:hover { color: #4fd3bb; }
   line-height: 1.6;
 }
 @media (max-width: 960px) {
-  .intro-band { grid-template-columns: minmax(0, 1fr); }
+  /* .open > .intro-band sets the two-column figure grid at the same
+     specificity, so this single-column rule must match it to win. */
+  .open > .intro-band { grid-template-columns: minmax(0, 1fr); }
   .intro-band .hero__figure { max-width: 460px; }
 }
 
@@ -873,9 +875,9 @@ a:hover { color: #4fd3bb; }
     padding-block: 0;
   }
   .open > .band--tool .section-head h2 { font-size: 20px; }
+  .open > .intro-band { order: 3; margin-top: 18px; }
   .open .hero__lede {
-    order: 3;
-    margin-top: 18px;
+    margin-top: 0;
     font-size: 15.5px;
     line-height: 1.75;
   }
@@ -885,7 +887,7 @@ a:hover { color: #4fd3bb; }
   .site-header__inner { flex-wrap: nowrap; gap: 12px; padding-block: 10px; }
   .brand { min-width: 0; gap: 8px; }
   .brand__name { white-space: nowrap; font-size: 15px; letter-spacing: 0; }
-  .site-nav { gap: 14px; flex-wrap: nowrap; }
+  .site-nav { gap: 14px; flex-wrap: nowrap; overflow-x: auto; min-width: 0; }
   .site-nav a { white-space: nowrap; font-size: 14px; }
   .header-cta { display: none; }
 }
