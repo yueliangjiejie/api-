@@ -223,17 +223,31 @@ async function handleContact(request, env) {
   const email = String(body.email ?? "").trim().slice(0, 320);
   const message = String(body.message ?? "").trim().slice(0, 5000);
   const topic = String(body.topic ?? "other").trim().slice(0, 64);
+  const name = String(body.name ?? "").trim().slice(0, 200);
   if (!email || !message) return jsonResponse({ ok: false, error: "missing_fields" }, 400);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return jsonResponse({ ok: false, error: "invalid_email" }, 400);
   if (message.length < 4) return jsonResponse({ ok: false, error: "message_too_short" }, 400);
   const ip = request.headers.get("cf-connecting-ip") ?? "unknown";
   if (contactRateLimited(ip)) return jsonResponse({ ok: false, error: "rate_limited" }, 429);
+  const receivedAt = new Date().toISOString();
   try {
+    // The D1 shipsite_contact_messages row is the primary record (contract
+    // shape: id "msg_" + 16 hex, path, payload JSON with name/email/message,
+    // created_at ISO) so Shipsite's copy reads every letter; the R2 record
+    // stays as the fallback while the Worker runs without the DB binding.
+    if (env.DB) {
+      const id = `msg_${crypto.randomUUID().replaceAll("-", "").slice(0, 16)}`;
+      await env.DB
+        .prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?1, ?2, ?3, ?4)")
+        .bind(id, "/contact/", JSON.stringify({ name, email, message, topic }), receivedAt)
+        .run();
+      return jsonResponse({ ok: true, id });
+    }
     const id = await putRecord(env, "contact", {
       email,
       message,
       topic,
-      receivedAt: new Date().toISOString(),
+      receivedAt,
       ipHash: (await sha256Hex(`contact:${ip}`)).slice(0, 32),
       userAgent: String(request.headers.get("user-agent") ?? "").slice(0, 200),
       path: "/contact/",
@@ -252,13 +266,34 @@ async function handleEvent(request, env) {
   if (!/^[a-z0-9_.:-]{1,64}$/.test(name)) return jsonResponse({ ok: false, error: "invalid_name" }, 400);
   if (RESERVED_EVENT_NAMES.has(name)) return jsonResponse({ ok: false, error: "reserved_event" }, 400);
   const props = body.props && typeof body.props === "object" ? body.props : {};
+  const path = typeof body.path === "string" ? body.path.slice(0, 300) : "";
+  const sid = typeof body.sid === "string" ? body.sid.slice(0, 64) : "";
+  // props is stored as JSON text, truncated the way the R2 record is: slice
+  // the serialized text, then re-parse so the stored column stays valid JSON.
+  let propsText = "{}";
   try {
+    propsText = JSON.stringify(JSON.parse(JSON.stringify(props).slice(0, 4000)));
+  } catch {
+    // A slice that cut mid-string is not valid JSON; keep the empty object.
+  }
+  const occurredAt = new Date().toISOString();
+  try {
+    // Shipsite's copy reads this table off the Worker's DB binding, so the
+    // D1 shipsite_events row is the primary record (contract shape:
+    // id TEXT, name, path, props JSON text, occurred_at ISO, sid).
+    if (env.DB) {
+      await env.DB
+        .prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?1, ?2, ?3, ?4, ?5, ?6)")
+        .bind(crypto.randomUUID(), name, path, propsText, occurredAt, sid)
+        .run();
+      return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+    }
     await putRecord(env, "events", {
       name,
-      path: typeof body.path === "string" ? body.path.slice(0, 300) : "",
-      props: JSON.parse(JSON.stringify(props).slice(0, 4000)),
-      sid: typeof body.sid === "string" ? body.sid.slice(0, 64) : "",
-      receivedAt: new Date().toISOString(),
+      path,
+      props: JSON.parse(propsText),
+      sid,
+      receivedAt: occurredAt,
     });
     return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
   } catch (error) {

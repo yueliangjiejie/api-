@@ -42,8 +42,15 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-151396ac-f12-api.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 
-# Contact messages and the site's own event log (R2: the account's D1 quota is
-# full, so the site keeps its records in a bucket of its own per environment).
+# Contact messages and the site's own event log (R2). Shipsite reads visitor
+# events from the D1 shipsite_events table on the Worker's DB binding, so each
+# environment binds its own events database (preview rows stay off the live
+# site's data).
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "api-bill-events-preview"
+database_id = "9a0f42e7-3790-4878-a80d-c0b053f215e2"
+
 [[env.preview.r2_buckets]]
 binding = "MESSAGES"
 bucket_name = "api-bill-preview"
@@ -67,6 +74,11 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-151396ac-f12-api.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "api-bill-events"
+database_id = "6224e5ad-caf6-4906-9ff1-f2af6a594510"
 
 [[env.production.r2_buckets]]
 binding = "MESSAGES"
