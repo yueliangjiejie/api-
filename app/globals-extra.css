@@ -3,15 +3,15 @@
 
 /* ---- document pages (privacy · terms · refunds · cookies) ---- */
 .doc-hero{padding:clamp(36px,5vw,64px) 0 clamp(18px,2.4vw,28px)}
-.doc-hero h1{font-size:clamp(28px,3.2vw,40px);line-height:1.28;max-width:26ch;margin:0 0 14px}
-.doc-lede{max-width:72ch;font-size:17px;line-height:1.7;color:var(--text-soft,#c9bfae);margin:0}
+.doc-hero h1{font-size:clamp(30px,4vw,48px);line-height:1.28;max-width:26ch;margin:0 0 14px}
+.doc-lede{max-width:48em;font-size:17px;line-height:1.7;color:var(--text-soft,#c9bfae);margin:0}
 .doc-shell{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:clamp(28px,4vw,64px);padding-bottom:clamp(48px,6vw,88px);align-items:start}
 .doc-toc{position:sticky;top:96px;padding:18px 20px;border-radius:14px;background:var(--surface,#26211b);align-self:start}
 .doc-toc__title{margin:0 0 10px;font-size:13px;color:var(--text-soft,#b9ae9c)}
 .doc-toc ol,.doc-toc ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .doc-toc a{display:block;padding:7px 6px;border-radius:8px;font-size:14px;line-height:1.4;color:var(--link,#2FB39B);text-decoration:none}
 .doc-toc a:hover{background:rgba(47,179,155,.12)}
-.doc-body{max-width:74ch}
+.doc-body{max-width:48em}
 .doc-section{margin:0 0 clamp(30px,4vw,44px);scroll-margin-top:96px}
 .doc-section h2{font-size:clamp(20px,2.1vw,25px);line-height:1.35;margin:0 0 12px}
 .doc-prose p{margin:0 0 14px;font-size:17px;line-height:1.8;color:var(--text,#f3ede2)}
@@ -31,12 +31,12 @@
 
 /* ---- contact page ---- */
 .contact-hero{padding:clamp(36px,5vw,64px) 0 clamp(18px,2.4vw,28px)}
-.contact-hero h1{font-size:clamp(28px,3.2vw,42px);line-height:1.26;max-width:24ch;margin:0 0 14px}
-.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,56px);align-items:start;padding-bottom:clamp(48px,6vw,88px)}
+.contact-hero h1{font-size:clamp(30px,4vw,48px);line-height:1.26;max-width:24ch;margin:0 0 14px}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start;padding-bottom:clamp(48px,6vw,88px)}
 .contact-form-card{background:var(--paper,#f6f1e6);color:var(--ink,#1a1613);border-radius:18px;padding:clamp(20px,2.6vw,30px)}
 .contact-form-card h2{font-size:20px;margin:0 0 6px}
 .contact-time{margin:0 0 18px;font-size:14px;color:#5c5347}
-.contact-copy{max-width:70ch}
+.contact-copy{max-width:48em}
 .contact-section{margin:0 0 clamp(28px,3.4vw,40px)}
 .contact-section h2{font-size:clamp(19px,2vw,23px);margin:0 0 10px}
 

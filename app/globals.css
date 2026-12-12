@@ -28,7 +28,7 @@
   --bad: #e8a08a;
   --font-serif: "Songti SC", "STSong", "Source Han Serif SC", "SimSun", "Site Serif CJK", Georgia, serif;
   --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", "Site Sans CJK", system-ui, -apple-system, sans-serif;
-  --step-display: clamp(30px, 3.4vw, 44px);
+  --step-display: clamp(32px, 4vw, 52px);
   --step-h2: 27px;
   --step-h3: 19px;
   --step-body: 17px;
@@ -44,6 +44,11 @@
   --radius-sm: 8px;
   --container: 1200px;
 }
+
+/* 正文行长（可读行宽）：布局 kit 对 CJK 的默认量宽是 36em，17px 正文下每行仅约 36 字，
+   落在后发检查指出的「每行约 40 字偏窄」。在站点样式里把 CJK 量宽放宽到 48em
+   （约 48 字/行，落在 45–75 字的可读区间），全文正文走同一条共享规则。 */
+:lang(zh) { --ss-measure: 48em; }
 
 * { box-sizing: border-box; }
 
@@ -187,11 +192,12 @@ a:hover { color: #4fd3bb; }
 .btn--primary:hover { background: #4fd3bb; border-color: #4fd3bb; color: #0b1714; }
 .btn--primary:active { background: #1e9a85; border-color: #1e9a85; transform: translateY(1px); }
 .btn--primary.is-waiting {
-  background: #2c3e39;
-  border-color: #2c3e39;
-  color: #93a9a3;
+  background: var(--accent-lit);
+  border-color: var(--accent-lit);
+  color: #10201c;
   cursor: pointer;
 }
+.btn--primary.is-waiting:hover { background: #3cc4ab; border-color: #3cc4ab; color: #0b1714; }
 .btn--paper {
   background: var(--accent);
   color: var(--paper-2);
@@ -212,13 +218,14 @@ a:hover { color: #4fd3bb; }
 }
 .quiet-link:hover { color: var(--accent-ink); text-decoration-color: var(--accent-ink); }
 
-/* --- first screen: title, tool, then the note --------------------------- */
+/* --- first screen: title, tool, then the note ---------------------------
+   The working desk sits directly under the headline; the lede and the
+   picture move below it, so the tool owns the first screen. */
 .open {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(240px, 340px);
-  grid-template-areas: "title fig" "lede fig" "links fig" "tool tool";
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "title" "links" "tool" "intro";
   align-items: start;
-  column-gap: clamp(24px, 4vw, 56px);
   padding-block: clamp(14px, 2.4vw, 26px) 0;
 }
 .open > .hero { display: contents; }
@@ -227,14 +234,6 @@ a:hover { color: #4fd3bb; }
   font-size: var(--step-display);
   max-width: 22em;
 }
-.open .hero__lede {
-  grid-area: lede;
-  margin: var(--space-3) 0 0;
-  max-width: 34em;
-  color: var(--muted);
-  font-size: 17.5px;
-  line-height: 1.8;
-}
 .open .hero__links {
   grid-area: links;
   display: flex;
@@ -242,10 +241,25 @@ a:hover { color: #4fd3bb; }
   gap: 12px 28px;
   margin-top: var(--space-3);
 }
-.open .hero__figure { grid-area: fig; margin: 0; align-self: end; }
-.open > .band--tool { grid-area: tool; margin-top: var(--space-4); padding-block: 0; }
+.open > .band--tool { grid-area: tool; margin-top: var(--space-3); padding-block: 0; }
 .open > .band--tool .section-head { margin-bottom: var(--space-2); }
-.open > .band--tool .section-head .lead { max-width: 46em; }
+.open > .band--tool .section-head .lead { max-width: 48em; }
+.open > .intro-band {
+  grid-area: intro;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 340px);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  padding-top: var(--space-5);
+}
+.intro-band .hero__lede {
+  margin: 0;
+  max-width: 48em;
+  color: var(--muted);
+  font-size: 17.5px;
+  line-height: 1.8;
+}
+.hero__figure { margin: 0; }
 .hero__figure img {
   display: block;
   width: 100%;
@@ -259,6 +273,52 @@ a:hover { color: #4fd3bb; }
   font-size: var(--step-small);
   line-height: 1.6;
 }
+@media (max-width: 960px) {
+  /* .open > .intro-band sets the two-column figure grid at the same
+     specificity, so this single-column rule must match it to win. */
+  .open > .intro-band { grid-template-columns: minmax(0, 1fr); }
+  .intro-band .hero__figure { max-width: 460px; }
+}
+
+/* code-drawn formula figure (how-we-calc) */
+.calc-figure { margin: var(--space-3) 0 0; color: var(--accent-ink); }
+.calc-figure svg { display: block; width: 100%; max-width: 760px; height: auto; }
+
+/* closing steps: the three moves of the desk, drawn as a numbered list */
+.closing-steps { margin: 0; flex: 1 1 300px; min-width: 260px; }
+.closing-steps ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  gap: 8px;
+}
+.closing-steps li {
+  counter-increment: step;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.closing-steps li::before {
+  content: counter(step);
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--ink-2);
+  color: var(--accent-ink);
+  font-size: 14px;
+  font-weight: 600;
+  transform: translateY(4px);
+}
+.closing-steps strong { color: var(--text); margin-right: 6px; }
 
 /* --- bands / sections --------------------------------------------------- */
 .band { padding-block: var(--space-5); }
@@ -273,7 +333,7 @@ a:hover { color: #4fd3bb; }
 .section-head .lead {
   margin: var(--space-2) 0 0;
   color: var(--muted);
-  max-width: 40em;
+  max-width: 48em;
 }
 .band--paper .section-head .lead { color: var(--paper-muted); }
 .band--paper a { color: var(--accent); }
@@ -347,6 +407,10 @@ a:hover { color: #4fd3bb; }
 .field--row .field { display: grid; }
 .desk__actions { display: grid; gap: 10px; }
 .desk__actions .btn { width: 100%; }
+@media (min-width: 700px) {
+  /* on a wide desk a full-bleed button reads as a banner, not a button */
+  .desk__actions .btn { width: auto; min-width: 220px; justify-self: start; }
+}
 .desk__note { margin: 0; color: var(--muted-2); font-size: var(--step-small); line-height: 1.6; }
 
 
@@ -526,6 +590,14 @@ a:hover { color: #4fd3bb; }
 .example-copy p { margin: 0 0 var(--space-3); color: var(--muted); max-width: 34em; }
 .example-copy p:last-child { margin-bottom: 0; }
 
+/* --- point list ---------------------------------------------------------- */
+/* Term above its value at every width: a value set beside a wrapped term
+   leaves the value a two-word column on a phone. */
+.point-list { display: grid; gap: var(--space-3); max-width: 62em; }
+.point-list .point { margin: 0; }
+.point-list dt { font-weight: 600; }
+.point-list dd { margin: 2px 0 0; }
+
 /* --- faq ---------------------------------------------------------------- */
 .faq-list { display: grid; gap: var(--space-3); max-width: 62em; }
 .faq-item h3 { font-size: 18px; }
@@ -621,8 +693,8 @@ a:hover { color: #4fd3bb; }
 
 /* --- legal pages -------------------------------------------------------- */
 .page-head { padding-block: clamp(28px, 4vw, 48px) var(--space-3); }
-.page-head h1 { font-size: clamp(28px, 3vw, 38px); }
-.page-head .lead { margin: var(--space-2) 0 0; color: var(--muted); max-width: 44em; font-size: 17px; }
+.page-head h1 { font-size: clamp(30px, 4vw, 46px); }
+.page-head .lead { margin: var(--space-2) 0 0; color: var(--muted); max-width: 48em; font-size: 17px; }
 .page-head__date { margin: var(--space-2) 0 0; color: var(--muted-2); font-size: var(--step-small); }
 
 .legal-grid {
@@ -649,7 +721,7 @@ a:hover { color: #4fd3bb; }
   display: block;
 }
 .legal-toc a:hover { color: var(--text); text-decoration: underline; }
-.legal-body { max-width: 72ch; }
+.legal-body { max-width: 48em; }
 .legal-body section { margin-bottom: var(--space-5); scroll-margin-top: 24px; }
 .legal-body h2 { font-size: 22px; margin-bottom: var(--space-2); }
 .legal-body p { margin: 0 0 var(--space-3); color: #ded5c4; line-height: 1.85; }
@@ -659,9 +731,11 @@ a:hover { color: #4fd3bb; }
 .legal-back { margin-top: var(--space-4); }
 
 /* --- contact ------------------------------------------------------------ */
+/* The form leads and the explanations follow below it: the tool's first
+   screen keeps only what a letter needs. */
 .contact-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(24px, 5vw, 64px);
   align-items: start;
   padding-bottom: var(--space-5);
@@ -707,7 +781,7 @@ a:hover { color: #4fd3bb; }
   gap: 16px 28px;
 }
 .closing h2 { font-size: var(--step-h2); }
-.closing p { margin: 0; color: var(--muted); max-width: 40em; }
+.closing p { margin: 0; color: var(--muted); max-width: 48em; }
 
 /* --- footer ------------------------------------------------------------- */
 .site-footer {
@@ -806,7 +880,7 @@ a:hover { color: #4fd3bb; }
   }
   .open h1 {
     order: 1;
-    font-size: 25px;
+    font-size: clamp(26px, 7vw, 32px);
     line-height: 1.32;
     max-width: none;
   }
@@ -816,9 +890,9 @@ a:hover { color: #4fd3bb; }
     padding-block: 0;
   }
   .open > .band--tool .section-head h2 { font-size: 20px; }
+  .open > .intro-band { order: 3; margin-top: 18px; }
   .open .hero__lede {
-    order: 3;
-    margin-top: 18px;
+    margin-top: 0;
     font-size: 15.5px;
     line-height: 1.75;
   }
@@ -828,7 +902,7 @@ a:hover { color: #4fd3bb; }
   .site-header__inner { flex-wrap: nowrap; gap: 12px; padding-block: 10px; }
   .brand { min-width: 0; gap: 8px; }
   .brand__name { white-space: nowrap; font-size: 15px; letter-spacing: 0; }
-  .site-nav { gap: 14px; flex-wrap: nowrap; }
+  .site-nav { gap: 14px; flex-wrap: nowrap; overflow-x: auto; min-width: 0; }
   .site-nav a { white-space: nowrap; font-size: 14px; }
   .header-cta { display: none; }
 }
@@ -846,7 +920,7 @@ a:hover { color: #4fd3bb; }
 /* --- first screen: title, the desk, then the note ------------------------ */
 .tool-note {
   margin: var(--space-3) 0 0;
-  max-width: 62ch;
+  max-width: 48em;
   color: var(--muted);
   font-size: 15.5px;
   line-height: 1.75;
@@ -872,12 +946,10 @@ a:hover { color: #4fd3bb; }
   .brand__name { font-size: 15px; letter-spacing: 0; }
   .site-nav { gap: 12px; font-size: 14px; }
   .site-header .btn { display: none; }
-  .point-list dt, .point-list dd { display: block; width: auto; }
-  .point-list { grid-template-columns: minmax(0, 1fr) !important; }
 }
 @media (min-width: 720px) {
   .open { padding-block: 16px 0; }
-  .open h1 { font-size: 42px; line-height: 1.24; }
+  .open h1 { font-size: var(--step-display); line-height: 1.24; }
   .open .hero__lede { margin-top: 14px; font-size: 16.5px; line-height: 1.75; }
   .open .hero__links { margin-top: 10px; }
   .open > .band--tool { margin-top: 12px; }
@@ -888,7 +960,6 @@ a:hover { color: #4fd3bb; }
 }
 @media (min-width: 720px) {
   .open { padding-block: 10px 0; }
-  .open h1 { font-size: 40px; }
   .band--tool .section-head h2 { font-size: 20px; }
 }
 
