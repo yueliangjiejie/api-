@@ -174,6 +174,9 @@ export function StationPricesPage() {
             <p className="doc-back">
               <a href="/#tool">{s.doc.backToBill}</a>
             </p>
+            <p className="doc-back">
+              相关页：<a href="/compare/">中转站对比</a>——已核价的单价、状态与核对日期并排。
+            </p>
             <p className="doc-contact">
               <a href="/contact/">{s.doc.contactLink}</a>
             </p>
