@@ -47,12 +47,16 @@ function itemText(item: unknown): { title?: string; body?: string } {
 export function DocumentPage({
   content,
   related,
+  updated,
 }: {
   content: DocContent;
   /** Extra cross-links the page owes the reader, rendered like doc-back. */
   related?: { label: string; href: string }[];
+  /** The page's own last content change (YYYY-MM-DD); the policy pages keep the sheet's default date. */
+  updated?: string;
 }) {
   const s = siteStringsFor("zh");
+  const updatedOn = updated ?? "2026-12-03";
   const sections = (content.sections ?? []).filter((sec) => sec.title || sec.body);
   const title = content.h1 ?? content.title;
   const lede = content.heroText ?? content.description ?? content.intro;
@@ -65,7 +69,7 @@ export function DocumentPage({
           <h1>{title}</h1>
           {lede ? <p className="doc-lede">{lede}</p> : null}
           <p className="doc-updated">
-            最后更新 <time dateTime="2026-12-03">2026-12-03</time>
+            最后更新 <time dateTime={updatedOn}>{updatedOn}</time>
           </p>
         </div>
         <div className="container doc-shell">

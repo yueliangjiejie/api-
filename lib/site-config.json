@@ -220,6 +220,17 @@
       "navLabel": "中转站价格与状态",
       "lastModified": "2026-12-12",
       "canonical": "/station-prices/"
+    },
+    {
+      "path": "/compare/",
+      "contentKey": "compare",
+      "role": "compare",
+      "title": "AI API 中转站对比：已核价单价、状态与核对日期并排看",
+      "description": "已核价的中转站逐家并排：同一模型同一单位的价格差额、服务状态与核对日期，核不到的写「未核对」，并按新手、开发者与媒体生成用户给结论。",
+      "index": true,
+      "navLabel": "中转站对比",
+      "lastModified": "2026-12-13",
+      "canonical": "/compare/"
     }
   ],
   "nav": [
@@ -234,6 +245,10 @@
     {
       "label": "中转站价格与状态",
       "href": "/station-prices/"
+    },
+    {
+      "label": "中转站对比",
+      "href": "/compare/"
     }
   ],
   "navGroups": [],
