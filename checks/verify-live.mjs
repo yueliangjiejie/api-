@@ -84,7 +84,7 @@ async function runBill(page) {
   await root.locator('input[name="input-tokens"]').fill("30000000");
   await root.locator('input[name="output-tokens"]').fill("10000000");
   await root.locator('select[name="month-count"]').selectOption("1");
-  await root.locator("[data-tool-start]").click();
+  await root.locator('[data-tool-start="cross-site-token-bill"]').click();
   await page.waitForTimeout(400);
   let text = await root.innerText();
   const monthly = text.includes("37.28");
@@ -189,7 +189,7 @@ async function main() {
     await root.locator('select[name="model"]').focus();
     await home.keyboard.press("ArrowDown");
     const changed = await root.locator('select[name="model"]').inputValue();
-    await root.locator("[data-tool-start]").focus();
+    await root.locator('[data-tool-start="cross-site-token-bill"]').focus();
     await home.keyboard.press("Enter");
     await home.waitForTimeout(400);
     record("keyboard: select and start", Boolean(changed), `model=${changed}`);

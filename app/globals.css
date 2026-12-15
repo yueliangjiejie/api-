@@ -38,6 +38,7 @@
   --space-3: 20px;
   --space-4: 32px;
   --space-5: 48px;
+  --space-section: var(--space-5);
   --space-6: 72px;
   --radius-lg: 18px;
   --radius-md: 12px;
@@ -513,6 +514,8 @@ a:hover { color: #4fd3bb; }
   line-height: 1.7;
   font-variant-numeric: tabular-nums;
 }
+.bill-total__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.bill-total__head h3 { margin: 0; }
 .bill-total strong { font-size: 18px; font-weight: 600; }
 .bill-note { margin: 10px 0 0; color: var(--paper-muted); font-size: 12.5px; line-height: 1.6; }
 
