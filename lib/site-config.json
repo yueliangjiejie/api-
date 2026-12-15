@@ -1466,7 +1466,7 @@
           "options": [
             {
               "value": "gpt-image-2-ext-1024",
-              "label": "gpt-image-2-ext · 按张（1024×1024）"
+              "label": "gpt-image-2-ext · 按张（1K）"
             },
             {
               "value": "kling-video-sec",

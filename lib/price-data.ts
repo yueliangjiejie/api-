@@ -108,7 +108,7 @@ export const TOKEN_MODELS: Model[] = [
 ];
 
 export const MEDIA_MODELS: Model[] = [
-  { id: "gpt-image-2-ext-1024", name: "gpt-image-2-ext（1024）", kind: "media", unit: "张" },
+  { id: "gpt-image-2-ext-1024", name: "gpt-image-2-ext（1K）", kind: "media", unit: "张" },
   { id: "kling-video-sec", name: "Kling Video（按秒）", kind: "media", unit: "秒" },
   { id: "tts-1k-chars", name: "语音合成（按千字符）", kind: "media", unit: "千字符" },
 ];
@@ -244,7 +244,7 @@ export const PRICES: PriceRow[] = [
     note: "只写套餐价，没写单价。",
   },
 
-  // gpt-image-2-ext 1024 — images, per picture.
+  // gpt-image-2-ext 1K — images, per picture.
   {
     kind: "unit",
     siteId: "apimart",
