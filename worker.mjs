@@ -110,6 +110,36 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// A hashed stylesheet never changes under its name, so a 404 for one during a
+// propagation window (a stale HTML page naming a CSS file the new deploy has
+// replaced) is recoverable from the edge cache instead of landing the visitor
+// on an unstyled page. Production only, plain GET of a public hashed CSS path
+// only; the copy is written in the background via ctx.waitUntil so asset
+// delivery never waits on the cache, and Cache availability never blocks
+// asset delivery.
+async function retainedStyle(request, response, env, ctx) {
+  const url = new URL(request.url);
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || request.method !== "GET" || url.search ||
+      request.headers.has("Authorization") || request.headers.has("Range") ||
+      !/^\/(?:_next\/static\/(?:chunks|css)|__shipsite\/static)\/(?:recipe\.)?[a-z0-9_-]{8,}\.css$/i.test(url.pathname)) return response;
+  try {
+    const cache = globalThis.caches?.default;
+    if (!cache) return response;
+    if (response.status === 404) {
+      const old = await cache.match(url.href);
+      if (old?.status === 200 && old.headers.get("X-Shipsite-Style") === "1" && /^text\/css\b/i.test(old.headers.get("Content-Type"))) return old;
+    }
+    if (ctx?.waitUntil && response.status === 200 && /^text\/css\b/i.test(response.headers.get("Content-Type")) &&
+        !response.headers.has("Set-Cookie") && !/private|no-store/i.test(response.headers.get("Cache-Control"))) {
+      const copy = new Response(response.clone().body, { headers: {
+        "Content-Type": "text/css; charset=utf-8", "Cache-Control": "public, max-age=2592000, immutable", "X-Shipsite-Style": "1",
+      } });
+      ctx.waitUntil(cache.put(url.href, copy).catch(() => {}));
+    }
+  } catch { /* Cache availability never blocks asset delivery. */ }
+  return response;
+}
+
 // ---------------------------------------------------------------------------
 // The site's API. Nothing wraps this Worker at deploy, so every /api route the
 // pages call is answered here (the plan's backend contract: contact, the
@@ -516,7 +546,7 @@ function productionRedirectTarget(env, url) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const requestUrl = new URL(request.url);
@@ -526,7 +556,12 @@ export default {
     }
     const canonical = productionRedirectTarget(env, requestUrl);
     if (canonical) return new Response(null, { status: 301, headers: { Location: canonical, "Cache-Control": "public, max-age=3600" } });
-    const response = await env.ASSETS.fetch(request);
+    // A production 404 on a hashed stylesheet falls back to the exact CSS this
+    // Worker last served from cache (retainedStyle, below); every other asset
+    // answer passes through untouched. It runs before the header pipeline so
+    // the restored response still gets the same security headers as a live one.
+    let response = await env.ASSETS.fetch(request);
+    response = await retainedStyle(request, response, env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(requestUrl.pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);

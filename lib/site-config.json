@@ -2180,6 +2180,7 @@
     }
   ],
   "footerNote": "本站由站长一人独立运行，与文中提到的中转站、聚合站与模型厂商没有隶属或合作关系；数字按各站公开单价算，是同一口径的比较，不构成担保。",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -2187,7 +2188,6 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-NJW79QHQBK"
   },
