@@ -69,17 +69,12 @@ export function BillDesk({ strings }: Props) {
       data-also="output-unit-bill multi-month-total"
       data-capabilities="cross-site-token-bill multi-month-total"
       data-operation="tool-spec"
+      data-instrument
       data-state={error ? "error" : bill ? "success" : "idle"}
     >
       <div className="desk__head">
         <h2 id="bill-title">{t.title}</h2>
       </div>
-      <div
-        className="desk__mmt"
-        data-capability="multi-month-total"
-        data-operation="tool-spec"
-        data-state={error ? "error" : bill ? "success" : "idle"}
-      >
       <div className="desk__form">
         <div className="field">
           <label htmlFor="model">{t.model}</label>
@@ -228,23 +223,48 @@ export function BillDesk({ strings }: Props) {
                 })}
               </tbody>
             </table>
-            <div className="bill-total">
-              <h3>
-                {t.totalsTitle} · {fill(t.monthsUnit, { n: bill.months })}
-              </h3>
-              <ul>
-                {bill.totals
-                  .filter((line) => line.amount !== null)
-                  .map((line) => (
-                    <li key={line.siteId}>
-                      <span>{line.siteName}</span>
-                      <span className="bill-amount">{formatMoney(line.amount as number, line.currency)}</span>
-                    </li>
-                  ))}
-              </ul>
-            </div>
           </div>
         ) : null}
+      </div>
+
+      <div
+        className="bill-total"
+        data-capability="multi-month-total"
+        data-operation="tool-spec"
+        data-state={error ? "error" : bill ? "success" : "idle"}
+      >
+        <div className="bill-total__head">
+          <h3>
+            {t.totalsTitle}
+            {bill ? <> · {fill(t.monthsUnit, { n: bill.months })}</> : null}
+          </h3>
+          <button
+            type="button"
+            className={ready ? "btn btn--primary" : "btn btn--primary is-waiting"}
+            onClick={start}
+            data-jtbd-action
+            data-tool-start="multi-month-total"
+          >
+            {ready ? t.totalsStart : t.startNotReady}
+          </button>
+        </div>
+        <div data-tool-output="multi-month-total">
+          {error ? (
+            <p className="field__error" role="alert">{error}</p>
+          ) : bill ? (
+            <ul>
+              {bill.totals
+                .filter((line) => line.amount !== null)
+                .map((line) => (
+                  <li key={line.siteId}>
+                    <span>{line.siteName}</span>
+                    <span className="bill-amount">{formatMoney(line.amount as number, line.currency)}</span>
+                  </li>
+                ))}
+            </ul>
+          ) : (
+            <p className="slip__empty">{t.totalsEmpty}</p>
+          )}
         </div>
       </div>
     </section>

@@ -23,6 +23,8 @@ export type UiStrings = {
     months: string;
     start: string;
   startNotReady: string;
+  totalsStart: string;
+  totalsEmpty: string;
     whatComesBack: string;
     working: string;
     station: string;
@@ -128,6 +130,8 @@ const zh: UiStrings = {
     months: "月数",
     start: "算这张账单",
     startNotReady: "先填两个用量",
+  totalsStart: "算出各家整个期间的合计",
+  totalsEmpty: "先填上面两个用量，这里就列出各家在所选月数里的合计。",
     whatComesBack: "填好上面几格，这里就列出逐家月账单、最贵的那一截和核对日期。",
     working: "正在算…",
     station: "站点",
@@ -228,6 +232,8 @@ const en: UiStrings = {
     months: "Months",
     start: "Work out this bill",
     startNotReady: "Add two token counts",
+  totalsStart: "Total each site over the period",
+  totalsEmpty: "Fill in the two usage boxes above to total each site over the chosen months.",
     whatComesBack: "Once the usage boxes are filled, the per-site bill appears here with the amount that is the difference and the date each price was checked.",
     station: "Station",
     monthly: "Monthly bill",
