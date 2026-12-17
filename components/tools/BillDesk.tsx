@@ -13,6 +13,13 @@ import {
 } from "../../lib/price-data";
 import type { UiStrings } from "../../lib/ui-strings";
 
+import { OfferCard, ENTRY_OFFER, PACK_BULLETS } from "../Paywall";
+
+function cnDate(value: string): string {
+  const [year, month, day] = value.split("-").map(Number);
+  return month && day ? `${month} 月 ${day} 日` : value;
+}
+
 type Props = { strings: UiStrings };
 
 export function BillDesk({ strings }: Props) {
@@ -59,6 +66,10 @@ export function BillDesk({ strings }: Props) {
     ? Math.min(...bill.monthly.filter((line) => line.amount !== null).map((line) => line.amount as number), Number.POSITIVE_INFINITY)
     : 0;
   const base = bill && Number.isFinite(cheapestAmount) ? cheapestAmount : 0;
+  const checkedDates = bill
+    ? bill.monthly.map((line) => line.checkedAt).filter(Boolean).sort()
+    : [];
+  const freshDate = checkedDates.length ? cnDate(checkedDates[checkedDates.length - 1]) : "";
 
   return (
     <section
@@ -223,8 +234,10 @@ export function BillDesk({ strings }: Props) {
                 })}
               </tbody>
             </table>
+            <p className="slip__fresh">价格是 {freshDate} 核对的；要看今天的，用今日核价。</p>
           </div>
         ) : null}
+        {bill ? <OfferCard moment="result" offer={ENTRY_OFFER} title="今日核价" bullets={PACK_BULLETS} /> : null}
       </div>
 
       <div

@@ -88,3 +88,58 @@
 .contact-form-card .field > label { color: #4c4437; }
 .contact-form-card .field__hint { color: #5c5449; }
 .footer-group a { min-height: 44px; align-items: center; }
+
+/* Paywall cards (components/Paywall.tsx): an offer sits under the free
+   result, never on top of it; inside the desk it keeps the paper surface. */
+.paywall-card {
+  margin-top: var(--space-4, 28px);
+  max-width: 560px;
+  background: var(--paper);
+  color: var(--paper-ink);
+  border: 1px solid var(--paper-line);
+  border-radius: var(--radius-md);
+  padding: 18px 20px 16px;
+  display: grid;
+  gap: 10px;
+}
+.paywall-card__title { margin: 0; font-size: 17px; font-weight: 600; }
+.paywall-card__bullets {
+  margin: 0;
+  padding-left: 1.15em;
+  display: grid;
+  gap: 6px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--paper-muted);
+}
+.paywall-card .btn { width: 100%; justify-content: center; text-align: center; }
+.paywall-card__terms,
+.paywall-card__note { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--paper-muted); }
+.paywall-card__soon { margin: 0; font-size: 14px; line-height: 1.5; color: var(--paper-muted); }
+.paywall-compare { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); align-items: start; }
+.paywall-compare .paywall-card__title + .paywall-card__bullets { margin-top: 6px; }
+.paywall-sheet {
+  position: static;
+  background: var(--paper);
+  color: var(--paper-ink);
+  border: 1px solid var(--paper-line);
+  border-radius: var(--radius-md);
+  padding: 18px 20px 16px;
+  display: grid;
+  gap: 10px;
+}
+.paywall-sheet__close {
+  justify-self: start;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-size: 13px;
+  color: var(--paper-muted);
+  text-decoration: underline;
+  cursor: pointer;
+}
+/* The one free line under the differential table (contract: 首次访问只在差额表下方给一句). */
+.slip__fresh { margin: 12px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--paper-muted); }
+/* Pro comparison line beside the leading entry offer on the pricing page. */
+.plan-card__compare { margin: 10px 0 0; font-size: 13px; line-height: 1.5; color: var(--text-muted, var(--muted)); }
