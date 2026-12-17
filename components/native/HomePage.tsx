@@ -6,6 +6,8 @@ import { PriceCheck } from "../tools/PriceCheck";
 import { PriceFinder } from "../tools/PriceFinder";
 import { MegapixelFold } from "../tools/MegapixelFold";
 import { uiStringsFor } from "../../lib/ui-strings";
+
+import { EntryCta } from "../Paywall";
 import { finderUiStrings, foldUiStrings } from "../../lib/ui-strings-extra";
 
 type PageProps = { content: any; config: any };
@@ -66,11 +68,19 @@ export function HomePage({ content, config }: PageProps) {
             <h1 id="page-title">{content?.h1 ?? content?.title}</h1>
             {ctas.length ? (
               <p className="hero__links">
-                {ctas.slice(0, 3).map((cta: any, i2: number) => (
-                  <a key={i2} className="quiet-link" href={cta?.href ?? "#tool"}>
-                    {cta?.label ?? cta?.text}
-                  </a>
-                ))}
+                {ctas.slice(0, 3).map((cta: any, i2: number) => {
+                  const label = cta?.label ?? cta?.text;
+                  const href = cta?.href ?? "#tool";
+                  return href === "/pricing/" ? (
+                    <EntryCta key={i2} className="quiet-link" href={href}>
+                      {label}
+                    </EntryCta>
+                  ) : (
+                    <a key={i2} className="quiet-link" href={href}>
+                      {label}
+                    </a>
+                  );
+                })}
               </p>
             ) : null}
           </section>

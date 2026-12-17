@@ -2,6 +2,8 @@
 
 import { fill } from "../../lib/ui-strings";
 
+import { OfferCard, ENTRY_OFFER, PACK_BULLETS } from "../Paywall";
+
 import { useState } from "react";
 import { MEDIA_MODELS, computeUnitBill, formatMoney, formatNumber, formatUnitPrice, type UnitBill } from "../../lib/price-data";
 import type { UiStrings } from "../../lib/ui-strings";
@@ -122,6 +124,9 @@ export function MediaBill({ strings }: { strings: UiStrings }) {
         ) : (
           <p className="slip__empty">{t.noResult}</p>
         )}
+        {bill ? (
+          <OfferCard moment="result" offer={ENTRY_OFFER} title="带出处的导出" bullets={PACK_BULLETS} />
+        ) : null}
       </div>
     </section>
   );

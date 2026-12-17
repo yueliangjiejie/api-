@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import pricing from "../../content/pricing.json";
+import { usePaywallReadiness, checkoutHref } from "../Paywall";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { CopyLine, CopyText } from "../site/CopyText";
 
@@ -39,6 +40,8 @@ type Figure = {
   specs: string[];
   cta: string;
   href: string;
+  buyCta?: string;
+  compareLine?: string;
   primary?: boolean;
   flag?: string;
 };
@@ -69,12 +72,13 @@ const PRO_MONTHLY: Figure = {
   ],
   specs: ["每月 150 次云端核价", "额度每月重置，不累计"],
   cta: "开放时通知我",
+  buyCta: "开通专业版 · $6/月",
   href: "/contact/",
   flag: "每月都要核价",
 };
 
 const PRO_YEARLY: Figure = {
-  id: "pro-yearly",
+  id: "pro-annual",
   name: "专业版（年付）",
   figure: "$5",
   per: "/ 月",
@@ -87,6 +91,7 @@ const PRO_YEARLY: Figure = {
   ],
   specs: ["每年 1,800 次云端核价，按月发放", "额度每月重置，不累计"],
   cta: "开放时通知我",
+  buyCta: "开通专业版 · $60/年",
   href: "/contact/",
 };
 
@@ -103,12 +108,21 @@ const PACK: Figure = {
   ],
   specs: ["7 天有效，20 次核价", "$3 一次性付款"],
   cta: "开放时通知我",
+  buyCta: "获取 7 天核价包 — $3 一次",
+  compareLine: "专业版 $6/月 · 年付省 $12",
   href: "/contact/",
+  primary: true,
 };
 
 function PlanCard({ plan }: { plan: Figure }) {
+  const ready = usePaywallReadiness();
+  const sellable = ready && plan.id !== "free";
+  const marks =
+    plan.id === "free"
+      ? {}
+      : { "data-shipsite-paywall": "", "data-shipsite-moment": "page", "data-shipsite-offer": plan.id };
   return (
-    <article className={`plan-card${plan.flag ? " plan-card--featured" : ""}`} data-plan={plan.id}>
+    <article className={`plan-card${plan.flag ? " plan-card--featured" : ""}`} data-plan={plan.id} {...marks}>
       <h3>{plan.name}</h3>
       <p className="plan-card__price">
         <span className="plan-card__figure">{plan.figure}</span>
@@ -131,15 +145,30 @@ function PlanCard({ plan }: { plan: Figure }) {
           <li key={line}>{line}</li>
         ))}
       </ul>
-      <a className={`btn ${plan.primary ? "btn--primary" : "btn--ghost"}`} href={plan.href}>
-        {plan.cta}
-      </a>
+      {sellable ? (
+        <a
+          className={`btn ${plan.primary ? "btn--primary" : "btn--ghost"}`}
+          href={checkoutHref(plan.id)}
+          data-shipsite-cta
+          data-shipsite-moment="page"
+          data-product={plan.id}
+          data-shipsite-offer={plan.id}
+        >
+          {plan.buyCta ?? plan.cta}
+        </a>
+      ) : (
+        <a className={`btn ${plan.primary ? "btn--primary" : "btn--ghost"}`} href={plan.href}>
+          {plan.cta}
+        </a>
+      )}
+      {plan.compareLine ? <p className="plan-card__compare">{plan.compareLine}</p> : null}
     </article>
   );
 }
 
 export function PricingPage() {
   const [billing, setBilling] = useState<"monthly" | "yearly">("monthly");
+  const ready = usePaywallReadiness();
   const sections = content.sections ?? [];
 
   return (
@@ -169,7 +198,7 @@ export function PricingPage() {
                   年付 <span className="billing-toggle__save">省 17%</span>
                 </button>
               </div>
-              <p className="price-hero__note">价格以美元结算，额度当月用不完不累计；付费通道即将开放，现在不收款。</p>
+              <p className="price-hero__note">价格以美元结算，额度当月用不完不累计{ready ? "。" : "；付费通道即将开放，现在不收款。"}</p>
             </div>
           </div>
         </section>
@@ -178,7 +207,7 @@ export function PricingPage() {
           <div className="container">
             <div className="price-plans__head">
               <h2>选一个方案</h2>
-              <p>免费版不用注册；付费版按次做云端核价，付费通道还没开放，今天不必付款。</p>
+              <p>{ready ? "免费版不用注册；付费版按次做云端核价，结账由支付服务商完成。" : "免费版不用注册；付费版按次做云端核价，付费通道还没开放，今天不必付款。"}</p>
             </div>
             <div className="pricing-grid">
               <PlanCard plan={FREE} />

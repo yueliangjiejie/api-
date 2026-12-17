@@ -225,8 +225,8 @@ const PLAN_TIERS = {
     cloudChecksPeriod: "month",
     benefits: ["每月 150 次云端核价", "服务端打开价格页，回引原句与抓取时间", "可随时停止续费"],
   },
-  "pro-yearly": {
-    id: "pro-yearly",
+  "pro-annual": {
+    id: "pro-annual",
     priceUsd: 60,
     period: "year",
     cloudChecks: 150,
@@ -498,6 +498,25 @@ async function handleApi(request, env, url) {
   }
   if (path === "/api/pay/plan") {
     return jsonResponse(planState(env));
+  }
+  if (path === "/api/pay/status") {
+    // The pricing contract's readiness shape: what is bound, which mode the
+    // checkout would charge in, and whether selling can actually open (it
+    // needs the payment keys AND the owner's sign-in client).
+    const production = env.SHIPSITE_ENVIRONMENT === "production";
+    const live = Boolean(env.PAYMENT_MERCHANT_ID && env.PAYMENT_PRIVATE_KEY);
+    const test = Boolean(env.PAYMENT_TEST_MERCHANT_ID && env.PAYMENT_TEST_PRIVATE_KEY);
+    const keysBound = production ? live : live || test;
+    const saleOpen = keysBound && signInReady(env);
+    return jsonResponse({
+      keysBound,
+      mode: !keysBound ? "setup" : production ? "live" : "test",
+      project: env.SHIPSITE_PROJECT_ID ?? null,
+      products: saleOpen ? ["pro", "pro-annual", "pack-7d"] : [],
+      sign_in_ready: signInReady(env),
+      sale_open: saleOpen,
+      ready: saleOpen,
+    });
   }
   if (path === "/api/pay/checkout") {
     // Sales wait on the owner's sign-in client: a visitor gets the pricing page

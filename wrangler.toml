@@ -21,6 +21,8 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-151396ac-f12-api.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_151396ac-f12"
+WAFFO_STORE_ID = "STO_7hw1Fr0hcdib2BZQGhTNT4"
 
 [env.preview]
 name = "shipsite-site-prj-151396ac-f12-api-preview"
@@ -41,6 +43,8 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-151396ac-f12-api.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_151396ac-f12"
+WAFFO_STORE_ID = "STO_7hw1Fr0hcdib2BZQGhTNT4"
 
 # Contact messages and the site's own event log (R2). Shipsite reads visitor
 # events from the D1 shipsite_events table on the Worker's DB binding, so each
@@ -74,6 +78,8 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-151396ac-f12-api.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_151396ac-f12"
+WAFFO_STORE_ID = "STO_7hw1Fr0hcdib2BZQGhTNT4"
 
 [[env.production.d1_databases]]
 binding = "DB"
