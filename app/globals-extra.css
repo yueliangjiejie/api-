@@ -116,6 +116,13 @@
 .paywall-card__terms,
 .paywall-card__note { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--paper-muted); }
 .paywall-card__soon { margin: 0; font-size: 14px; line-height: 1.5; color: var(--paper-muted); }
+/* Inside the desk the offer sits under the result: keep it tight so the
+   whole tool loop fits one 1440x900 screen after a run. */
+.desk .paywall-card { margin-top: 12px; padding: 14px 16px 12px; gap: 7px; }
+.desk .paywall-card__title { font-size: 15.5px; }
+.desk .paywall-card__bullets { gap: 4px; font-size: 13px; line-height: 1.5; }
+.desk .paywall-card__terms,
+.desk .paywall-card__note { font-size: 12px; }
 .paywall-compare { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); align-items: start; }
 .paywall-compare .paywall-card__title + .paywall-card__bullets { margin-top: 6px; }
 .paywall-sheet {
