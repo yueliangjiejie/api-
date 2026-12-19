@@ -3,6 +3,7 @@
 import { fill } from "../../lib/ui-strings";
 
 import { useState } from "react";
+import { track } from "../../lib/shipsite-events";
 import {
   MONTH_OPTIONS,
   TOKEN_MODELS,
@@ -57,6 +58,9 @@ export function BillDesk({ strings }: Props) {
     }
     setError(null);
     setHasRun(true);
+    // 记一次「跨站账单算出来了」，供 /api/_site/summary 汇总近 7 天真实结果数；
+    // 只带工具标记，访客填的用量不进这条上报。
+    track("cross_site_bill", { tool: "cross-site-token-bill" });
   }
 
   const maxAmount = bill

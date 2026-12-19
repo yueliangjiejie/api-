@@ -1,0 +1,13 @@
+{
+  "updated": "2026-12-19",
+  "rule": "站长关键词-页面双向对应：一个关键词只记一个主承接页；同一意图的页面已存在时沿用现页，不新增路由、不重复建页。",
+  "entries": [
+    {
+      "id": "rec1",
+      "keyword": "api 中转站 价格 状态",
+      "intent": "查 API 中转站现在还能不能用、各家现在卖多少钱",
+      "landingPage": "/station-prices/",
+      "decision": "主承接页记为 /station-prices/（中转站价格与状态页已存在并已核对）；不新增 /api-price-status 路由，不重复建页。"
+    }
+  ]
+}
