@@ -289,6 +289,53 @@ async function handleContact(request, env) {
   }
 }
 
+// 近 7 天的原始计数：page_view（来访）与 cross_site_bill（访客算出的跨站账单）。
+// 自动化探针（props.probe=1）不是访客，排除在计数之外；没有记录就如实报 0。
+async function handleSummary(env) {
+  const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+  const wanted = new Set(["page_view", "cross_site_bill"]);
+  const counts = { visits: 0, cross_site_bills: 0 };
+  try {
+    if (env.DB) {
+      const { results } = await env.DB
+        .prepare(
+          "SELECT name, COUNT(*) AS n FROM shipsite_events WHERE name IN ('page_view','cross_site_bill') AND occurred_at >= ?1 AND json_extract(props,'$.probe') IS NULL GROUP BY name"
+        )
+        .bind(since)
+        .all();
+      for (const row of results ?? []) {
+        if (row.name === "page_view") counts.visits = Number(row.n) || 0;
+        if (row.name === "cross_site_bill") counts.cross_site_bills = Number(row.n) || 0;
+      }
+    } else if (env.MESSAGES) {
+      // The R2 fallback stores events/<ISO date>/<ts>-<rand>.json; ISO dates sort
+      // lexically, so listing from the 7-day-ago prefix reads only recent ones.
+      const prefix = `events/${since.slice(0, 10)}/`;
+      let cursor;
+      do {
+        const page = await env.MESSAGES.list({ prefix, cursor });
+        for (const object of page.objects ?? []) {
+          const record = await env.MESSAGES.get(object.key).then((get) => (get ? get.json() : null)).catch(() => null);
+          if (!record || !wanted.has(record.name)) continue;
+          if (record.props && typeof record.props === "object" && record.props.probe) continue;
+          if (String(record.receivedAt ?? "") < since) continue;
+          if (record.name === "page_view") counts.visits += 1;
+          if (record.name === "cross_site_bill") counts.cross_site_bills += 1;
+        }
+        cursor = page.truncated ? page.cursor : undefined;
+      } while (cursor);
+    }
+    return jsonResponse(
+      { ok: true, window_days: 7, visits: counts.visits, cross_site_bills: counts.cross_site_bills, generated_at: new Date().toISOString() },
+      200,
+      { "Cache-Control": "no-store" }
+    );
+  } catch (error) {
+    console.error(`summary-failed: ${error?.message ?? error}`);
+    return jsonResponse({ ok: false, error: "summary_failed" }, 500, { "Cache-Control": "no-store" });
+  }
+}
+
 async function handleEvent(request, env) {
   const body = await readJsonBody(request, 8000);
   if (!body) return jsonResponse({ ok: false, error: "invalid_json" }, 400);
@@ -474,6 +521,11 @@ async function handleApi(request, env, url) {
   }
   if (path === "/api/_site/events") {
     return method === "POST" ? handleEvent(request, env) : jsonResponse({ ok: false, error: "method_not_allowed" }, 405);
+  }
+  if (path === "/api/_site/summary") {
+    // 近 7 天真实结果的原始计数（visits / cross_site_bills）：/pricing/ 的证明块
+    // 与其余统计行共用这一个端点，两处数字必然一致。GET only, never cached.
+    return method === "GET" ? handleSummary(env) : jsonResponse({ ok: false, error: "method_not_allowed" }, 405);
   }
   if (path === "/api/auth/config") {
     return jsonResponse({ sign_in_ready: signInReady(env) });

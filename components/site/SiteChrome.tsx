@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { siteConfig, type SiteConfig } from "../../lib/site-config";
+import { SiteEvents } from "../SiteEvents";
 
 type NavLink = { label: string; href: string };
 type FooterGroup = { title: string; links: NavLink[] };
@@ -107,6 +108,8 @@ export function SiteFooter({
           © {year} {config.brandName ?? "API 聚合网站"} · 本站不收 API Key，不代管你的密钥。
         </p>
       </div>
+      {/* 一次来访记一次：每个页面都渲染页脚，SiteEvents 在这里挂载；Layout 页（not-found）由工具包自行上报，重复挂载靠同一 tick 的去重窗口合并。 */}
+      <SiteEvents />
     </footer>
   );
 }

@@ -4,6 +4,7 @@ import { useState } from "react";
 import pricing from "../../content/pricing.json";
 import { usePaywallReadiness, checkoutHref } from "../Paywall";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { SevenDayStats } from "../site/SevenDayStats";
 import { CopyLine, CopyText } from "../site/CopyText";
 
 type Item = { title?: string; body?: string };
@@ -214,6 +215,15 @@ export function PricingPage() {
               <PlanCard plan={billing === "monthly" ? PRO_MONTHLY : PRO_YEARLY} />
               <PlanCard plan={PACK} />
             </div>
+            {/* 报价区正下方的两行真实证明：退款摘要逐字取自 /refunds/ 页自己的摘要原句；
+                真实结果数读 /api/_site/summary 的原始计数，与本页其他统计块同一端点。 */}
+            <div className="pricing-proof">
+              <p className="pricing-proof__refunds">
+                退款与取消写在<a href="/refunds/">退款说明</a>里：免费比价不收费，不涉及退款。云端核价在返回价格原文行与抓取时间后才计入额度；7
+                天内一次没用过的购买可以申请全额退款。
+              </p>
+              <SevenDayStats className="pricing-proof__stats" />
+            </div>
           </div>
         </section>
 
@@ -295,9 +305,6 @@ export function PricingPage() {
             </section>
           ) : null}
 
-          <p className="trust-line">
-            退款与取消写在<a href="/refunds/">退款说明</a>里；结账由支付服务商完成，卡号不进本站。
-          </p>
         </div>
       </main>
       <SiteFooter />
