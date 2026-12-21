@@ -127,6 +127,11 @@ export function MediaBill({ strings }: { strings: UiStrings }) {
         {bill ? (
           <OfferCard moment="result" offer={ENTRY_OFFER} title="带出处的导出" bullets={PACK_BULLETS} />
         ) : null}
+        {bill ? (
+          <p className="tool-feedback">
+            这张账单对得上你手头的账吗？对不上，<a href="/contact/">写一封信告诉我们</a>，我们照着改。
+          </p>
+        ) : null}
       </div>
     </section>
   );

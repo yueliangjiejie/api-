@@ -5,6 +5,7 @@ import pricing from "../../content/pricing.json";
 import { usePaywallReadiness, checkoutHref } from "../Paywall";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { SevenDayStats } from "../site/SevenDayStats";
+import { CheckSample } from "../site/CheckSample";
 import { CopyLine, CopyText } from "../site/CopyText";
 
 type Item = { title?: string; body?: string };
@@ -224,6 +225,9 @@ export function PricingPage() {
               </p>
               <SevenDayStats className="pricing-proof__stats" />
             </div>
+            {/* orq_r1ry6gepbj（转化第 6 步「信任」）：套餐正下方放一条可复验的核价样例，
+                数值、原文行、核对日与出处全部直读 lib/price-data 的真实行，不手写数字。 */}
+            <CheckSample />
           </div>
         </section>
 

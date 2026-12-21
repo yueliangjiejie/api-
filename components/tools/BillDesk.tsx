@@ -247,6 +247,11 @@ export function BillDesk({ strings }: Props) {
           </div>
         ) : null}
         {bill ? <OfferCard moment="result" offer={ENTRY_OFFER} title="今日核价" bullets={PACK_BULLETS} /> : null}
+        {bill ? (
+          <p className="tool-feedback">
+            这张账单和你在站方价格页看到的对得上吗？对不上、或有想补的站，<a href="/contact/">写一封信告诉我们</a>，我们照着改。
+          </p>
+        ) : null}
       </div>
 
       <div

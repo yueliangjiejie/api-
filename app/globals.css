@@ -703,6 +703,23 @@ a:hover { color: #4fd3bb; }
 .pricing-proof { margin-top: var(--space-4); display: grid; gap: var(--space-2); max-width: 52em; }
 .pricing-proof p { margin: 0; color: var(--muted); font-size: 15px; }
 .pricing-proof a { color: var(--link); }
+.check-sample {
+  margin: var(--space-3) 0 0;
+  padding: var(--space-3);
+  border: 1px solid var(--ink-4);
+  border-radius: var(--radius-md);
+  background: var(--ink-2);
+  max-width: 52em;
+}
+.check-sample figcaption { font-size: 15px; font-weight: 600; }
+.check-sample__list { margin: 10px 0 0; display: grid; gap: 6px 0; }
+.check-sample__list > div { display: flex; align-items: baseline; gap: 12px; }
+.check-sample__list dt { flex: 0 0 auto; min-width: 4em; color: var(--muted); font-size: 13.5px; }
+.check-sample__list dd { margin: 0; font-size: 15.5px; line-height: 1.6; font-variant-numeric: tabular-nums; }
+.check-sample__list dd a { color: var(--link); word-break: break-all; }
+.check-sample__how { margin: 10px 0 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+.tool-feedback { margin: 12px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.6; }
+.tool-feedback a { color: var(--link); }
 
 /* --- legal pages -------------------------------------------------------- */
 .page-head { padding-block: clamp(28px, 4vw, 48px) var(--space-3); }
