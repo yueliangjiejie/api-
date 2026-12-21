@@ -76,11 +76,6 @@ export function BillDesk({ strings }: Props) {
   const freshDate = checkedDates.length ? cnDate(checkedDates[checkedDates.length - 1]) : "";
 
   return (
-    <div
-      data-capability="multi-month-total"
-      data-operation="tool-spec"
-      data-state={error ? "error" : bill ? "success" : "idle"}
-    >
     <section
       className={bill ? "desk" : "desk desk--empty"}
       id="tool"
@@ -256,12 +251,26 @@ export function BillDesk({ strings }: Props) {
 
       <div
         className="bill-total"
+        data-capability="multi-month-total"
+        data-operation="tool-spec"
+        data-state={error ? "error" : bill ? "success" : "idle"}
       >
         <div className="bill-total__head">
           <h3>
             {t.totalsTitle}
             {bill ? <> · {fill(t.monthsUnit, { n: bill.months })}</> : null}
           </h3>
+        </div>
+        <div className="desk__actions">
+          <button
+            type="button"
+            className={ready ? "btn btn--primary" : "btn btn--primary is-waiting"}
+            onClick={start}
+            data-jtbd-action
+            data-tool-start="multi-month-total"
+          >
+            {ready ? t.start : t.startNotReady}
+          </button>
         </div>
         <div data-tool-output="multi-month-total">
           {error ? (
@@ -283,6 +292,5 @@ export function BillDesk({ strings }: Props) {
         </div>
       </div>
     </section>
-    </div>
   );
 }
