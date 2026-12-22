@@ -289,23 +289,48 @@ async function handleContact(request, env) {
   }
 }
 
-// 近 7 天的原始计数：page_view（来访）与 cross_site_bill（访客算出的跨站账单）。
-// 自动化探针（props.probe=1）不是访客，排除在计数之外；没有记录就如实报 0。
+// 近 7 天的漏斗计数，每个转换步骤一个数：来访（page_view）、开始用工具
+// （task_start）、拿到结果（task_complete）、站内确认的跨站账单
+// （cross_site_bill）、导出（export）、看到付费卡（paywall_shown）、点了
+// 购买（cta_click）、打开付款页（checkout_started）、付款（purchase）。
+// purchase/refund/checkout_* 是保留事件名：页面发不进来，只有 /api/pay/webhook
+// 在服务端核对原始订单（供应商、项目、档位、金额一致）后才写入，所以这里的
+// 付款计数只含服务端已确认的付款。自动化探针（props.probe=1）不是访客，
+// 排除在计数之外；没有记录的步骤如实报 0。
+const FUNNEL_NAMES = {
+  page_view: "visits",
+  task_start: "tool_starts",
+  task_complete: "task_completes",
+  cross_site_bill: "cross_site_bills",
+  export: "exports",
+  paywall_shown: "paywall_views",
+  cta_click: "buy_clicks",
+  checkout_started: "checkout_opens",
+  purchase: "purchases",
+};
+
+function emptyFunnelCounts() {
+  const counts = {};
+  for (const key of Object.values(FUNNEL_NAMES)) counts[key] = 0;
+  return counts;
+}
+
 async function handleSummary(env) {
   const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
-  const wanted = new Set(["page_view", "cross_site_bill"]);
-  const counts = { visits: 0, cross_site_bills: 0 };
+  const counts = emptyFunnelCounts();
+  const names = Object.keys(FUNNEL_NAMES);
+  const wanted = new Set(names);
   try {
     if (env.DB) {
       const { results } = await env.DB
         .prepare(
-          "SELECT name, COUNT(*) AS n FROM shipsite_events WHERE name IN ('page_view','cross_site_bill') AND occurred_at >= ?1 AND json_extract(props,'$.probe') IS NULL GROUP BY name"
+          `SELECT name, COUNT(*) AS n FROM shipsite_events WHERE name IN (${names.map(() => "?").join(",")}) AND occurred_at >= ?${names.length + 1} AND json_extract(props,'$.probe') IS NULL GROUP BY name`
         )
-        .bind(since)
+        .bind(...names, since)
         .all();
       for (const row of results ?? []) {
-        if (row.name === "page_view") counts.visits = Number(row.n) || 0;
-        if (row.name === "cross_site_bill") counts.cross_site_bills = Number(row.n) || 0;
+        const key = FUNNEL_NAMES[String(row.name)];
+        if (key) counts[key] = Number(row.n) || 0;
       }
     } else if (env.MESSAGES) {
       // The R2 fallback stores events/<ISO date>/<ts>-<rand>.json; ISO dates sort
@@ -319,14 +344,18 @@ async function handleSummary(env) {
           if (!record || !wanted.has(record.name)) continue;
           if (record.props && typeof record.props === "object" && record.props.probe) continue;
           if (String(record.receivedAt ?? "") < since) continue;
-          if (record.name === "page_view") counts.visits += 1;
-          if (record.name === "cross_site_bill") counts.cross_site_bills += 1;
+          counts[FUNNEL_NAMES[record.name]] += 1;
         }
         cursor = page.truncated ? page.cursor : undefined;
       } while (cursor);
     }
     return jsonResponse(
-      { ok: true, window_days: 7, visits: counts.visits, cross_site_bills: counts.cross_site_bills, generated_at: new Date().toISOString() },
+      {
+        ok: true,
+        window_days: 7,
+        ...counts,
+        generated_at: new Date().toISOString(),
+      },
       200,
       { "Cache-Control": "no-store" }
     );

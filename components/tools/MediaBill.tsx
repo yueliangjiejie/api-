@@ -6,6 +6,7 @@ import { OfferCard, ENTRY_OFFER, PACK_BULLETS } from "../Paywall";
 
 import { useState } from "react";
 import { MEDIA_MODELS, computeUnitBill, formatMoney, formatNumber, formatUnitPrice, type UnitBill } from "../../lib/price-data";
+import { useToolRun } from "../../lib/use-tool-run";
 import type { UiStrings } from "../../lib/ui-strings";
 
 export function MediaBill({ strings }: { strings: UiStrings }) {
@@ -14,6 +15,9 @@ export function MediaBill({ strings }: { strings: UiStrings }) {
   const [units, setUnits] = useState("");
   const [hasRun, setHasRun] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // 与对账台同一业务语义：点开始经 working 态收尾，kit 记 task_start 与
+  // task_complete，各一次、对应一次确认的运行。
+  const { working, begin } = useToolRun(() => {});
 
   const unitsNum = Number(units);
   const filled = units.trim().length > 0;
@@ -37,10 +41,11 @@ export function MediaBill({ strings }: { strings: UiStrings }) {
     }
     setError(null);
     setHasRun(true);
+    begin();
   }
 
   return (
-    <section className="desk desk--compact" id="media-bill" aria-labelledby="media-title" data-capability="output-unit-bill" data-operation="tool-spec" data-state={error ? "error" : hasRun ? "success" : "idle"}>
+    <section className="desk desk--compact" id="media-bill" aria-labelledby="media-title" data-capability="output-unit-bill" data-operation="tool-spec" data-state={error ? "error" : working ? "working" : hasRun && ready ? "success" : "idle"}>
       <div className="desk__head">
         <h2 id="media-title">{t.title}</h2>
         <p className="desk__note">{t.intro}</p>
@@ -78,7 +83,7 @@ export function MediaBill({ strings }: { strings: UiStrings }) {
         ) : null}
         <div className="desk__actions">
           <button type="button" className={ready ? "btn btn--primary" : "btn btn--primary is-waiting"} onClick={start} data-jtbd-action data-tool-start="output-unit-bill">
-            {t.start}
+            {working ? t.working : t.start}
           </button>
         </div>
       </div>
