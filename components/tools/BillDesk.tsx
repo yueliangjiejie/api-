@@ -29,7 +29,6 @@ export function BillDesk({ strings }: Props) {
   const [inTokens, setInTokens] = useState("");
   const [outTokens, setOutTokens] = useState("");
   const [months, setMonths] = useState(1);
-  const [hasRun, setHasRun] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const inNum = Number(inTokens);
@@ -39,27 +38,24 @@ export function BillDesk({ strings }: Props) {
   const ready = filled && numeric;
 
   let bill: TokenBill | null = null;
-  if (hasRun && ready) {
+  // 账单随合法输入即时算出（不预置任何示例结果）：数字一填齐，结果区就有了
+  // 内容，多月合计区随之进入 success 态；「算这张账单」负责校验与漏填提示。
+  if (ready) {
     bill = computeTokenBill(model, inNum / 1_000_000, outNum / 1_000_000, months);
   }
 
   function start() {
     if (!filled) {
-      setHasRun(false);
       setError(inTokens.trim().length === 0 && outTokens.trim().length === 0 ? t.errorBoth : inTokens.trim().length === 0 ? t.errorInput : t.errorOutput);
       const firstId = inTokens.trim().length === 0 ? "bill-in" : "bill-out";
       document.getElementById(firstId)?.focus();
       return;
     }
     if (!numeric) {
-      setHasRun(false);
       setError(t.errorInvalid);
       return;
     }
     setError(null);
-    setHasRun(true);
-    // 记一次「跨站账单算出来了」，供 /api/_site/summary 汇总近 7 天真实结果数；
-    // 只带工具标记，访客填的用量不进这条上报。
     track("cross_site_bill", { tool: "cross-site-token-bill" });
   }
 
@@ -112,7 +108,10 @@ export function BillDesk({ strings }: Props) {
             inputMode="decimal"
             placeholder="例如 30000000"
             value={inTokens}
-            onChange={(event) => setInTokens(event.target.value)}
+            onChange={(event) => {
+              setInTokens(event.target.value);
+              setError(null);
+            }}
             aria-describedby="bill-in-hint"
             aria-invalid={error !== null && inTokens.trim().length === 0 ? true : undefined}
           />
@@ -131,7 +130,10 @@ export function BillDesk({ strings }: Props) {
             inputMode="decimal"
             placeholder="例如 10000000"
             value={outTokens}
-            onChange={(event) => setOutTokens(event.target.value)}
+            onChange={(event) => {
+              setOutTokens(event.target.value);
+              setError(null);
+            }}
             aria-invalid={error === t.errorOutput || error === t.errorBoth ? true : undefined}
           />
         </div>
