@@ -261,17 +261,6 @@ export function BillDesk({ strings }: Props) {
             {bill ? <> · {fill(t.monthsUnit, { n: bill.months })}</> : null}
           </h3>
         </div>
-        <div className="desk__actions">
-          <button
-            type="button"
-            className={ready ? "btn btn--primary" : "btn btn--primary is-waiting"}
-            onClick={start}
-            data-jtbd-action
-            data-tool-start="multi-month-total"
-          >
-            {ready ? t.start : t.startNotReady}
-          </button>
-        </div>
         <div data-tool-output="multi-month-total">
           {error ? (
             <p className="field__error" role="alert">{error}</p>

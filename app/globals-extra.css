@@ -3,7 +3,7 @@
 
 /* ---- document pages (privacy · terms · refunds · cookies) ---- */
 .doc-hero{padding:clamp(36px,5vw,64px) 0 clamp(18px,2.4vw,28px)}
-.doc-hero h1{font-size:clamp(30px,4vw,48px);line-height:1.28;max-width:26ch;margin:0 0 14px}
+.doc-hero h1{font-size:clamp(30px,4vw,48px);line-height:1.28;max-width:100%;margin:0 0 14px}
 .doc-lede{max-width:48em;font-size:17px;line-height:1.7;color:var(--text-soft,#c9bfae);margin:0}
 .doc-shell{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:clamp(28px,4vw,64px);padding-bottom:clamp(48px,6vw,88px);align-items:start}
 .doc-toc{position:sticky;top:96px;padding:18px 20px;border-radius:14px;background:var(--surface,#26211b);align-self:start}

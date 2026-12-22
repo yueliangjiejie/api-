@@ -135,7 +135,15 @@ function PlanCard({ plan }: { plan: Figure }) {
         ) : null}
       </p>
       <p className="plan-card__then">{plan.then}</p>
-      {plan.id !== "free" ? <p className="plan-card__soon">暂未开售：付费通道开放前不收款。</p> : null}
+      {plan.id !== "free" ? (
+        plan.id === "pack-7d" ? (
+          <p className="plan-card__soon">暂未开售：付费通道开放前不收款。</p>
+        ) : (
+          <p className="plan-card__soon">
+            开售后：点「开通」→ 到支付服务商页面付款 → 额度当场入账，可随时停。
+          </p>
+        )
+      ) : null}
       <ul className="plan-card__for">
         {plan.benefits.map((line) => (
           <li key={line}>{line}</li>
