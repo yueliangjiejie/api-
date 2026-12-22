@@ -720,6 +720,24 @@ a:hover { color: #4fd3bb; }
 .check-sample__how { margin: 10px 0 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
 .tool-feedback { margin: 12px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.6; }
 .tool-feedback a { color: var(--link); }
+.slip__more { margin: 14px 0 0; }
+.slip__more summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 14px;
+  width: fit-content;
+}
+.slip__more[open] summary { margin-bottom: 4px; }
+.slip__more-title { margin: 8px 0 4px; color: var(--muted-2); font-size: 13px; }
+.slip__sources { list-style: none; margin: 0; padding: 0; font-size: 14.5px; }
+.slip__sources li {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 4px 0;
+}
+.slip__sources time { color: var(--muted-2); font-size: 13px; font-variant-numeric: tabular-nums; }
 
 /* --- legal pages -------------------------------------------------------- */
 .page-head { padding-block: clamp(28px, 4vw, 48px) var(--space-3); }
