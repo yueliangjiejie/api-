@@ -118,10 +118,13 @@ const PACK: Figure = {
 function PlanCard({ plan }: { plan: Figure }) {
   const ready = usePaywallReadiness();
   const sellable = ready && plan.id !== "free";
+  // 一次定价展示只报一次 paywall_shown：只有主推档（7 天包）这一个元素带
+  // 价墙标记；各档位逐个标记会让同一次展示重复计数。转换漏斗里「看到付费卡」
+  // 由此一次展示记一次。
   const marks =
-    plan.id === "free"
-      ? {}
-      : { "data-shipsite-paywall": "", "data-shipsite-moment": "page", "data-shipsite-offer": plan.id };
+    plan.id === "pack-7d"
+      ? { "data-shipsite-paywall": "", "data-shipsite-moment": "page", "data-shipsite-offer": plan.id }
+      : {};
   return (
     <article className={`plan-card${plan.flag ? " plan-card--featured" : ""}`} data-plan={plan.id} {...marks}>
       <h3>{plan.name}</h3>

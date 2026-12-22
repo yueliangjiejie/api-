@@ -4,6 +4,7 @@ import { fill } from "../../lib/ui-strings";
 
 import { useState } from "react";
 import { track } from "../../lib/shipsite-events";
+import { useToolRun } from "../../lib/use-tool-run";
 import {
   MONTH_OPTIONS,
   TOKEN_MODELS,
@@ -44,6 +45,13 @@ export function BillDesk({ strings }: Props) {
     bill = computeTokenBill(model, inNum / 1_000_000, outNum / 1_000_000, months);
   }
 
+  // 一次确认的运行：点「算这张账单」后经过 working 态收尾，kit 由此记下
+  // task_start 与 task_complete，站内 cross_site_bill 在同一时刻发出——
+  // 开始与成功一一对应，不多发也不漏发。
+  const { working, begin } = useToolRun(() => {
+    if (ready) track("cross_site_bill", { tool: "cross-site-token-bill" });
+  });
+
   function start() {
     if (!filled) {
       setError(inTokens.trim().length === 0 && outTokens.trim().length === 0 ? t.errorBoth : inTokens.trim().length === 0 ? t.errorInput : t.errorOutput);
@@ -56,7 +64,7 @@ export function BillDesk({ strings }: Props) {
       return;
     }
     setError(null);
-    track("cross_site_bill", { tool: "cross-site-token-bill" });
+    begin();
   }
 
   const maxAmount = bill
@@ -81,7 +89,7 @@ export function BillDesk({ strings }: Props) {
       data-capabilities="cross-site-token-bill multi-month-total"
       data-operation="tool-spec"
       data-instrument
-      data-state={error ? "error" : bill ? "success" : "idle"}
+      data-state={error ? "error" : working ? "working" : bill ? "success" : "idle"}
     >
       <div className="desk__head">
         <h2 id="bill-title">{t.title}</h2>
@@ -159,7 +167,7 @@ export function BillDesk({ strings }: Props) {
             onClick={start}
             data-jtbd-action data-tool-start="cross-site-token-bill"
           >
-            {ready ? t.start : t.startNotReady}
+            {working ? t.working : ready ? t.start : t.startNotReady}
           </button>
           <p className="desk__what">{t.whatComesBack}</p>
         </div>
@@ -267,7 +275,7 @@ export function BillDesk({ strings }: Props) {
         className="bill-total"
         data-capability="multi-month-total"
         data-operation="tool-spec"
-        data-state={error ? "error" : bill ? "success" : "idle"}
+        data-state={error ? "error" : working ? "working" : bill ? "success" : "idle"}
       >
         <div className="bill-total__head">
           <h3>
