@@ -226,14 +226,6 @@ export function BillDesk({ strings }: Props) {
                       </td>
                       <td>
                         <time dateTime={line.checkedAt}>{line.checkedAt}</time>
-                        <a
-                          className="quiet-link bill-source"
-                          href={line.sourceUrl}
-                          rel="noopener noreferrer"
-                          target="_blank"
-                        >
-                          {t.source}
-                        </a>
                       </td>
                     </tr>
                   );
@@ -241,14 +233,34 @@ export function BillDesk({ strings }: Props) {
               </tbody>
             </table>
             <p className="slip__fresh">价格是 {freshDate} 核对的；要看今天的，用今日核价。</p>
+            {/* 很少用的控件收进一个折叠的「更多选项」组：逐站价格出处、
+                和账单对不上的反馈入口。结果区本身只留表格与合计。 */}
+            <details className="slip__more">
+              <summary>更多选项</summary>
+              <p className="slip__more-title">{t.source}</p>
+              <ul className="slip__sources">
+                {bill.monthly.map((line) => (
+                  <li key={line.siteId}>
+                    <span>{line.siteName}</span>
+                    <time dateTime={line.checkedAt}>{line.checkedAt}</time>
+                    <a
+                      className="quiet-link"
+                      href={line.sourceUrl}
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    >
+                      {line.siteName} 价格页
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p className="tool-feedback">
+                这张账单和你在站方价格页看到的对得上吗？对不上、或有想补的站，<a href="/contact/">写一封信告诉我们</a>，我们照着改。
+              </p>
+            </details>
           </div>
         ) : null}
         {bill ? <OfferCard moment="result" offer={ENTRY_OFFER} title="今日核价" bullets={PACK_BULLETS} /> : null}
-        {bill ? (
-          <p className="tool-feedback">
-            这张账单和你在站方价格页看到的对得上吗？对不上、或有想补的站，<a href="/contact/">写一封信告诉我们</a>，我们照着改。
-          </p>
-        ) : null}
       </div>
 
       <div
