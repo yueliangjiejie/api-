@@ -380,12 +380,41 @@ async function handleEvent(request, env) {
 }
 
 async function handleGoogleStart(request, env, url) {
-  if (!signInReady(env)) {
-    // The owner has not connected the sign-in client yet: a visitor gets a
-    // page of the site, a script gets the contract's error.
+  if (!signInReady(env) || !env.DB) {
+    // The owner has not connected the sign-in client yet, or no D1 binding
+    // exists to hold one row per attempt: a visitor gets a page of the site,
+    // a script gets the contract's error.
     return acceptsHtml(request) ? redirectTo("/pricing/#plans") : jsonResponse({ error: "google_auth_not_configured" }, 409);
   }
   const state = crypto.randomUUID().replace(/-/g, "");
+  // Each start writes its own row in D1, keyed by its state, together with a
+  // browser proof: the HMAC of this state under this browser's persistent
+  // random secret cookie. A second start writes a second row and never
+  // overwrites the first attempt, and both callbacks check out in either
+  // arrival order.
+  let browserSecret = readCookie(request, "shipsite_oauth_browser");
+  let setBrowserCookie = false;
+  if (!browserSecret || browserSecret.length < 32) {
+    browserSecret = crypto.randomUUID().replace(/-/g, "") + crypto.randomUUID().replace(/-/g, "");
+    setBrowserCookie = true;
+  }
+  const proofHash = await hmacHex(browserSecret, state);
+  const now = Date.now();
+  const stored = await storeOauthState(env, state, proofHash, now + 600000, now);
+  if (!stored) {
+    // The state could not be stored: never send the visitor to Google with a
+    // state that nothing can verify afterwards.
+    console.error("oauth_state_store_failed: no row written");
+    return acceptsHtml(request) ? redirectTo("/pricing/#plans") : jsonResponse({ error: "state_store_failed" }, 503);
+  }
+  const response = redirectTo(buildGoogleAuthUrl(env, url, state).toString());
+  if (setBrowserCookie) {
+    response.headers.append("Set-Cookie", `shipsite_oauth_browser=${browserSecret}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=31536000`);
+  }
+  return response;
+}
+
+function buildGoogleAuthUrl(env, url, state) {
   const target = new URL("https://accounts.google.com/o/oauth2/v2/auth");
   target.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
   target.searchParams.set("redirect_uri", `${url.origin}/api/auth/google/callback`);
@@ -393,9 +422,59 @@ async function handleGoogleStart(request, env, url) {
   target.searchParams.set("scope", "openid email profile");
   target.searchParams.set("state", state);
   target.searchParams.set("prompt", "select_account");
-  const response = redirectTo(target.toString());
-  response.headers.append("Set-Cookie", `shipsite_oauth_state=${state}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`);
-  return response;
+  return target;
+}
+
+async function hmacHex(secret, message) {
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
+  );
+  const mac = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(message));
+  return [...new Uint8Array(mac)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+// One D1 row per attempt, keyed by its state. Expired rows are cleaned up
+// after each insert. There is no second mechanism: the callback below only
+// ever consumes what this wrote.
+async function storeOauthState(env, state, proofHash, expiresAt, now) {
+  if (!env.DB) return false;
+  try {
+    await env.DB.prepare(
+      "INSERT INTO oauth_states (state, proof_hash, created_at, expires_at) VALUES (?, ?, ?, ?)",
+    )
+      .bind(state, proofHash, now, expiresAt)
+      .run();
+    await env.DB.prepare("DELETE FROM oauth_states WHERE expires_at < ?").bind(now).run();
+    return true;
+  } catch (error) {
+    console.error(`oauth_state_store_failed: ${error?.message ?? error}`);
+    return false;
+  }
+}
+
+// Atomic consumption before the code exchange: the row is deleted and read
+// back in one statement, so a replayed, expired or cross-order callback finds
+// nothing. Returns true only when the row existed, was alive, and its stored
+// proof matches this browser's proof for this state.
+async function consumeOauthState(env, state, proofHash) {
+  const now = Date.now();
+  if (!env.DB) return false;
+  try {
+    const rows = await env.DB.prepare(
+      "DELETE FROM oauth_states WHERE state = ? AND expires_at > ? AND proof_hash = ? RETURNING proof_hash",
+    )
+      .bind(state, now, proofHash)
+      .all();
+    const row = rows?.results?.[0];
+    return Boolean(row) && row.proof_hash === proofHash;
+  } catch (error) {
+    console.error(`oauth_state_consume_failed: ${error?.message ?? error}`);
+    return false;
+  }
 }
 
 function readCookie(request, name) {
@@ -411,8 +490,17 @@ async function handleGoogleCallback(request, env, url) {
   if (!signInReady(env)) return redirectTo("/pricing/#plans");
   const code = url.searchParams.get("code");
   const state = url.searchParams.get("state");
-  const expected = readCookie(request, "shipsite_oauth_state");
-  if (!code || !state || !expected || state !== expected) return redirectTo("/pricing/#plans");
+  if (!code || !state) return redirectTo("/pricing/#plans");
+  // The state is bound to this browser's proof and consumed atomically
+  // before the code exchange: a replayed, expired or cross-order callback
+  // finds its row already gone and is turned away.
+  const browserSecret = readCookie(request, "shipsite_oauth_browser") ?? "";
+  // No browser cookie means the state cannot belong to this browser:
+  // turn it away without touching the row (and without hashing an empty key).
+  if (!browserSecret) return redirectTo("/pricing/#plans");
+  const proofHash = await hmacHex(browserSecret, state);
+  const consumed = await consumeOauthState(env, state, proofHash);
+  if (!consumed) return redirectTo("/pricing/#plans");
   const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
