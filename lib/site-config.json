@@ -231,6 +231,17 @@
       "navLabel": "中转站对比",
       "lastModified": "2026-12-13",
       "canonical": "/compare/"
+    },
+    {
+      "path": "/shutdowns/",
+      "contentKey": "shutdowns",
+      "role": "guide",
+      "title": "免费 API 站跑路名单：2024–2026 关停与失联记录汇总",
+      "description": "汇总 2024 年 5 月至 2026 年 11 月中文社区公开记录的三十余起免费 API 站与中转站关停、失联事件，逐条附时间与出处；再给充值前的自查步骤、已充值后的补救路径，名单随每月复核更新并公开更正栏。",
+      "index": true,
+      "navLabel": "跑路名单",
+      "lastModified": "2026-12-23",
+      "canonical": "/shutdowns/"
     }
   ],
   "nav": [
@@ -249,6 +260,10 @@
     {
       "label": "中转站对比",
       "href": "/compare/"
+    },
+    {
+      "label": "跑路名单",
+      "href": "/shutdowns/"
     }
   ],
   "navGroups": [],

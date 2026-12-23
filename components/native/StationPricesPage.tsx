@@ -177,6 +177,9 @@ export function StationPricesPage() {
             <p className="doc-back">
               相关页：<a href="/compare/">中转站对比</a>——已核价的单价、状态与核对日期并排。
             </p>
+            <p className="doc-back">
+              相关页：<a href="/shutdowns/">跑路名单</a>——2024–2026 公开记录的关停与失联事件汇总。
+            </p>
             <p className="doc-contact">
               <a href="/contact/">{s.doc.contactLink}</a>
             </p>
