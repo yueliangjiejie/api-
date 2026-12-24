@@ -221,6 +221,7 @@ export function PricingPage() {
             <div className="price-plans__head">
               <h2>选一个方案</h2>
               <p>{ready ? "免费版不用注册；付费版按次做云端核价，结账由支付服务商完成。" : "免费版不用注册；付费版按次做云端核价，付费通道还没开放，今天不必付款。"}</p>
+              <p className="muted">付费买到的是核好的当日价：下面是一条真实核出来的记录，样式与订阅里完全一致。</p>
             </div>
             <div className="pricing-grid">
               <PlanCard plan={FREE} />
@@ -235,6 +236,41 @@ export function PricingPage() {
                 天内一次没用过的购买可以申请全额退款。
               </p>
               <SevenDayStats className="pricing-proof__stats" />
+            </div>
+            {/* orq_r1re790r1r（review 第 6 步「信任」）：一条真实核出来的记录。数值逐字取
+                content/home.json 里 RelaySwitch × Gemini 3.8 Flash 的行与 lib/price-data
+                的同一行（核对日 2026-12-02），不另编数字；出处链接文字与首页表格一致。 */}
+            <div className="pricing-proof" data-shipsite-proof>
+              <h2>核出来的长什么样（真实示例）</h2>
+              <p className="muted">付费核价返回的就是这样的行：当日单价、站方原文出处、抓取时间。</p>
+              <div className="compare-scroll">
+                <table className="compare-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">站点</th>
+                      <th scope="col">模型</th>
+                      <th scope="col">单价（每百万 token）</th>
+                      <th scope="col">出处</th>
+                      <th scope="col">核对日期</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">RelaySwitch</th>
+                      <td>Gemini 3.8 Flash</td>
+                      <td>输入 $0.4925 / 输出 $2.25</td>
+                      <td>
+                        <a href="https://relayswitch.io/zh/pricing" target="_blank" rel="noopener noreferrer">
+                          relayswitch.io/zh/pricing
+                        </a>
+                      </td>
+                      <td>
+                        <time dateTime="2026-12-02">2026-12-02</time>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
 
           </div>
