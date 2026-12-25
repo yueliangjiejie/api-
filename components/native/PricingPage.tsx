@@ -107,7 +107,7 @@ const PACK: Figure = {
     "和订阅里核出来的一样",
     "留下抓取时间，方便回看",
   ],
-  specs: ["7 天有效，20 次核价", "$3 一次性付款"],
+  specs: ["20 次核价", "$3 一次性付款"],
   cta: "开放时通知我",
   buyCta: "获取 7 天核价包 — $3 一次",
   compareLine: "专业版 $6/月 · 年付省 $12",
@@ -232,8 +232,7 @@ export function PricingPage() {
                 真实结果数读 /api/_site/summary 的原始计数，与本页其他统计块同一端点。 */}
             <div className="pricing-proof">
               <p className="pricing-proof__refunds">
-                退款与取消写在<a href="/refunds/">退款说明</a>里：免费比价不收费，不涉及退款。云端核价在返回价格原文行与抓取时间后才计入额度；7
-                天内一次没用过的购买可以申请全额退款。
+                退款与取消写在<a href="/refunds/">退款说明</a>里：免费比价不收费，不涉及退款。云端核价在返回价格原文行与抓取时间后才计入额度；一次没用过的购买可以申请全额退款。
               </p>
               <SevenDayStats className="pricing-proof__stats" />
             </div>

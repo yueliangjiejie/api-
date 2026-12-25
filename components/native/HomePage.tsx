@@ -27,17 +27,17 @@ function itemText(item: any): { title?: string; body: string } {
 
 function PointList({ items }: { items: any[] }) {
   return (
-    <dl className="point-list">
+    <ul className="point-list">
       {items.map((raw, i) => {
         const item = itemText(raw);
         return (
-          <div className="point" key={i}>
-            {item.title ? <dt>{item.title}</dt> : null}
-            <dd><CopyLine text={item.body} /></dd>
-          </div>
+          <li className="point" key={i}>
+            {item.title ? <strong>{item.title}</strong> : null}
+            <CopyLine text={item.body} />
+          </li>
         );
       })}
-    </dl>
+    </ul>
   );
 }
 
