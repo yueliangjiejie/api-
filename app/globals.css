@@ -1085,7 +1085,7 @@ a:hover { color: #4fd3bb; }
 .catalog-note { max-width: 72ch; margin: 20px 0 0; font-size: 15px; line-height: 1.75; color: var(--muted); }
 
 /* Pricing plans: a section heading on the page's own content edge. */
-.price-plans__head { display: grid; gap: var(--space-2); margin-bottom: clamp(20px, 2.6vw, 28px); }
+.price-plans__head { display: grid; gap: var(--space-3); margin-bottom: clamp(20px, 2.6vw, 28px); }
 .price-plans__head h2 { margin: 0; font-size: clamp(22px, 2.2vw, 27px); font-family: var(--font-display); }
 .price-plans__head p { margin: 0; max-width: 62ch; color: var(--muted); }
 
