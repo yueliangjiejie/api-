@@ -123,18 +123,18 @@
               "500 × $0.0085",
               "最低（这个模型只有一家核到）",
               "apimart.ai/pricing",
-              "2026-12-01"
+              "2026-12-25"
             ],
             "status": "working",
             "recordKey": "apimart-gpt-image-2-ext-1k",
             "evidenceRefs": [
               "ev_047"
             ],
-            "observedAt": "2026-12-01",
+            "observedAt": "2026-12-25",
             "sourceUrl": "https://apimart.ai/pricing"
           }
         ],
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-25"
       }
     },
     {
