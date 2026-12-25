@@ -192,7 +192,28 @@ export function HomePage({ content, config }: PageProps) {
                       </g>
                     </svg>
                   </figure>
-                  {s.items?.length ? <PointList items={s.items} /> : null}
+                  {s.items?.length ? (
+                    <div className="ss-scroll">
+                      <table className="data-table calc-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">口径</th>
+                            <th scope="col">怎么取数</th>
+                            <th scope="col">出处与读数</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {s.items.map((item: { title?: string; body?: string; example?: string }, i: number) => (
+                            <tr key={i}>
+                              <th scope="row">{item.title}</th>
+                              <td>{item.body ? <CopyLine text={item.body} /> : null}</td>
+                              <td>{item.example ? <CopyLine text={item.example} /> : null}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  ) : null}
                 </div>
               </section>
             );

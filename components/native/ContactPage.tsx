@@ -32,7 +32,26 @@ export function ContactPage() {
               <section id={sec.id ?? `s${i + 1}`} key={sec.id ?? i} className="contact-section">
                 <h2>{sec.title}</h2>
                 <CopyText text={sec.body} className="doc-prose" />
-                {sec.items?.length ? (
+                {sec.id === "what-to-write" && sec.items?.length ? (
+                  <div className="ss-scroll">
+                    <table className="data-table contact-table">
+                      <thead>
+                        <tr>
+                          <th scope="col">情形</th>
+                          <th scope="col">要写清什么</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {sec.items.map((item, j) => (
+                          <tr key={j}>
+                            <th scope="row">{String((item as { title?: string }).title ?? "")}</th>
+                            <td><CopyText text={String((item as { body?: string }).body ?? "")} className="doc-item-text" /></td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : sec.items?.length ? (
                   <ul className="doc-list">
                     {sec.items.map((item, j) => (
                       <li key={j}>

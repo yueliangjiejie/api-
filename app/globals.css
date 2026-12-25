@@ -251,7 +251,7 @@ a:hover { color: #4fd3bb; }
   grid-template-columns: minmax(0, 1fr) minmax(240px, 340px);
   gap: clamp(24px, 4vw, 56px);
   align-items: center;
-  padding-top: var(--space-5);
+  padding-block: var(--space-section);
 }
 .intro-band .hero__lede {
   margin: 0;
@@ -821,8 +821,11 @@ a:hover { color: #4fd3bb; }
 .contact-aside a { color: var(--accent-ink); }
 
 /* --- closing back to the tool ------------------------------------------ */
+/* The band carries the section token padding (--space-section) on both
+   sides; this inner container adds none, so every band pair spaces the
+   same and the closing heading sits at the shared room, not 3x it. */
 .closing {
-  padding-block: var(--space-5);
+  padding-block: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;

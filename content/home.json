@@ -144,27 +144,33 @@
       "items": [
         {
           "title": "单价口径",
-          "body": "一律换成每百万 token、每张、每秒或每千字符的美元价，只取站方价格页上的标价，不转述二手截图。"
+          "body": "一律换成每百万 token、每张、每秒或每千字符的美元价。",
+          "example": "只取站方价格页上的标价，不转述二手截图。"
         },
         {
           "title": "官方价",
-          "body": "厂商自己公布的价格。有的站把它与自家价并排、标出省幅，[Crazyrouter 的价格页](https://crazyrouter.com/zh/pricing) 就是这么排的（读于 2026-12-01），比官方价便宜多少由站方自己写在一行里。"
+          "body": "厂商自己公布的价格；有的站把它与自家价并排、标出省幅。",
+          "example": "[Crazyrouter 的价格页](https://crazyrouter.com/zh/pricing) 就是这么排的（读于 2026-12-01），比官方价便宜多少由站方自己写在一行里。"
         },
         {
           "title": "汇率",
-          "body": "各站以美元计费，人民币是参考价：[RelaySwitch 价格页](https://relayswitch.io/zh/pricing) 用 ECB 汇率换算（读于 2026-12-02）。差额只在同一币种里算。"
+          "body": "各站以美元计费，人民币是参考价；差额只在同一币种里算。",
+          "example": "[RelaySwitch 价格页](https://relayswitch.io/zh/pricing) 用 ECB 汇率换算（读于 2026-12-02）。"
         },
         {
           "title": "充值门槛",
-          "body": "单次充值有下限，[RelaySwitch 充值页](https://relayswitch.io/zh/pay) 就写明了一个最低充值额（读于 2026-12-02）；这笔钱进余额、按用量慢慢扣，不算进月账单。"
+          "body": "单次充值有下限；这笔钱进余额、按用量慢慢扣，不算进月账单。",
+          "example": "[RelaySwitch 充值页](https://relayswitch.io/zh/pay) 就写明了一个最低充值额（读于 2026-12-02）。"
         },
         {
           "title": "平台费",
-          "body": "有的站按比例收平台费，[OpenRouter 定价页](https://openrouter.ai/pricing) 写标准档 5.5%、推理按各供应商目录价计费（读于 2026-12-02）；它不进每 token 单价。"
+          "body": "有的站按比例收平台费；它不进每 token 单价。",
+          "example": "[OpenRouter 定价页](https://openrouter.ai/pricing) 写标准档 5.5%、推理按各供应商目录价计费（读于 2026-12-02）。"
         },
         {
           "title": "未核对",
-          "body": "站方没公布或本站没核到的单价，写「未核对」，不给数字、不估算，也不拿别家的价代填。"
+          "body": "站方没公布或本站没核到的单价，写「未核对」。",
+          "example": "不给数字、不估算，也不拿别家的价代填。"
         }
       ]
     },

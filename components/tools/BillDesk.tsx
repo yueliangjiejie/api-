@@ -154,6 +154,9 @@ export function BillDesk({ strings }: Props) {
       const canvas = drawBillPng(bill, inNum, outNum, t.title);
       const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
       if (!blob) throw new Error("no-blob");
+      // 下载这一步由本组件自己上报一次 export；站点自己的上报先入 ownReports，
+      // 事件包就不会再为同一份文件补发第二条。
+      track("export", { tool: "cross-site-token-bill", format: "png" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
