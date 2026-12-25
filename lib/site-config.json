@@ -2201,7 +2201,8 @@
     "deferred": [
       "own_domain",
       "google_sign_in"
-    ]
+    ],
+    "reviewPricing": true
   },
   "analyticsTags": {
     "ga4": "G-NJW79QHQBK"

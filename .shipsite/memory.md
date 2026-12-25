@@ -8,9 +8,10 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-25 · 站主明确：临时域名保持原样，不代购域名 — owner's words: "临时域名保持原样，不代购。" — why: 站主12月25日原话约束，避免代购或擅动域名 (from dijiang:turn_a82e069383bd4ab18f9d)
 
 ## Never do
+- 2026-12-25 · 转化试验不重复立项，不新增消费或付费模型 — why: RelayS 真实核价转化试验正在进行，禁止并行重复立项或新增付费模型消费 (from dijiang:turn_a82e069383bd4ab18f9d)
 - 2026-12-03 · Never put aria-disabled="true" on an enabled tool start button: Playwright/Puppeteer treat it as not enabled and the acceptance samples fail with "could not be pressed". — why: Cost two rounds on output-unit-bill/missing-units and cross-site-token-bill/missing-output; the not-ready look is .btn--primary.is-waiting plus the field error on press. (from run_c93090e6-26c)
 - 2026-12-02 · 压深青绿 #17715F 只许用在票据纸上；墨褐案面 #26211B 上的正文链接一律用强调色 #2FB39B（对案面 6.1:1）。两个颜色不要在同一个上下文里混用。 — why: 草稿曾把 #17715F 设为全局链接色，压在 #26211B 上只有 2.7:1，内页正文里的站内链接会读不清；已在 design_system.variant_defaults.link 与 visual_recipe.css 分开指定并按纸面/案面分工。 (from run_ef5004c8-047-design)
 - 2026-12-02 · 首页首屏不许预置任何示例结果：token 数填进去才出账单，示例只放在下面 example 段。 — why: 平台规则「访客输入前结果区不摆做好的示例结果」与冻结文案 tool 段（先填两个数）一致；PRD 里「默认预填示例用量并直接出结果」的写法与它冲突，以后者为准。 (from run_ef5004c8-047-design)

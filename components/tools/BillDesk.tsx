@@ -22,6 +22,98 @@ function cnDate(value: string): string {
   return month && day ? `${month} 月 ${day} 日` : value;
 }
 
+// 存图：把当前账单按真实数据画在一张票据画布上，按下时才生成文件。
+// 画的就是结果区那一张账单（模型、用量、逐站月账单、差额、核对日）。
+function drawBillPng(bill: TokenBill, inNum: number, outNum: number, title: string): HTMLCanvasElement {
+  const scale = 2;
+  const width = 760;
+  const rowH = 44;
+  const totalLines = bill.months > 1 ? bill.totals.filter((line) => line.amount !== null).length : 0;
+  const height = 150 + bill.monthly.length * rowH + (totalLines > 0 ? 88 + totalLines * 32 : 0) + 56;
+  const canvas = document.createElement("canvas");
+  canvas.width = width * scale;
+  canvas.height = height * scale;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("no-2d-context");
+  ctx.scale(scale, scale);
+  const ink = "#26211B";
+  const muted = "#6F6557";
+  const font = (weight: string, size: number) =>
+    `${weight} ${size}px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif`;
+
+  ctx.fillStyle = "#F6F1E7";
+  ctx.fillRect(0, 0, width, height);
+
+  let y = 56;
+  ctx.fillStyle = ink;
+  ctx.font = font("700", 26);
+  ctx.fillText(title, 40, y);
+  y += 34;
+  ctx.font = font("400", 15);
+  ctx.fillStyle = muted;
+  ctx.fillText(
+    `模型 ${bill.modelName} · 输入 ${formatNumber(inNum)} · 输出 ${formatNumber(outNum)} · ${bill.months} 个月`,
+    40,
+    y,
+  );
+  y += 42;
+
+  ctx.fillStyle = ink;
+  ctx.font = font("600", 13);
+  ctx.fillText("中转站", 40, y);
+  ctx.fillText("每月账单", 320, y);
+  ctx.fillText("差额", 470, y);
+  ctx.fillText("核对日", 570, y);
+  y += 12;
+  ctx.strokeStyle = "rgba(38, 33, 27, 0.25)";
+  ctx.beginPath();
+  ctx.moveTo(40, y);
+  ctx.lineTo(width - 40, y);
+  ctx.stroke();
+  y += 30;
+
+  for (const line of bill.monthly) {
+    ctx.fillStyle = ink;
+    ctx.font = font("600", 15);
+    ctx.fillText(line.siteName, 40, y);
+    if (line.amount === null) {
+      ctx.fillStyle = muted;
+      ctx.font = font("400", 14);
+      ctx.fillText("未核对", 320, y);
+    } else {
+      ctx.fillStyle = ink;
+      ctx.font = font("400", 15);
+      ctx.fillText(`${formatMoney(line.amount, line.currency)}${line.cheapest ? " · 最低" : ""}`, 320, y);
+      ctx.fillText(line.cheapest || line.gap === null ? "—" : `+${formatMoney(line.gap, line.currency)}`, 470, y);
+    }
+    ctx.fillStyle = muted;
+    ctx.font = font("400", 13);
+    ctx.fillText(line.checkedAt, 570, y);
+    y += rowH;
+  }
+
+  if (totalLines > 0) {
+    y += 18;
+    ctx.fillStyle = ink;
+    ctx.font = font("700", 17);
+    ctx.fillText(`${bill.months} 个月合计`, 40, y);
+    y += 34;
+    for (const line of bill.totals) {
+      if (line.amount === null) continue;
+      ctx.fillStyle = ink;
+      ctx.font = font("400", 15);
+      ctx.fillText(line.siteName, 40, y);
+      ctx.fillText(formatMoney(line.amount, line.currency), 320, y);
+      y += 32;
+    }
+  }
+
+  ctx.fillStyle = muted;
+  ctx.font = font("400", 12);
+  ctx.fillText("免费比价在你自己的浏览器里按各站价格页的公开标价算出；金额随各站标价更新。", 40, height - 28);
+  return canvas;
+}
+
 type Props = { strings: UiStrings };
 
 export function BillDesk({ strings }: Props) {
@@ -31,6 +123,8 @@ export function BillDesk({ strings }: Props) {
   const [outTokens, setOutTokens] = useState("");
   const [months, setMonths] = useState(1);
   const [error, setError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [saveNote, setSaveNote] = useState<string | null>(null);
 
   const inNum = Number(inTokens);
   const outNum = Number(outTokens);
@@ -51,6 +145,30 @@ export function BillDesk({ strings }: Props) {
   const { working, begin } = useToolRun(() => {
     if (ready) track("cross_site_bill", { tool: "cross-site-token-bill" });
   });
+
+  async function saveImage() {
+    if (!bill) return;
+    setSaving(true);
+    setSaveNote(null);
+    try {
+      const canvas = drawBillPng(bill, inNum, outNum, t.title);
+      const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
+      if (!blob) throw new Error("no-blob");
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `token-bill-${bill.modelId}-${bill.months}mo.png`;
+      a.dataset.shipsiteExport = "png";
+      document.body.append(a);
+      a.click();
+      a.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 10000);
+    } catch {
+      setSaveNote("图片没有生成出来，请再按一次。");
+    } finally {
+      setSaving(false);
+    }
+  }
 
   function start() {
     if (!filled) {
@@ -241,6 +359,12 @@ export function BillDesk({ strings }: Props) {
               </tbody>
             </table>
             <p className="slip__fresh">价格是 {freshDate} 核对的；要看今天的，用今日核价。</p>
+                <div className="slip__save">
+                  <button type="button" className="btn btn--ghost" onClick={saveImage} disabled={saving}>
+                    存为图片
+                  </button>
+                  {saveNote ? <p className="field__error" role="alert">{saveNote}</p> : null}
+                </div>
             {/* 很少用的控件收进一个折叠的「更多选项」组：逐站价格出处、
                 和账单对不上的反馈入口。结果区本身只留表格与合计。 */}
             <details className="slip__more">

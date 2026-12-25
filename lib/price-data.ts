@@ -253,7 +253,7 @@ export const PRICES: PriceRow[] = [
     currency: "USD",
     perUnit: 0.0085,
     sourceUrl: "https://apimart.ai/pricing",
-    checkedAt: "2026-12-01",
+    checkedAt: "2026-12-25",
     verified: true,
   },
   {

@@ -148,5 +148,7 @@
 }
 /* The one free line under the differential table (contract: 首次访问只在差额表下方给一句). */
 .slip__fresh { margin: 12px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--paper-muted); }
+ .slip__save { margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+ .slip__save .field__error { margin: 0; width: 100%; }
 /* Pro comparison line beside the leading entry offer on the pricing page. */
 .plan-card__compare { margin: 10px 0 0; font-size: 13px; line-height: 1.5; color: var(--text-muted, var(--muted)); }
