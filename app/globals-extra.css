@@ -21,6 +21,14 @@
 .doc-item-title{display:block;font-weight:600;margin-bottom:4px}
 .doc-item-text{font-size:16px;line-height:1.75;color:var(--text-soft,#d8cfbe)}
 .doc-item-text p{margin:0 0 8px}
+/* items as a scannable definition grid instead of one wall of run-on bullets */
+.doc-defs{margin:18px 0 0;padding:0}
+.doc-def{margin:0;padding:12px 0;border-top:1px solid rgba(246,241,230,.14)}
+.doc-def:first-child{border-top:0;padding-top:0}
+.doc-def dt{font-weight:600;font-size:17px;color:var(--text,#f3ede2);margin:0 0 4px}
+.doc-def dd{margin:0}
+.doc-table-wrap{margin:18px 0 0}
+.doc-table th[scope=row]{text-align:left;color:var(--text,#f3ede2);font-weight:600;white-space:nowrap}
 .doc-note{margin:16px 0 0;padding:14px 16px;border-radius:12px;background:rgba(246,241,230,.06);font-size:15px;line-height:1.7;color:var(--text-soft,#d8cfbe)}
 .qa{padding:16px 0}
 .qa dt,.qa h3{font-weight:600;margin:0 0 6px;font-size:17px;color:var(--text,#f3ede2)}
@@ -150,5 +158,11 @@
 .slip__fresh { margin: 12px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--paper-muted); }
  .slip__save { margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
  .slip__save .field__error { margin: 0; width: 100%; }
+/* Home "本站不做的事": the refusals as a card grid the eye can land on. */
+.not-do-grid{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.not-do{margin:0;border:1px solid rgba(246,241,230,.18);border-radius:14px;padding:16px 18px;background:rgba(246,241,230,.05);display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:baseline}
+.not-do__x{font-weight:700;color:var(--link,#2FB39B)}
+.not-do strong{font-weight:600;font-size:16px;color:var(--text,#f3ede2)}
+.not-do .doc-item-text,.not-do p{margin:0;font-size:15px;line-height:1.6;color:var(--text-soft,#d8cfbe);grid-column:1 / -1}
 /* Pro comparison line beside the leading entry offer on the pricing page. */
 .plan-card__compare { margin: 10px 0 0; font-size: 13px; line-height: 1.5; color: var(--text-muted, var(--muted)); }

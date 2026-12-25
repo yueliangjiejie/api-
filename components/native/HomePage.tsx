@@ -240,6 +240,32 @@ export function HomePage({ content, config }: PageProps) {
             );
           }
 
+          if (s.id === "limits") {
+            return (
+              <section className="band" id={s.id} key={s.id} aria-labelledby={`${s.id}-title`}>
+                <div className="container band__reading">
+                  <SectionHead id={s.id} title={s.title} body={s.body} />
+                  {s.items?.length ? (
+                    <ul className="not-do-grid">
+                      {s.items.map((raw: any, i: number) => {
+                        const item = itemText(raw);
+                        return (
+                          <li className="not-do" key={i}>
+                            <span className="not-do__x" aria-hidden="true">
+                              ✕
+                            </span>
+                            <strong>{item.title}</strong>
+                            <CopyLine text={item.body} />
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  ) : null}
+                </div>
+              </section>
+            );
+          }
+
           return (
             <section className="band" id={s.id} key={s.id} aria-labelledby={`${s.id}-title`}>
               <div className="container band__reading">

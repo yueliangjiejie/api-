@@ -1,5 +1,6 @@
+import type { ReactNode } from "react";
 import { SiteFooter, SiteHeader } from "./SiteChrome";
-import { CopyText } from "./CopyText";
+import { CopyText, CopyLine } from "./CopyText";
 import { siteStringsFor } from "../../lib/site-strings";
 
 type Section = {
@@ -9,6 +10,7 @@ type Section = {
   items?: unknown[];
   steps?: unknown[];
   note?: string;
+  table?: { columns?: unknown[]; rows?: unknown[] };
 };
 
 export type DocContent = {
@@ -40,6 +42,46 @@ function itemText(item: unknown): { title?: string; body?: string } {
     return { title, body };
   }
   return {};
+}
+
+// A section's data table, same sheet as the home page's calc table: the first
+// cell of each row is the row header, the rest render as inline copy so a
+// cell can carry a link.
+function DocTable({ table }: { table?: Section["table"] }) {
+  if (!table?.rows?.length) return null;
+  const columns: string[] = (table.columns ?? []).map((c) =>
+    typeof c === "string" ? c : ((c as { label?: string; title?: string })?.label ?? (c as { title?: string })?.title ?? ""),
+  );
+  const rows = (table.rows ?? []).map((r) =>
+    Array.isArray(r) ? r.map((c) => String(c)) : ((r as { cells?: unknown[] }).cells ?? []).map((c) => String(c)),
+  );
+  return (
+    <div className="ss-scroll">
+      <table className="data-table doc-table">
+        <thead>
+          <tr>
+            {columns.map((c, i) => (
+              <th scope="col" key={i}>
+                {c}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((cells, i) => (
+            <tr key={i}>
+              <th scope="row">{cells[0]}</th>
+              {cells.slice(1).map((c, j) => (
+                <td key={j}>
+                  <CopyLine text={c} />
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
 }
 
 // One document sheet for the site's policy pages: the receipts' paper tone,
@@ -88,19 +130,23 @@ export function DocumentPage({
               <section id={sec.id ?? `s${i + 1}`} key={sec.id ?? i} className="doc-section">
                 {sec.title ? <h2>{sec.title}</h2> : null}
                 <CopyText text={sec.body} className="doc-prose" />
+                <DocTable table={sec.table} />
                 {sec.items?.length ? (
-                  <ul className="doc-list">
+                  <dl className="doc-defs">
                     {sec.items.map((raw, j) => {
                       const item = itemText(raw);
                       return (
-                        <li key={j}>
-                          {item.title ? <strong>{item.title}</strong> : null}
-                          {item.title && item.body ? "：" : null}
-                          {item.body ? <CopyText text={item.body} className="doc-item-text" /> : null}
-                        </li>
+                        <div className="doc-def" key={j}>
+                          {item.title ? <dt>{item.title}</dt> : null}
+                          {item.body ? (
+                            <dd>
+                              <CopyText text={item.body} className="doc-item-text" />
+                            </dd>
+                          ) : null}
+                        </div>
                       );
                     })}
-                  </ul>
+                  </dl>
                 ) : null}
                 {sec.steps?.length ? (
                   <ol className="doc-list doc-list--steps">
