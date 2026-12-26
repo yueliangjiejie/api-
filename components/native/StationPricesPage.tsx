@@ -59,7 +59,7 @@ function StationTable() {
           {PRICES.map((row, i) => {
             const station = STATIONS[row.siteId];
             return (
-              <tr key={`${row.siteId}-${row.modelId}-${i}`}>
+              <tr id={`row-${row.siteId}-${row.modelId}`} key={`${row.siteId}-${row.modelId}-${i}`}>
                 <th scope="row">{modelNames.get(row.modelId) ?? row.modelId}</th>
                 <td>{station?.name ?? row.siteId}</td>
                 <td>
