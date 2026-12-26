@@ -78,11 +78,11 @@
         },
         {
           "title": "例二：同一模型在不同站，币种不同（硅基流动 · DeepSeek V4.1 Flash）",
-          "body": "表里记的价：输入 ¥2、输出 ¥8（每百万 token，按全天统一价；出处页另有错峰折价一行，本站按全天价算并在表内注明）。第一步，打开一第一方官方价格页 [siliconflow.cn/pricing](https://siliconflow.cn/pricing)，找到 DeepSeek V4.1 Flash 的计费行；第二步，原样抄下 2/8 这一行，注意它是人民币价，与美元价的站不进同一列比较；第三步，标上核对日期 2026-12-03，回填到[状态表的这一行](#row-siliconflow-deepseek-v4-1-flash)。"
+          "body": "硅基流动给 DeepSeek V4.1 Flash 记的是人民币全天价：输入 ¥2、输出 ¥8（每百万 token）；出处页 [siliconflow.cn/pricing](https://siliconflow.cn/pricing) 的计费行另有错峰折价一行，本站按全天价算并在表内注明。这条记录核对于 2026-12-03，对上[状态表的这一行](#row-siliconflow-deepseek-v4-1-flash)。例一没有的一点要留意：人民币价的站与美元价的站不进同一列比较。"
         },
         {
           "title": "例三：按张计价的图像模型（APIMart · gpt-image-2-ext 1K）",
-          "body": "表里记的价：$0.0085 / 张。第一步，打开一第一方官方价格页 [apimart.ai/pricing](https://apimart.ai/pricing)，找到按张计费的 gpt-image-2-ext（1K）计费行；第二步，原样抄下 $0.0085/张，不把它折算成每百万 token——计价单位是什么就按什么记；第三步，标上核对日期 2026-12-25，回填到[状态表的这一行](#row-apimart-gpt-image-2-ext-1024)。"
+          "body": "APIMart 的 gpt-image-2-ext（1K）按张计价：$0.0085 / 张，出处页 [apimart.ai/pricing](https://apimart.ai/pricing) 的计费行原文就是这个数。抄的时候别把它折算成每百万 token——计价单位是什么就按什么记，这是它和例一、例二最大的不同。这条记录核对于 2026-12-25，对上[状态表的这一行](#row-apimart-gpt-image-2-ext-1024)。"
         },
         {
           "title": "核完之后",

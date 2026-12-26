@@ -23,8 +23,8 @@
 .doc-item-text p{margin:0 0 8px}
 /* items as a scannable definition grid instead of one wall of run-on bullets */
 .doc-defs{margin:18px 0 0;padding:0}
-.doc-def{margin:0;padding:12px 0;border-top:1px solid rgba(246,241,230,.14)}
-.doc-def:first-child{border-top:0;padding-top:0}
+.doc-def{margin:0;padding:14px 0}
+.doc-def:first-child{padding-top:0}
 .doc-def dt{font-weight:600;font-size:17px;color:var(--text,#f3ede2);margin:0 0 4px}
 .doc-def dd{margin:0}
 .doc-table-wrap{margin:18px 0 0}
