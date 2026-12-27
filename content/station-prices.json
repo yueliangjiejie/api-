@@ -74,7 +74,7 @@
       "items": [
         {
           "title": "例一：按每百万 token 计价的模型（RelaySwitch · Gemini 3.8 Flash）",
-          "body": "表里记的价：输入 $0.4925、输出 $2.25（每百万 token）。第一步，打开一第一方官方价格页 [relayswitch.io/zh/pay](https://relayswitch.io/zh/pay)，找到 Gemini 3.8 Flash 的计费行，原文按 1M token 记的就是输入 $0.4925、输出 $2.25；第二步，把这两个数原样抄下，不做换算、不改写；第三步，标上核对日期 2026-12-02，回填到[已核价站点状态表的这一行](#row-relayswitch-gemini-3-8-flash)。"
+          "body": "表里记的价：输入 $0.4925、输出 $2.25（每百万 token），下文就称这两个数。第一步，打开一第一方官方价格页 [relayswitch.io/zh/pay](https://relayswitch.io/zh/pay)，找到 Gemini 3.8 Flash 的计费行，原文按 1M token 记的就是这两个数；第二步，把这两个数原样抄下，不做换算、不改写；第三步，标上核对日期 2026-12-02，回填到[已核价站点状态表的这一行](#row-relayswitch-gemini-3-8-flash)。"
         },
         {
           "title": "例二：同一模型在不同站，币种不同（硅基流动 · DeepSeek V4.1 Flash）",
