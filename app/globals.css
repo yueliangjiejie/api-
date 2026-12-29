@@ -1278,6 +1278,12 @@ body :is(a, button, input, select, textarea):focus-visible { outline: 2px solid 
    the two-column letter composition doubles the class to win (desktop only) */
 @media (min-width: 961px) {
   .contact-grid.contact-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(28px, 4vw, 56px); }
+  /* with the explanations moved below the tool, a lone letter card keeps a
+     readable measure, centred — not half a page of empty grid column */
+  .contact-grid.contact-grid:has(> .contact-form-card:only-child) {
+    grid-template-columns: minmax(0, 640px);
+    justify-content: center;
+  }
 }
 .contact-form-card {
   background: var(--paper);
