@@ -6,1032 +6,1050 @@
   "language": "zh",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "API 聚合网站：带核对日期的平台价格与可靠性核对",
-    "description": "API 聚合网站帮你把几家大模型 API 聚合平台的月账单一次算清：填入每月 token 用量，逐站得到金额与最便宜一家的差额，每个价格都带出处链接与核对日期。免费，不用注册。",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "API 聚合网站",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:c05300134f7af0726b3a3cb6a58ca961b35e599967ef3d3bb681d4c05ca475cb",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  },
-  {
-    "path": "/compare/",
-    "contentKey": "compare",
-    "title": "API 聚合平台对比：哪家好，看带核对日期的价格快照",
-    "description": "API 聚合网站哪个好？本页按 2026-12-29 核对到的价格快照对比 302.ai、ithy.com、apipick 三家：计费模式、免费额度与核对日期一目了然。",
-    "index": true,
-    "canonical": "/compare/",
-    "navLabel": "平台对比",
-    "role": "compare",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/compare/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "9650d0cf35c70c0f3578a60171b3a74d6a413540325316b21a7c055eff532ebf",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:b49133734d804afb501b131f3fb5da2647011de52f2263572af84df4a0c35758",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "API 聚合网站收费：聚合平台价格快照与计费方式",
-    "description": "聚合平台怎么收费：按量计费、订阅、余额充值三种计费模式，配每家的价格快照与核对日期。先看核对价，再选平台。",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "价格快照",
-    "role": "article",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "733c3bca13eee8e4dd5dfe28e5082860c7b0ddef371ce8d6d63b2c98a6bbfc2c",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:1a1183e2f4d2500686b2ced39436b93817bac53528147c50abf2e3defff49f0b",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  },
-  {
-    "path": "/station-prices/",
-    "contentKey": "station-prices",
-    "title": "聚合平台价格快照：每家的核对日期与来源",
-    "description": "聚合平台价格快照：每家的计费方式、核对日期与来源链接一目了然，未经核对的价格显示「未核对」，不给数字。",
-    "index": true,
-    "canonical": "/station-prices/",
-    "navLabel": "平台价格快照",
-    "role": "detail",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/station-prices/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "4271b6f445ac36988bfc1ee851ab04e7408d634e62b766fc5115f1d9594d8243",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:2a0bea7c9a5e5935275e35205d8f2aae40f18703fce7325d1bef386d60f1d502",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  },
-  {
-    "path": "/shutdowns/",
-    "contentKey": "shutdowns",
-    "title": "聚合平台关停记录：谁停服了，什么时候",
-    "description": "聚合平台关停记录：怎样判定一次停服、状态更新时间怎么标、来源怎么留。充值前先查记录，降低余额风险。",
-    "index": true,
-    "canonical": "/shutdowns/",
-    "navLabel": "关停记录",
-    "role": "directory",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/shutdowns/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "56f156c4ac33f6831fd8e00cf2379e3f69c43f40f93b7536e19b26e540bd331f",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:3e2e416d7ae5897ee81f0fc5d4b1965046d6c1e7c9c60f789225a17db60810b4",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "联系 API 聚合网站：纠错、复核请求与反馈",
-    "description": "给 API 聚合网站留言：价格纠错请附平台名、价格与看到日期；复核请求请附平台名；一般反馈直接写。",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "联系",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "a3a44acae69947d043cf4a5549b36719e7282fc9c5d5c1d7ae958eb40b1ddbfd",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:07938ff024c3cc0f69554bf38744bbf9a040c8aa673098edfa7b91605b964f65",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "隐私政策：免 cookie 聚合统计，不采集内容 — API 聚合网站",
-    "description": "API 聚合网站的隐私政策：价格计算在浏览器本地完成，所填 token 数不上传；统计免 cookie 聚合，不采集提问与内容。",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "隐私政策",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:a7a0fecd1523d0b71b0ff522a0cb6b2039d74785aab393bded745825dd9a6fc5",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "服务条款 — API 聚合网站",
-    "description": "API 聚合网站的服务条款：本站是独立的信息与比对站，价格估算仅供参考，与所列各聚合平台无隶属关系。",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "服务条款",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:4fc5e2f4efb366aa131a3e5f854c28dfef4c5b45dd337db392d5d048c31408fd",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  },
-  {
-    "path": "/refunds/",
-    "contentKey": "refunds",
-    "title": "退款与取消说明 — API 聚合网站",
-    "description": "API 聚合网站的退款与取消说明：付费权益逐项校验，取消或到期按套餐约定时间降级，已有数据不删除。",
-    "index": true,
-    "canonical": "/refunds/",
-    "navLabel": "退款说明",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:2e13ef5dbb72cae4d3b37161c4d699b062ef9cf8dc0aad3f8361346d5fb03d2c",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookies 说明 — API 聚合网站",
-    "description": "API 聚合网站不使用跟踪 cookie：聚合统计免 cookie 进行，页面里填写的 token 数也不落任何 cookie。",
-    "index": true,
-    "canonical": "/cookies/",
-    "navLabel": "Cookies 说明",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:8964353abdf385a87908222da9796c999d440da9390a139db500962ad7c72145",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "API 聚合网站：带核对日期的平台价格与可靠性核对",
+      "description": "API 聚合网站帮你把几家大模型 API 聚合平台的月账单一次算清：填入每月 token 用量，逐站得到金额与最便宜一家的差额，每个价格都带出处链接与核对日期。免费，不用注册。",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "API 聚合网站",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:c05300134f7af0726b3a3cb6a58ca961b35e599967ef3d3bb681d4c05ca475cb",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/compare/",
+      "contentKey": "compare",
+      "title": "API 聚合平台对比：哪家好，看带核对日期的价格快照",
+      "description": "API 聚合网站哪个好？本页按 2026-12-29 核对到的价格快照对比 302.ai、ithy.com、apipick 三家：计费模式、免费额度与核对日期一目了然。",
+      "index": true,
+      "canonical": "/compare/",
+      "navLabel": "平台对比",
+      "role": "compare",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/compare/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "9650d0cf35c70c0f3578a60171b3a74d6a413540325316b21a7c055eff532ebf",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:b49133734d804afb501b131f3fb5da2647011de52f2263572af84df4a0c35758",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "API 聚合网站收费：聚合平台价格快照与计费方式",
+      "description": "聚合平台怎么收费：按量计费、订阅、余额充值三种计费模式，配每家的价格快照与核对日期。先看核对价，再选平台。",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "价格快照",
+      "role": "article",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "733c3bca13eee8e4dd5dfe28e5082860c7b0ddef371ce8d6d63b2c98a6bbfc2c",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:1a1183e2f4d2500686b2ced39436b93817bac53528147c50abf2e3defff49f0b",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/station-prices/",
+      "contentKey": "station-prices",
+      "title": "聚合平台价格快照：每家的核对日期与来源",
+      "description": "聚合平台价格快照：每家的计费方式、核对日期与来源链接一目了然，未经核对的价格显示「未核对」，不给数字。",
+      "index": true,
+      "canonical": "/station-prices/",
+      "navLabel": "平台价格快照",
+      "role": "detail",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/station-prices/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "4271b6f445ac36988bfc1ee851ab04e7408d634e62b766fc5115f1d9594d8243",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:2a0bea7c9a5e5935275e35205d8f2aae40f18703fce7325d1bef386d60f1d502",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/shutdowns/",
+      "contentKey": "shutdowns",
+      "title": "聚合平台关停记录：谁停服了，什么时候",
+      "description": "聚合平台关停记录：怎样判定一次停服、状态更新时间怎么标、来源怎么留。充值前先查记录，降低余额风险。",
+      "index": true,
+      "canonical": "/shutdowns/",
+      "navLabel": "关停记录",
+      "role": "directory",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/shutdowns/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "56f156c4ac33f6831fd8e00cf2379e3f69c43f40f93b7536e19b26e540bd331f",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:3e2e416d7ae5897ee81f0fc5d4b1965046d6c1e7c9c60f789225a17db60810b4",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "联系 API 聚合网站：纠错、复核请求与反馈",
+      "description": "给 API 聚合网站留言：价格纠错请附平台名、价格与看到日期；复核请求请附平台名；一般反馈直接写。",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "联系",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "a3a44acae69947d043cf4a5549b36719e7282fc9c5d5c1d7ae958eb40b1ddbfd",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:07938ff024c3cc0f69554bf38744bbf9a040c8aa673098edfa7b91605b964f65",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "隐私政策：免 cookie 聚合统计，不采集内容 — API 聚合网站",
+      "description": "API 聚合网站的隐私政策：价格计算在浏览器本地完成，所填 token 数不上传；统计免 cookie 聚合，不采集提问与内容。",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "隐私政策",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:a7a0fecd1523d0b71b0ff522a0cb6b2039d74785aab393bded745825dd9a6fc5",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "服务条款 — API 聚合网站",
+      "description": "API 聚合网站的服务条款：本站是独立的信息与比对站，价格估算仅供参考，与所列各聚合平台无隶属关系。",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "服务条款",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:4fc5e2f4efb366aa131a3e5f854c28dfef4c5b45dd337db392d5d048c31408fd",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/refunds/",
+      "contentKey": "refunds",
+      "title": "退款与取消说明 — API 聚合网站",
+      "description": "API 聚合网站的退款与取消说明：付费权益逐项校验，取消或到期按套餐约定时间降级，已有数据不删除。",
+      "index": true,
+      "canonical": "/refunds/",
+      "navLabel": "退款说明",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:2e13ef5dbb72cae4d3b37161c4d699b062ef9cf8dc0aad3f8361346d5fb03d2c",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookies 说明 — API 聚合网站",
+      "description": "API 聚合网站不使用跟踪 cookie：聚合统计免 cookie 进行，页面里填写的 token 数也不落任何 cookie。",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies 说明",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:8964353abdf385a87908222da9796c999d440da9390a139db500962ad7c72145",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    }
+  ],
   "nav": [
-  {
-    "label": "首页",
-    "href": "/"
-  },
-  {
-    "label": "价格快照",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "首页",
+      "href": "/"
+    },
+    {
+      "label": "价格快照",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [
-  {
-    "label": "指南",
-    "items": [
-      {
-        "label": "平台对比",
-        "href": "/compare/"
-      },
-      {
-        "label": "关停记录",
-        "href": "/shutdowns/"
-      }
-    ]
-  }
-],
+    {
+      "label": "指南",
+      "items": [
+        {
+          "label": "平台对比",
+          "href": "/compare/"
+        },
+        {
+          "label": "关停记录",
+          "href": "/shutdowns/"
+        }
+      ]
+    }
+  ],
   "navMore": [],
   "design": {
-  "background": "#14212b",
-  "surface": "#1e303d",
-  "text": "#eaf2ec",
-  "accent": "#2ebd8b",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "台账工作台：每个页面是一本摊开的账——顶部一行标题，下面一块主数据面（工具卡或快照表），周围留白克制。",
-  "navigationModel": "页眉字标在左、五个链接成组紧随靠左；其余路由全收进页脚三组；内页与工具之间靠页内链接与页脚往返。",
-  "heroComposition": "一行紧凑宋体标题压在通栏工具卡上方，无导语无徽章无图片；短答在工具之下。",
-  "radiusFamily": "一个圆角族：卡片与台账 14px、控件与按钮 8px、图片 12px，戳记为正圆。",
-  "buttonGeometry": "实心矩形 48px 高、8px 圆角、左右 24px 内边距；唯一快照青实心主按钮配深墨字；次动作为带下划线的文字链接。",
-  "surfaceTreatment": "两级明度：深墨青蓝案面上深一阶的台账面板，内页区块用同一面板色；不描边不投影，阴影只给真悬浮的下拉与对话框。",
-  "backgroundTexture": "无纹理：案面保持平净，唯一的『质地』是代码绘制的核对日期戳、台账行分隔与差额条。",
-  "dataDisplay": "真表格：行标签左对齐、金额与日期右对齐 tabular；行间明度交替，仅表头下一条 1.5px 线；≤900px 转带行",
-  "iconLanguage": "1.5px 描边线性小图标（24 栅格）：外链、复制、勾、日历；不给每张卡配图标。",
-  "sectionSequence": [],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "算出结果后逐行台账淡入上移 200ms，prefers-reduced-motion 时直接呈现",
-    "主按钮 hover 加深、按压再深，无位移",
-    "戳记在行出现时轻盖一下（缩放 0.9→1）"
-  ],
-  "typeScale": 1.35,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 48,
-  "maxWidth": 1120,
-  "colors": {
     "background": "#14212b",
     "surface": "#1e303d",
     "text": "#eaf2ec",
     "accent": "#2ebd8b",
-    "secondary": "#9fb4ae",
-    "gradient": {
-      "angle": 195,
-      "from": "#173437",
-      "to": "#1c5048"
-    },
-    "font": "\"PingFang SC\",\"Source Han Sans SC\",\"Microsoft YaHei\",sans-serif",
-    "headingFont": "\"Songti SC\",\"Noto Serif CJK SC\",\"STSong\",serif"
+    "font": "system-ui, sans-serif"
   },
-  "variantDefaults": {
-    "hero": "Songti SC 600，clamp(30px,3.6vw,46px)，一行左对齐，无导语无徽章。",
-    "table": "真表格：行标签左对齐、金额与日期右对齐 tabular；行间明度交替，仅表头下一条 1.5px 线；≤900px 转带行",
-    "button": "主按钮：快照青 #2EBD8B 实心、深墨字 #0A2620、48px、8px 圆角；hover 加深至 #27A57A",
-    "input": "数字/文本输入：面板再浅一阶 #263A48 填充、1.5px #4E6272 边（对面板 ≥3:1）、8px 圆角、4",
-    "faq": "单列问答：问句 600 同字号，答句正文色，靠 24px 间距分隔，不画线不折叠外观。",
-    "statusStrip": "台账卡内底缘一行 13px 次级色小字，与卡内容靠间距分隔，不画线。",
-    "stamp": "核对日期戳：1.5px 快照青细圆环内一行 12px 快照青等宽数字，微旋 -2°，只作行内元数据，不占独立面板。"
-  },
-  "aestheticDirection": "核价台账：深墨案面上的宋体审计账",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.2,
-      "section": 1.3
+  "visual": {
+    "layoutArchetype": "台账工作台：每个页面是一本摊开的账——顶部一行标题，下面一块主数据面（工具卡或快照表），周围留白克制。",
+    "navigationModel": "页眉字标在左、五个链接成组紧随靠左；其余路由全收进页脚三组；内页与工具之间靠页内链接与页脚往返。",
+    "heroComposition": "一行紧凑宋体标题压在通栏工具卡上方，无导语无徽章无图片；短答在工具之下。",
+    "radiusFamily": "一个圆角族：卡片与台账 14px、控件与按钮 8px、图片 12px，戳记为正圆。",
+    "buttonGeometry": "实心矩形 48px 高、8px 圆角、左右 24px 内边距；唯一快照青实心主按钮配深墨字；次动作为带下划线的文字链接。",
+    "surfaceTreatment": "两级明度：深墨青蓝案面上深一阶的台账面板，内页区块用同一面板色；不描边不投影，阴影只给真悬浮的下拉与对话框。",
+    "backgroundTexture": "无纹理：案面保持平净，唯一的『质地』是代码绘制的核对日期戳、台账行分隔与差额条。",
+    "dataDisplay": "真表格：行标签左对齐、金额与日期右对齐 tabular；行间明度交替，仅表头下一条 1.5px 线；≤900px 转带行",
+    "iconLanguage": "1.5px 描边线性小图标（24 栅格）：外链、复制、勾、日历；不给每张卡配图标。",
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "算出结果后逐行台账淡入上移 200ms，prefers-reduced-motion 时直接呈现",
+      "主按钮 hover 加深、按压再深，无位移",
+      "戳记在行出现时轻盖一下（缩放 0.9→1）"
+    ],
+    "typeScale": 1.35,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 48,
+    "maxWidth": 1120,
+    "colors": {
+      "background": "#14212b",
+      "surface": "#1e303d",
+      "text": "#eaf2ec",
+      "accent": "#2ebd8b",
+      "secondary": "#9fb4ae",
+      "gradient": {
+        "angle": 195,
+        "from": "#173437",
+        "to": "#1c5048"
+      },
+      "font": "\"PingFang SC\",\"Source Han Sans SC\",\"Microsoft YaHei\",sans-serif",
+      "headingFont": "\"Songti SC\",\"Noto Serif CJK SC\",\"STSong\",serif"
     },
-    "displayFloorBoost": 1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 1,
-      "distance": 1,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    "variantDefaults": {
+      "hero": "Songti SC 600，clamp(30px,3.6vw,46px)，一行左对齐，无导语无徽章。",
+      "table": "真表格：行标签左对齐、金额与日期右对齐 tabular；行间明度交替，仅表头下一条 1.5px 线；≤900px 转带行",
+      "button": "主按钮：快照青 #2EBD8B 实心、深墨字 #0A2620、48px、8px 圆角；hover 加深至 #27A57A",
+      "input": "数字/文本输入：面板再浅一阶 #263A48 填充、1.5px #4E6272 边（对面板 ≥3:1）、8px 圆角、4",
+      "faq": "单列问答：问句 600 同字号，答句正文色，靠 24px 间距分隔，不画线不折叠外观。",
+      "statusStrip": "台账卡内底缘一行 13px 次级色小字，与卡内容靠间距分隔，不画线。",
+      "stamp": "核对日期戳：1.5px 快照青细圆环内一行 12px 快照青等宽数字，微旋 -2°，只作行内元数据，不占独立面板。"
+    },
+    "aestheticDirection": "核价台账：深墨案面上的宋体审计账",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.2,
+        "section": 1.3
+      },
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 1,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "先核对，再充值",
+      "lede": "填入每月 token 用量，逐站算出带核对日期的月账单与差额。"
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "一行紧凑宋体标题，左对齐，压在工具卡上方，无导语无徽章"
+        },
+        {
+          "type": "tool",
+          "variant": "通栏核价台账卡：两枚数字输入并排、快照青实心主按钮，结果区为逐站台账行，行内金额右侧盖核对日期戳，最便宜一行以差额条标出",
+          "capability": "token-bill-compare"
+        },
+        {
+          "type": "statusStrip",
+          "variant": "台账卡内底缘一行 13px 次级色小字：本地计算、免费、不用注册"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "answer",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "table",
+                  "source": "price-snapshot",
+                  "mobilePresentation": "cards"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "variant": "普通序号正文同字号，步间留大空，无徽章",
+          "source": "how-we-verify"
+        },
+        {
+          "type": "faq"
+        },
+        {
+          "type": "actions",
+          "variant": "一枚主按钮样式的页内链接回 #tool，文字用工具自己的动词：算一算你的月账单"
+        },
+        {
+          "type": "footer"
+        }
+      ]
     }
   },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "先核对，再充值",
-    "lede": "填入每月 token 用量，逐站算出带核对日期的月账单与差额。"
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
-      },
-      {
-        "type": "hero",
-        "variant": "一行紧凑宋体标题，左对齐，压在工具卡上方，无导语无徽章"
-      },
-      {
-        "type": "tool",
-        "variant": "通栏核价台账卡：两枚数字输入并排、快照青实心主按钮，结果区为逐站台账行，行内金额右侧盖核对日期戳，最便宜一行以差额条标出",
-        "capability": "token-bill-compare"
-      },
-      {
-        "type": "statusStrip",
-        "variant": "台账卡内底缘一行 13px 次级色小字：本地计算、免费、不用注册"
-      },
-      {
-        "type": "row",
+  "routeCompositions": {
+    "/compare/": {
+      "root": {
+        "type": "shell",
         "children": [
           {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "prose",
-                "source": "answer",
-                "emphasis": "lead"
-              }
-            ]
+            "type": "nav"
           },
           {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "table",
-                "source": "price-snapshot",
-                "mobilePresentation": "cards"
-              }
-            ]
+            "type": "hero",
+            "variant": "一行宋体标题左对齐"
+          },
+          {
+            "type": "prose",
+            "variant": "结论先行：一眼给出本页判读，差额戳记语言延续",
+            "source": "verdict",
+            "emphasis": "lead"
+          },
+          {
+            "type": "table",
+            "variant": "真表格：站名列左对齐，金额与核对日期列右对齐等宽，行间明度交替",
+            "source": "table",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "cards",
+            "variant": "每站一张横条卡，卡内保留该站计费模式、免费额度与核对日期戳",
+            "source": "profiles"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "页内链接回对比表顶部，文字：回看对比表"
+          },
+          {
+            "type": "footer"
           }
         ]
-      },
-      {
-        "type": "steps",
-        "variant": "普通序号正文同字号，步间留大空，无徽章",
-        "source": "how-we-verify"
-      },
-      {
-        "type": "faq"
-      },
-      {
-        "type": "actions",
-        "variant": "一枚主按钮样式的页内链接回 #tool，文字用工具自己的动词：算一算你的月账单"
-      },
-      {
-        "type": "footer"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/compare/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "一行宋体标题左对齐"
-        },
-        {
-          "type": "prose",
-          "variant": "结论先行：一眼给出本页判读，差额戳记语言延续",
-          "source": "verdict",
-          "emphasis": "lead"
-        },
-        {
-          "type": "table",
-          "variant": "真表格：站名列左对齐，金额与核对日期列右对齐等宽，行间明度交替",
-          "source": "table",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "cards",
-          "variant": "每站一张横条卡，卡内保留该站计费模式、免费额度与核对日期戳",
-          "source": "profiles"
-        },
-        {
-          "type": "faq",
-          "source": "faq"
-        },
-        {
-          "type": "actions",
-          "variant": "页内链接回对比表顶部，文字：回看对比表"
-        },
-        {
-          "type": "footer"
-        }
-      ]
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "一行宋体标题左对齐"
+          },
+          {
+            "type": "table",
+            "variant": "价格快照表：逐行站名、计费方式、单价、核对日期戳、来源链接",
+            "source": "snapshot",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "media",
+            "variant": "核对账单的照片 figure，圆角 12px，一行图注",
+            "source": "billing-models"
+          },
+          {
+            "type": "prose",
+            "variant": "阅读栏讲三种计费模式，约 38 字行宽",
+            "source": "billing-models"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "主链接去首页工具，文字：填用量算月账单"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/station-prices/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "一行宋体标题左对齐"
+          },
+          {
+            "type": "table",
+            "variant": "快照清单表：每行站名、计费方式、核对日期戳、来源链接；未核对行明确写「未核对」",
+            "source": "snapshot-list",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "media",
+            "variant": "日期戳照片 figure，圆角 12px，一行图注",
+            "source": "how-to-read"
+          },
+          {
+            "type": "prose",
+            "variant": "阅读栏讲怎么读一条快照",
+            "source": "how-to-read"
+          },
+          {
+            "type": "table",
+            "variant": "逐模型单价表：输入/输出单价右对齐，附出处",
+            "source": "per-token",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/shutdowns/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "一行宋体标题左对齐"
+          },
+          {
+            "type": "prose",
+            "variant": "怎么判定一次停服，阅读栏",
+            "source": "criteria",
+            "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "variant": "充值前核对清单，横条卡每条一事",
+            "source": "before-you-topup"
+          },
+          {
+            "type": "table",
+            "variant": "关停记录表：平台、时间、状态、来源，日期列右对齐",
+            "source": "records",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "actions",
+            "variant": "页内链接回记录表，文字：查一条关停记录"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "一行宋体标题左对齐"
+          },
+          {
+            "type": "prose",
+            "variant": "留言该写什么：纠错附平台名、价格与看到日期",
+            "source": "what-to-write"
+          },
+          {
+            "type": "prose",
+            "variant": "本站帮不了什么，安静阅读栏",
+            "source": "what-we-cannot-help"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
     }
   },
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "一行宋体标题左对齐"
-        },
-        {
-          "type": "table",
-          "variant": "价格快照表：逐行站名、计费方式、单价、核对日期戳、来源链接",
-          "source": "snapshot",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "media",
-          "variant": "核对账单的照片 figure，圆角 12px，一行图注",
-          "source": "billing-models"
-        },
-        {
-          "type": "prose",
-          "variant": "阅读栏讲三种计费模式，约 38 字行宽",
-          "source": "billing-models"
-        },
-        {
-          "type": "faq",
-          "source": "faq"
-        },
-        {
-          "type": "actions",
-          "variant": "主链接去首页工具，文字：填用量算月账单"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/station-prices/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "一行宋体标题左对齐"
-        },
-        {
-          "type": "table",
-          "variant": "快照清单表：每行站名、计费方式、核对日期戳、来源链接；未核对行明确写「未核对」",
-          "source": "snapshot-list",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "media",
-          "variant": "日期戳照片 figure，圆角 12px，一行图注",
-          "source": "how-to-read"
-        },
-        {
-          "type": "prose",
-          "variant": "阅读栏讲怎么读一条快照",
-          "source": "how-to-read"
-        },
-        {
-          "type": "table",
-          "variant": "逐模型单价表：输入/输出单价右对齐，附出处",
-          "source": "per-token",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/shutdowns/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "一行宋体标题左对齐"
-        },
-        {
-          "type": "prose",
-          "variant": "怎么判定一次停服，阅读栏",
-          "source": "criteria",
-          "emphasis": "lead"
-        },
-        {
-          "type": "cards",
-          "variant": "充值前核对清单，横条卡每条一事",
-          "source": "before-you-topup"
-        },
-        {
-          "type": "table",
-          "variant": "关停记录表：平台、时间、状态、来源，日期列右对齐",
-          "source": "records",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "actions",
-          "variant": "页内链接回记录表，文字：查一条关停记录"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "一行宋体标题左对齐"
-        },
-        {
-          "type": "prose",
-          "variant": "留言该写什么：纠错附平台名、价格与看到日期",
-          "source": "what-to-write"
-        },
-        {
-          "type": "prose",
-          "variant": "本站帮不了什么，安静阅读栏",
-          "source": "what-we-cannot-help"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  }
-},
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "token-bill-compare",
-    "title": "月账单比价计算器",
-    "jtbd": "把访客填写的每月输入 token 数与输出 token 数，乘以随页面打包的几家站点各自公布的每百万 token 单价，逐站算出月账单金额与最便宜一家的差额，并在每个金额旁显示价格出处链接与核对日期，价格未经核对的站显示「未核对」而不给数字。",
-    "inputs": [
-      {
-        "id": "input-tokens",
-        "kind": "number",
-        "label": "每月输入 token 数",
-        "required": true
+    {
+      "id": "token-bill-compare",
+      "title": "月账单比价计算器",
+      "jtbd": "把访客填写的每月输入 token 数与输出 token 数，乘以随页面打包的几家站点各自公布的每百万 token 单价，逐站算出月账单金额与最便宜一家的差额，并在每个金额旁显示价格出处链接与核对日期，价格未经核对的站显示「未核对」而不给数字。",
+      "inputs": [
+        {
+          "id": "input-tokens",
+          "kind": "number",
+          "label": "每月输入 token 数",
+          "required": true
+        },
+        {
+          "id": "output-tokens",
+          "kind": "number",
+          "label": "每月输出 token 数",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "逐站月账单台账",
+        "description": "每个站一行：站名、月账单金额（美元）、与最便宜一家的差额、该站单价的出处链接与核对日期；未核对每百万 token 单价的站显示「未核对」。"
       },
-      {
-        "id": "output-tokens",
-        "kind": "number",
-        "label": "每月输出 token 数",
-        "required": true
-      }
+      "acceptance": [
+        {
+          "id": "basic",
+          "given": {
+            "input-tokens": "1000000",
+            "output-tokens": "1000000"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "10.20"
+            },
+            {
+              "kind": "contains",
+              "value": "2026-12-29"
+            },
+            {
+              "kind": "contains",
+              "value": "未核对"
+            },
+            {
+              "kind": "contains",
+              "value": "最便宜"
+            }
+          ]
+        },
+        {
+          "id": "linear",
+          "given": {
+            "input-tokens": "2000000",
+            "output-tokens": "1000000"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "11.90"
+            }
+          ]
+        },
+        {
+          "id": "error-negative",
+          "given": {
+            "input-tokens": "-5",
+            "output-tokens": "1000"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "token 数不能为负"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "token 数只在访客浏览器里计算，不上传、不落 cookie。"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "把访客填写的每月输入 token 数与输出 token 数，乘以随页面打包的几家站点各自公布的每百万 token 单价，逐站算出月账单金额与最便宜一家的差额，并在每个金额旁显示价格出处链接与核对日期，价格未经核对的站显示「未核对」而不给数字。"
     ],
-    "output": {
-      "label": "逐站月账单台账",
-      "description": "每个站一行：站名、月账单金额（美元）、与最便宜一家的差额、该站单价的出处链接与核对日期；未核对每百万 token 单价的站显示「未核对」。"
-    },
-    "acceptance": [
-      {
-        "id": "basic",
-        "given": {
-          "input-tokens": "1000000",
-          "output-tokens": "1000000"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "10.20"
-          },
-          {
-            "kind": "contains",
-            "value": "2026-12-29"
-          },
-          {
-            "kind": "contains",
-            "value": "未核对"
-          },
-          {
-            "kind": "contains",
-            "value": "最便宜"
-          }
-        ]
-      },
-      {
-        "id": "linear",
-        "given": {
-          "input-tokens": "2000000",
-          "output-tokens": "1000000"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "11.90"
-          }
-        ]
-      },
-      {
-        "id": "error-negative",
-        "given": {
-          "input-tokens": "-5",
-          "output-tokens": "1000"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "token 数不能为负"
-          }
-        ],
-        "expectedState": "error"
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "token 数只在访客浏览器里计算，不上传、不落 cookie。"
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["把访客填写的每月输入 token 数与输出 token 数，乘以随页面打包的几家站点各自公布的每百万 token 单价，逐站算出月账单金额与最便宜一家的差额，并在每个金额旁显示价格出处链接与核对日期，价格未经核对的站显示「未核对」而不给数字。"],"requiresAuth":false,"requiresBilling":false},
+    "requiresAuth": false,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "fe2e523c558ebf3dcfd77727bc26c3d82cdfc27e6f43000acbb4a0a913b040a5",
   "assetPlan": [
-  {
-    "path": "/images/example-sum.jpg",
-    "subject": "",
-    "purpose": "",
-    "alt": "section media",
-    "source": "https://images.pexels.com/photos/5466810/pexels-photo-5466810.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/a-person-holding-black-desk-calculator-5466810/",
-    "license": "pexels-license",
-    "attribution": "olia danilevich via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/pricing/",
-    "sectionId": "billing-models",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "圆角 12px，saturate .9、brightness .96 融入深墨青蓝案面，宽度即阅读栏宽，一行 13px 图注；不放大做装饰"
-  },
-  {
-    "path": "/images/date-stamp.png",
-    "subject": "",
-    "purpose": "",
-    "alt": "section media",
-    "source": "https://images.pexels.com/photos/18687845/pexels-photo-18687845.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/desk-with-documents-and-stamps-18687845/",
-    "license": "pexels-license",
-    "attribution": "Ylanite Koppens via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/station-prices/",
-    "sectionId": "how-to-read",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "圆角 12px，同款冷色融入处理，小幅 figure 不与快照表争位"
-  },
-  {
-    "path": "/images/entities/ithy-pricing-2026-12-29.svg",
-    "subject": "ithy.com",
-    "purpose": "",
-    "alt": "ithy.com",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "ithy-pricing-2026-12-29",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/302ai-kimi-k3-1-pro-2026-12-29.svg",
-    "subject": "302.ai",
-    "purpose": "",
-    "alt": "302.ai",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "302ai-kimi-k3.1-pro-2026-12-29",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/apipick-pricing-2026-12-29.svg",
-    "subject": "apipick.com",
-    "purpose": "",
-    "alt": "apipick.com",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "apipick-pricing-2026-12-29",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/apipick-credits-2026-12-29.svg",
-    "subject": "apipick",
-    "purpose": "",
-    "alt": "apipick",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "apipick-credits-2026-12-29",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/302-ai-payg.svg",
-    "subject": "302.ai",
-    "purpose": "",
-    "alt": "302.ai",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "302-ai-payg",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/ithy-subscription.svg",
-    "subject": "ithy.com",
-    "purpose": "",
-    "alt": "ithy.com",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "ithy-subscription",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/apipick-credits.svg",
-    "subject": "apipick.com",
-    "purpose": "",
-    "alt": "apipick.com",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "apipick-credits",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/criteria-shutdown.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "criteria-shutdown",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/criteria-updated.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "criteria-updated",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/criteria-source.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "criteria-source",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/example-sum.jpg",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/5466810/pexels-photo-5466810.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/a-person-holding-black-desk-calculator-5466810/",
+      "license": "pexels-license",
+      "attribution": "olia danilevich via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/pricing/",
+      "sectionId": "billing-models",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "圆角 12px，saturate .9、brightness .96 融入深墨青蓝案面，宽度即阅读栏宽，一行 13px 图注；不放大做装饰"
+    },
+    {
+      "path": "/images/date-stamp.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/18687845/pexels-photo-18687845.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/desk-with-documents-and-stamps-18687845/",
+      "license": "pexels-license",
+      "attribution": "Ylanite Koppens via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/station-prices/",
+      "sectionId": "how-to-read",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "圆角 12px，同款冷色融入处理，小幅 figure 不与快照表争位"
+    },
+    {
+      "path": "/images/entities/ithy-pricing-2026-12-29.svg",
+      "subject": "ithy.com",
+      "purpose": "",
+      "alt": "ithy.com",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "ithy-pricing-2026-12-29",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/302ai-kimi-k3-1-pro-2026-12-29.svg",
+      "subject": "302.ai",
+      "purpose": "",
+      "alt": "302.ai",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "302ai-kimi-k3.1-pro-2026-12-29",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/apipick-pricing-2026-12-29.svg",
+      "subject": "apipick.com",
+      "purpose": "",
+      "alt": "apipick.com",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "apipick-pricing-2026-12-29",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/apipick-credits-2026-12-29.svg",
+      "subject": "apipick",
+      "purpose": "",
+      "alt": "apipick",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "apipick-credits-2026-12-29",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/302-ai-payg.svg",
+      "subject": "302.ai",
+      "purpose": "",
+      "alt": "302.ai",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "302-ai-payg",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/ithy-subscription.svg",
+      "subject": "ithy.com",
+      "purpose": "",
+      "alt": "ithy.com",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "ithy-subscription",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/apipick-credits.svg",
+      "subject": "apipick.com",
+      "purpose": "",
+      "alt": "apipick.com",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "apipick-credits",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/criteria-shutdown.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "criteria-shutdown",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/criteria-updated.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "criteria-updated",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/criteria-source.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "criteria-source",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#14212B;--surface:#1E303D;--surface-alt:#263A48;--text:#EAF2EC;--text-soft:#9FB4AE;--accent:#2EBD8B;--accent-deep:#27A57A;--on-accent:#0A2620;--line:#3A5160;--radius:14px;--radius-s:8px;--radius-img:12px;--stamp-tilt:-2deg}html{background:var(--background);color:var(--text);font-family:\"PingFang SC\",\"Source Han Sans SC\",\"Microsoft YaHei\",sans-serif;line-height:1.75}h1,h2,h3{font-family:\"Songti SC\",\"Noto Serif CJK SC\",\"STSong\",serif;font-weight:600;letter-spacing:0;line-height:1.3}a{color:var(--accent)}::selection{background:var(--accent);color:var(--on-accent)}.num,.ss-tool input{font-variant-numeric:tabular-nums}.stamp{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border:1.5px solid var(--accent);border-radius:999px;color:var(--accent);font-size:12px;font-variant-numeric:tabular-nums;transform:rotate(var(--stamp-tilt))}.ledger-row{display:flex;align-items:baseline;gap:16px;padding:14px 0}.ledger-row+.ledger-row{border-top:none}.diff-bar{height:4px;border-radius:2px;background:var(--accent)}.diff-bar[data-widest=\"true\"]{background:var(--line)}button.ss-primary{background:var(--accent);color:var(--on-accent);border-radius:var(--radius-s)}button.ss-primary:hover{background:var(--accent-deep)}button.ss-primary:active{background:#21906A}button.ss-primary[aria-disabled=\"true\"]{opacity:.55;cursor:not-allowed}.ss-tool input{background:var(--surface-alt);border:1.5px solid #4E6272;border-radius:var(--radius-s);color:var(--text)}.ss-tool input:hover{border-color:#6E8496}.ss-tool input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.ss-tool input:invalid{border-color:#D96A5A}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
-  "qualityData": {"cloudUploads":false,"retentionDays":0,"donation":false},
+  "qualityData": {
+    "cloudUploads": false,
+    "retentionDays": 0,
+    "donation": false
+  },
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "token-bill-compare"
-  ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
+    "executableCapabilityIds": [
+      "token-bill-compare"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
   "fontLinks": [],
   "ogImage": "/images/date-stamp.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "核对数据",
-    "links": [
-      {
-        "label": "首页比价",
-        "href": "/"
-      },
-      {
-        "label": "平台对比",
-        "href": "/compare/"
-      },
-      {
-        "label": "价格快照",
-        "href": "/pricing/"
-      },
-      {
-        "label": "平台价格快照",
-        "href": "/station-prices/"
-      },
-      {
-        "label": "关停记录",
-        "href": "/shutdowns/"
-      }
-    ]
+    {
+      "title": "核对数据",
+      "links": [
+        {
+          "label": "首页比价",
+          "href": "/"
+        },
+        {
+          "label": "平台对比",
+          "href": "/compare/"
+        },
+        {
+          "label": "价格快照",
+          "href": "/pricing/"
+        },
+        {
+          "label": "平台价格快照",
+          "href": "/station-prices/"
+        },
+        {
+          "label": "关停记录",
+          "href": "/shutdowns/"
+        }
+      ]
+    },
+    {
+      "title": "帮助",
+      "links": [
+        {
+          "label": "联系",
+          "href": "/contact/"
+        },
+        {
+          "label": "退款说明",
+          "href": "/refunds/"
+        }
+      ]
+    },
+    {
+      "title": "法律",
+      "links": [
+        {
+          "label": "隐私政策",
+          "href": "/privacy/"
+        },
+        {
+          "label": "服务条款",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie 政策",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "API 聚合网站是独立的价格核对站，与所列各聚合平台无隶属关系；页面金额按各平台公布单价估算，仅供参考，充值前请以平台页面为准。",
+  "analyticsTags": {
+    "ga4": "G-NJW79QHQBK"
   },
-  {
-    "title": "帮助",
-    "links": [
-      {
-        "label": "联系",
-        "href": "/contact/"
-      },
-      {
-        "label": "退款说明",
-        "href": "/refunds/"
-      }
-    ]
-  },
-  {
-    "title": "法律",
-    "links": [
-      {
-        "label": "隐私政策",
-        "href": "/privacy/"
-      },
-      {
-        "label": "服务条款",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookie 政策",
-        "href": "/cookies/"
-      }
-    ]
-  }
-],
-  "footerNote": "API 聚合网站是独立的价格核对站，与所列各聚合平台无隶属关系；页面金额按各平台公布单价估算，仅供参考，充值前请以平台页面为准。"
+  "googleSiteVerification": "gUKGiKbbvoHK0qPMTmCYnuyh97Xqe7yUz8nTu55dzEA"
 }

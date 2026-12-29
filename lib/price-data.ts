@@ -29,7 +29,7 @@ export const SITES: SiteInfo[] = [
 ];
 
 /** 全站最后一次逐表核对（与 content/station-prices.json 的 lastCheckedAt 一致）。 */
-export const LAST_CHECKED = "2026-12-28";
+export const LAST_CHECKED = "2026-12-29";
 
 export interface TokenModel {
   id: string;
@@ -72,17 +72,17 @@ export interface TokenRow {
 const AI = "https://302.ai";
 const AM = "https://apimart.ai/pricing";
 export const TOKEN_PRICES: TokenRow[] = [
-  { siteId: "302ai", modelId: "claude-sonnet-5-6", inPerM: 1.7, outPerM: 8.5, checkedAt: "2026-12-22", sourceUrl: AI, note: "现价 8.5 折" },
-  { siteId: "302ai", modelId: "claude-opus-5-6", inPerM: 3.4, outPerM: 17, checkedAt: "2026-12-22", sourceUrl: AI, note: "现价 8.5 折" },
-  { siteId: "302ai", modelId: "claude-fable-5-2", inPerM: 6.8, outPerM: 34, checkedAt: "2026-11-11", sourceUrl: AI },
-  { siteId: "302ai", modelId: "deepseek-v4.1-flash-1017", inPerM: 0.18, outPerM: 0.72, checkedAt: "2026-11-06", sourceUrl: AI, note: "现价 6 折" },
-  { siteId: "302ai", modelId: "kimi-k3.1-pro", inPerM: 1.7, outPerM: 8.5, checkedAt: "2026-11-03", sourceUrl: AI },
-  { siteId: "302ai", modelId: "claude-haiku-5-5", inPerM: 0.085, outPerM: 0.425, checkedAt: "2026-10-09", sourceUrl: AI },
-  { siteId: "302ai", modelId: "claude-sonnet-5-5", inPerM: 1.7, outPerM: 8.5, checkedAt: "2026-09-29", sourceUrl: AI },
-  { siteId: "302ai", modelId: "claude-fable-5-1", inPerM: 8.5, outPerM: 42.5, checkedAt: "2026-09-24", sourceUrl: AI },
-  { siteId: "302ai", modelId: "claude-opus-5-5", inPerM: 3.4, outPerM: 17, checkedAt: "2026-09-24", sourceUrl: AI },
-  { siteId: "302ai", modelId: "kimi-k3", inPerM: 2.55, outPerM: 12.75, checkedAt: "2026-09-22", sourceUrl: AI },
-  { siteId: "302ai", modelId: "glm-5.3", inPerM: 0.98, outPerM: 3.08, checkedAt: "2026-09-20", sourceUrl: AI, note: "现价 7 折" },
+  { siteId: "302ai", modelId: "claude-sonnet-5-6", inPerM: 1.7, outPerM: 8.5, checkedAt: "2026-12-29", sourceUrl: AI, note: "现价 8.5 折" },
+  { siteId: "302ai", modelId: "claude-opus-5-6", inPerM: 3.4, outPerM: 17, checkedAt: "2026-12-29", sourceUrl: AI, note: "现价 8.5 折" },
+  { siteId: "302ai", modelId: "claude-fable-5-2", inPerM: 6.8, outPerM: 34, checkedAt: "2026-12-29", sourceUrl: AI },
+  { siteId: "302ai", modelId: "deepseek-v4.1-flash-1017", inPerM: 0.18, outPerM: 0.72, checkedAt: "2026-12-29", sourceUrl: AI, note: "现价 6 折" },
+  { siteId: "302ai", modelId: "kimi-k3.1-pro", inPerM: 1.7, outPerM: 8.5, checkedAt: "2026-12-29", sourceUrl: AI },
+  { siteId: "302ai", modelId: "claude-haiku-5-5", inPerM: 0.085, outPerM: 0.425, checkedAt: "2026-12-29", sourceUrl: AI },
+  { siteId: "302ai", modelId: "claude-sonnet-5-5", inPerM: 1.7, outPerM: 8.5, checkedAt: "2026-12-29", sourceUrl: AI },
+  { siteId: "302ai", modelId: "claude-fable-5-1", inPerM: 8.5, outPerM: 42.5, checkedAt: "2026-12-29", sourceUrl: AI },
+  { siteId: "302ai", modelId: "claude-opus-5-5", inPerM: 3.4, outPerM: 17, checkedAt: "2026-12-29", sourceUrl: AI },
+  { siteId: "302ai", modelId: "kimi-k3", inPerM: 2.55, outPerM: 12.75, checkedAt: "2026-12-29", sourceUrl: AI },
+  { siteId: "302ai", modelId: "glm-5.3", inPerM: 0.98, outPerM: 3.08, checkedAt: "2026-12-29", sourceUrl: AI, note: "现价 7 折" },
   { siteId: "apimart", modelId: "claude-sonnet-5-6", inPerM: 1.9, outPerM: 9.5, checkedAt: "2026-12-28", sourceUrl: AM },
   { siteId: "apimart", modelId: "claude-opus-5-6", inPerM: 3.8, outPerM: 19, checkedAt: "2026-12-28", sourceUrl: AM },
   { siteId: "apimart", modelId: "claude-fable-5-2", inPerM: 7.6, outPerM: 38, checkedAt: "2026-12-28", sourceUrl: AM },
