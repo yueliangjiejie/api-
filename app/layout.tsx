@@ -13,8 +13,20 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  // Headings and body both use the two CJK webfonts on every page; preload all
+  // four faces so font-display: swap never paints fallback first (on systems
+  // without a CJK fallback that fallback window shows blank headings).
+  const fontPreloads = [
+    "/fonts/serif-400.woff2",
+    "/fonts/serif-700.woff2",
+    "/fonts/sans-400.woff2",
+    "/fonts/sans-700.woff2",
+  ];
   return (
     <>
+      {fontPreloads.map((href) => (
+        <link key={href} rel="preload" href={href} as="font" type="font/woff2" crossOrigin="anonymous" />
+      ))}
       {children}
       <AnalyticsTags />
     </>

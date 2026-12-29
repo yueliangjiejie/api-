@@ -16,15 +16,30 @@ export type UiStrings = {
   bill: {
     title: string;
     intro: string;
+    modeLabel: string;
+    modeToken: string;
+    modeGen: string;
     model: string;
     inputTokens: string;
     outputTokens: string;
     unitHint: string;
-    months: string;
+    genModel: string;
+    genQty: string;
+    qtyHint: string;
+    genOptTts: string;
+    genOptMpx: string;
+    genOptVideo: string;
+    genOptImages: string;
+    unitChars: string;
+    unitMpx: string;
+    unitSeconds: string;
+    unitImages: string;
+    unitSpan: string;
+    phIn: string;
+    phOut: string;
+    phQty: string;
     start: string;
-  startNotReady: string;
-  totalsStart: string;
-  totalsEmpty: string;
+    startNotReady: string;
     whatComesBack: string;
     working: string;
     station: string;
@@ -33,53 +48,26 @@ export type UiStrings = {
     checked: string;
     cheapest: string;
     unverified: string;
-    notListed: string;
     source: string;
-    totalsTitle: string;
-    monthsUnit: string;
-    ledgerAria: string;
-    gapAmount: string;
+    sources: string;
+    outputLabel: string;
+    genOutputLabel: string;
+    cheapestLine: string;
     errorInput: string;
     errorOutput: string;
     errorBoth: string;
-    errorInvalid: string;
+    errorInInvalid: string;
+    errorOutInvalid: string;
+    errorQty: string;
     noResult: string;
     usageLine: string;
+    genUsageLine: string;
     summary: string;
-  };
-  media: {
-    title: string;
-    intro: string;
-    model: string;
-    units: string;
-    start: string;
-    working: string;
-    perUnit: string;
-    total: string;
-    cheapest: string;
-    unverified: string;
-    checked: string;
-    source: string;
-    unitPrice: string;
-    errorUnits: string;
-    errorInvalid: string;
-    noResult: string;
-    summary: string;
-  };
-  check: {
-    title: string;
-    intro: string;
-    site: string;
-    start: string;
-    working: string;
-    quote: string;
-    fetchedAt: string;
-    unit: string;
-    result: string;
-    idle: string;
-    errorGeneric: string;
-    snapshot: string;
-    statusOk: string;
+    ledgerAria: string;
+    gapAmount: string;
+    savePng: string;
+    saveError: string;
+    statusLine: string;
   };
   form: {
     email: string;
@@ -121,72 +109,60 @@ const zh: UiStrings = {
   pricing: "价格",
   contact: "联系",
   bill: {
-    title: "对账台",
-    intro: "选一个模型，填每月真正花掉的 token 数，全在你这台设备上算。",
-    model: "模型（按每百万 token 计）",
-    inputTokens: "输入 token 数",
-    outputTokens: "输出 token 数",
+    title: "用量对账台",
+    intro: "填每月用量，逐站算出月账单和差额，全在这台设备上完成。",
+    modeLabel: "算哪种账",
+    modeToken: "文本 token",
+    modeGen: "模型生成量",
+    model: "模型",
+    inputTokens: "每月输入 token 数",
+    outputTokens: "每月输出 token 数",
     unitHint: "按 token 个数填，例如 30000000 就是三千万。",
-    months: "月数",
-    start: "算这张账单",
-    startNotReady: "先填两个用量",
-  totalsStart: "算出各家整个期间的合计",
-  totalsEmpty: "先填上面两个用量，这里就列出各家在所选月数里的合计。",
-    whatComesBack: "填好上面几格，这里就列出逐家月账单、最贵的那一截和核对日期。",
+    genModel: "模型与计价单位",
+    genQty: "每月生成量",
+    qtyHint: "按上面选的单位填：选「每张」就填每月张数，选「每秒」就填每月秒数。",
+    genOptTts: "语音合成（每千字符）",
+    genOptMpx: "图像生成（每百万像素）",
+    genOptVideo: "视频生成（每秒）",
+    genOptImages: "图像生成（每张）",
+    unitChars: "千字符",
+    unitMpx: "百万像素",
+    unitSeconds: "秒",
+    unitImages: "张",
+    unitSpan: "单位：{unit}",
+    phIn: "例如 2000000",
+    phOut: "例如 500000",
+    phQty: "按上面选的单位填写",
+    start: "计算月账单",
+    startNotReady: "先填用量",
+    whatComesBack: "填好用量点「计算月账单」，这里逐站列出月账单、差额和核对日期。",
     working: "正在算…",
     station: "站点",
     monthly: "月账单",
-    gap: "与最便宜差",
+    gap: "差额",
     checked: "核对日期",
-    cheapest: "最低",
+    cheapest: "最便宜",
     unverified: "未核对",
-    notListed: "未收录",
     source: "价格出处",
-    totalsTitle: "按同样用量累计",
-    monthsUnit: "{n} 个月",
-    ledgerAria: "{model} 的逐站月账单，按 {n} 个月的用量计算",
-    gapAmount: "贵 {amount}",
+    sources: "各站价格出处",
+    outputLabel: "逐站月账单与差额",
+    genOutputLabel: "逐站生成量月账单与差额",
+    cheapestLine: "最便宜：{amount} / 月",
     errorInput: "「每月输入 token 数」还没有填。",
     errorOutput: "「每月输出 token 数」还没有填。",
     errorBoth: "「每月输入 token 数」和「每月输出 token 数」两个都要填。",
-    errorInvalid: "两个数都要填 0 或更大的数字。",
-    noResult: "还没有账单：填好上面的用量，点「算这张账单」。",
-    usageLine: "{model} · 每月输入 {input} token、输出 {output} token",
-    summary: "{model}：{count} 家给出可核对的数字，{unverified} 家未核对。",
-  },
-  media: {
-    title: "生成模型账单",
-    intro: "图片、视频、语音按张、按秒或按千字符计。选一个模型，填每月生成量，看哪家把同一个模型卖得最便宜。",
-    model: "生成媒体模型与计价单位",
-    units: "每月生成量（张 / 秒 / 千字符）",
-    start: "算生成账单",
-    working: "正在算…",
-    perUnit: "单价",
-    total: "合计",
-    cheapest: "最低",
-    unverified: "未核对",
-    checked: "核对日期",
-    source: "价格出处",
-    unitPrice: "{price} / {unit}",
-    errorUnits: "「每月生成量（张 / 秒 / 千字符）」还没有填。",
-    errorInvalid: "生成量要填 0 或更大的数字。",
-    noResult: "还没有生成账单：选模型、填每月生成量，点「算生成账单」。",
-    summary: "{model} · 每月 {units}",
-  },
-  check: {
-    title: "云端核价",
-    intro: "免费比价用的是随页面打包的单价。云端核价由本站服务器当天读那家的价格页，回来的是原文句、抓取时间和单价：一次核一个站。",
-    site: "核哪一站",
-    start: "云端核价",
-    working: "正在读那家的价格页…",
-    quote: "原文句",
-    fetchedAt: "抓取时间",
-    unit: "单价",
-    result: "核价结果",
-    idle: "还没有核价：选一个站，点「云端核价」。每条结果带原文句和抓取时间。",
-    errorGeneric: "这次没核成，过一会再试。",
-    snapshot: "本次没读到该站页面，下面是最近一次核对留下的快照。",
-    statusOk: "核到了。",
+    errorInInvalid: "每月输入 token 数不能为负，要填 0 或更大的数字。",
+    errorOutInvalid: "每月输出 token 数不能为负，要填 0 或更大的数字。",
+    errorQty: "「每月生成量」还没有填。",
+    noResult: "还没有账单：填好用量，点「计算月账单」。",
+    usageLine: "{model}，每月输入 {input} token、输出 {output} token",
+    genUsageLine: "{model}，每月 {units}",
+    summary: "{count} 家给出可核对的数字，{unverified} 家未核对。",
+    ledgerAria: "{model} 的逐站月账单与差额，计算在本页浏览器完成",
+    gapAmount: "贵 {amount}",
+    savePng: "把这张账单存成图片",
+    saveError: "图片没有生成出来，请再按一次。",
+    statusLine: "计算在本页浏览器完成，不上传用量；价格以核对日期为准。",
   },
   form: {
     email: "你的邮箱",
@@ -200,7 +176,7 @@ const zh: UiStrings = {
     error: "这次没寄出去，过一会再试，或者直接写 hello@yueliangjiejie.com。",
     errorEmail: "邮箱格式不对，请检查「你的邮箱」。",
     errorMessage: "正文还没写。",
-    placeholder: "例如：Gemini 3.8 Flash 在 APIMart 的单价是 $0.002，不是 $0.02。",
+    placeholder: "例如：sale/claude-sonnet-5-6 在 302.AI 的输出单价是 $8.5，不是 $85。",
     chars: "{n} / 4000",
   },
   common: {
@@ -224,61 +200,59 @@ const en: UiStrings = {
   bill: {
     ...zh.bill,
     title: "The bill desk",
-    intro: "Pick a model, enter the tokens you really spend per month, and read the monthly bill station by station. Free, no account, computed on this device.",
-    model: "Model (priced per million tokens)",
-    inputTokens: "Input tokens",
-    outputTokens: "Output tokens",
+    intro: "Enter your monthly usage and read the monthly bill and the gap station by station, computed on this device.",
+    modeLabel: "What to bill",
+    modeToken: "Text tokens",
+    modeGen: "Model output",
+    model: "Model",
+    inputTokens: "Monthly input tokens",
+    outputTokens: "Monthly output tokens",
     unitHint: "The raw token count, e.g. 30000000 for thirty million.",
-    months: "Months",
-    start: "Work out this bill",
-    startNotReady: "Add two token counts",
-  totalsStart: "Total each site over the period",
-  totalsEmpty: "Fill in the two usage boxes above to total each site over the chosen months.",
-    whatComesBack: "Once the usage boxes are filled, the per-site bill appears here with the amount that is the difference and the date each price was checked.",
+    genModel: "Model and pricing unit",
+    genQty: "Monthly output",
+    qtyHint: "Fill in the unit picked above: images per month, seconds per month, and so on.",
+    genOptTts: "语音合成（每千字符）",
+    genOptMpx: "图像生成（每百万像素）",
+    genOptVideo: "视频生成（每秒）",
+    genOptImages: "图像生成（每张）",
+    unitChars: "千字符",
+    unitMpx: "百万像素",
+    unitSeconds: "秒",
+    unitImages: "张",
+    unitSpan: "单位：{unit}",
+    phIn: "例如 2000000",
+    phOut: "例如 500000",
+    phQty: "按上面选的单位填写",
+    start: "Work out the bill",
+    startNotReady: "Add the usage first",
+    whatComesBack: "Fill in the usage and press the button; each station's bill, the gap and the check date appear here.",
+    working: "Working…",
     station: "Station",
     monthly: "Monthly bill",
-    gap: "More than the cheapest",
+    gap: "Gap",
     checked: "Checked",
     cheapest: "Cheapest",
     unverified: "Unverified",
-    notListed: "Not listed",
-    totalsTitle: "The same usage, added up",
-    monthsUnit: "{n} months",
-    ledgerAria: "The monthly bill of {model}, per station, for {n} months of usage",
+    source: "Price source",
+    sources: "Price sources",
+    outputLabel: "The monthly bill and the gap, station by station",
+    genOutputLabel: "The monthly bill and the gap for model output, station by station",
+    cheapestLine: "Cheapest: {amount} / month",
+    errorInput: "The monthly input token count is missing.",
+    errorOutput: "The monthly output token count is missing.",
+    errorBoth: "Both the input and the output token counts are needed.",
+    errorInInvalid: "The monthly input token count can't be negative — enter 0 or more.",
+    errorOutInvalid: "The monthly output token count can't be negative — enter 0 or more.",
+    errorQty: "The monthly output is missing.",
+    noResult: "No bill yet: fill in the usage, then press the button.",
+    usageLine: "{model}, {input} input tokens and {output} output tokens a month",
+    genUsageLine: "{model}, {units} a month",
+    summary: "{count} stations give a checkable figure, {unverified} unverified.",
+    ledgerAria: "The monthly bill and the gap of {model}, station by station, computed in this browser",
     gapAmount: "{amount} more",
-    errorInput: "Enter the monthly input token count.",
-    errorOutput: "Enter the monthly output token count.",
-    errorBoth: "Enter both the input and output token counts.",
-    errorInvalid: "Both numbers must be 0 or more.",
-    noResult: "No bill yet: fill in the usage above, then press the button.",
-    usageLine: "{model} · {input} input tokens and {output} output tokens a month",
-    summary: "{model}: {count} stations give a checkable figure, {unverified} unverified.",
-  },
-  media: {
-    ...zh.media,
-    title: "Generative-model bill",
-    intro: "Images, video and speech are sold by the image, the second or the 1k characters. Pick a model, enter the monthly output and see who sells it cheapest.",
-    model: "Generative model and unit",
-    units: "Output per month (images / seconds / 1k chars)",
-    start: "Work out this bill",
-    unitPrice: "{price} / {unit}",
-    noResult: "No generative bill yet: pick a model and enter the monthly output.",
-    summary: "{model} · {units} a month",
-  },
-  check: {
-    ...zh.check,
-    title: "Cloud price check",
-    intro: "The free comparison uses the unit prices bundled with this page. A cloud check has this site's server read that station's price page today and return the sentence, the fetch time and the unit price: one station per check.",
-    site: "Which station",
-    start: "Check on the server",
-    working: "Reading that station's price page…",
-    quote: "Sentence from the page",
-    fetchedAt: "Fetched at",
-    result: "Check result",
-    idle: "No check yet: pick a station, then press the button. Every result carries the sentence and the fetch time.",
-    errorGeneric: "That check did not come through; try again shortly.",
-    snapshot: "That page could not be read this time; below is the snapshot from the last check.",
-    statusOk: "Checked.",
+    savePng: "Save this bill as an image",
+    saveError: "The image did not come out; press again.",
+    statusLine: "Computed in this browser, nothing uploaded; prices carry their check dates.",
   },
   form: {
     ...zh.form,
@@ -290,10 +264,10 @@ const en: UiStrings = {
     submit: "Send this message",
     sending: "Sending…",
     ok: "Your message is stored at the site's contact desk; we reply to the address you gave.",
-    error: "It did not go through; try again shortly.",
+    error: "It did not go through; try again shortly, or write hello@yueliangjiejie.com.",
     errorEmail: "That email address looks incomplete.",
     errorMessage: "The message is empty.",
-    placeholder: "For example: Gemini 3.8 Flash is $0.002 per 1M tokens on APIMart, not $0.02.",
+    placeholder: "For example: sale/claude-sonnet-5-6 is $8.5 per 1M output tokens on 302.AI, not $85.",
     chars: "{n} / 4000",
   },
   common: {

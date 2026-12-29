@@ -18,6 +18,22 @@ function normalize(path: string): string {
   return withSlash.startsWith("/") ? withSlash : `/${withSlash}`;
 }
 
+// 页眉在 config.nav 之后追加 navGroups 的链接（同一地址不重复），
+// 让对比、关停这些页在页眉一次可点。
+function navGroupLinks(config: ChromeConfig): NavLink[] {
+  const seen = new Set((config.nav ?? []).map((l) => l.href));
+  const groups = (config as { navGroups?: { items?: NavLink[] }[] }).navGroups ?? [];
+  const rest: NavLink[] = [];
+  for (const group of groups) {
+    for (const link of group.items ?? []) {
+      if (seen.has(link.href)) continue;
+      seen.add(link.href);
+      rest.push(link);
+    }
+  }
+  return rest;
+}
+
 export function SiteHeader({
   config = siteConfig as unknown as ChromeConfig,
   currentPath,
@@ -43,6 +59,15 @@ export function SiteHeader({
         </a>
         <nav className="site-nav" aria-label="主导航">
           {(config.nav ?? []).map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              aria-current={here && normalize(item.href) === here ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
+          {navGroupLinks(config).map((item) => (
             <a
               key={item.href}
               href={item.href}
@@ -82,7 +107,7 @@ export function SiteFooter({
             ) : null}
             <span className="brand__name">{config.brandName ?? "API 聚合网站"}</span>
           </a>
-          <p className="footer-note">免费比价在浏览器里算完，不注册、不收集你的用量。云端核价按次计费。</p>
+          <p className="footer-note">免费比价在浏览器里算完，不注册、不收集你的用量。</p>
         </div>
         {(config.footerGroups ?? []).map((group) => (
           <nav className="footer-group" key={group.title} aria-label={group.title}>
@@ -105,7 +130,7 @@ export function SiteFooter({
       <div className="container footer-smallprint">
         {config.footerNote ? <p className="footer-note">{config.footerNote}</p> : null}
         <p className="footer-note">
-          © {year} {config.brandName ?? "API 聚合网站"} · 本站不收 API Key，不代管你的密钥。
+          © {year} {config.brandName ?? "API 聚合网站"}。本站不收 API Key，不代管你的密钥。
         </p>
       </div>
       {/* 一次来访记一次：每个页面都渲染页脚，SiteEvents 在这里挂载；Layout 页（not-found）由工具包自行上报，重复挂载靠同一 tick 的去重窗口合并。 */}

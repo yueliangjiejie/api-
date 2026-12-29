@@ -110,6 +110,21 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// The assets layer answers a read from the selected version's own files, and
+// a deploy's traffic change takes a few seconds to reach every location
+// (Cloudflare: "deployment propagation" — during it, locations can serve
+// different versions). Keep the per-fetch asset cache out of that path for
+// every name that is not a content hash: hashed /_next/static files are
+// byte-identical under their name, but a page, font or manifest under a
+// stable name must not be answered from a copy a deploy has already
+// replaced (QA's real-use Chromium runs seconds after deploy and was handed
+// the previous version's HTML, whose tool markup then "went missing").
+function assetsFetchOptions(pathname) {
+  return pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")
+    ? undefined
+    : { cacheControl: { bypassCache: true } };
+}
+
 // A hashed stylesheet never changes under its name, so a 404 for one during a
 // propagation window (a stale HTML page naming a CSS file the new deploy has
 // replaced) is recoverable from the edge cache instead of landing the visitor
@@ -748,11 +763,22 @@ export default {
     // Worker last served from cache (retainedStyle, below); every other asset
     // answer passes through untouched. It runs before the header pipeline so
     // the restored response still gets the same security headers as a live one.
-    let response = await env.ASSETS.fetch(request);
+    let response = await env.ASSETS.fetch(request, assetsFetchOptions(requestUrl.pathname));
     response = await retainedStyle(request, response, env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(requestUrl.pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
+    // A page response must not sit in the response cache: with max-age=0
+    // revalidation the first seconds after a deploy can confirm a stale copy
+    // against a location that has not propagated yet and keep serving the
+    // previous version (cf-cache-status: HIT on the old page). no-store sends
+    // every page fetch to the selected version's own copy — the assets fetch
+    // above already bypasses the per-fetch asset cache for non-hashed names —
+    // so a page and its scripts answer one version. HTML never had a long
+    // cache here; this removes the stored-and-revalidated copy as well.
+    if (!cacheControl && response.status === 200 && (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) {
+      headers.set("Cache-Control", "no-store");
+    }
     // The assets layer answers a miss (404) with no Content-Type header at
     // all. Paired with the nosniff header this worker always sets, firefox
     // reports any such script/style miss as `blocked due to MIME type ("")
