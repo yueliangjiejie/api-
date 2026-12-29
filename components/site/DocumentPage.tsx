@@ -10,8 +10,17 @@ type Section = {
   items?: unknown[];
   steps?: unknown[];
   note?: string;
-  table?: { columns?: unknown[]; rows?: unknown[] };
+  table?: { columns?: unknown[]; rows?: unknown[]; caption?: string; lastCheckedAt?: string };
 };
+
+type TableRow = {
+  cells?: unknown[];
+  status?: string;
+  sourceUrl?: string;
+  observedAt?: string;
+};
+
+type DocCta = { label?: string; href?: string; primary?: boolean };
 
 export type DocContent = {
   title?: string;
@@ -19,6 +28,7 @@ export type DocContent = {
   h1?: string;
   heroText?: string;
   intro?: string;
+  ctas?: DocCta[];
   sections?: Section[];
   faq?: { question?: string; answer?: string }[];
   lastCheckedAt?: string;
@@ -44,20 +54,46 @@ function itemText(item: unknown): { title?: string; body?: string } {
   return {};
 }
 
+// The page's own latest check date, taken from the tables' own rows
+// (newest first), so the hero stamp never disagrees with the data below.
+function newestCheck(content: DocContent): string | undefined {
+  let out: string | undefined;
+  const consider = (v: unknown) => {
+    if (typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && v > (out ?? "")) out = v;
+  };
+  for (const sec of content.sections ?? []) {
+    for (const row of sec.table?.rows ?? []) consider((row as TableRow).observedAt);
+    consider(sec.table?.lastCheckedAt);
+  }
+  return out;
+}
+
 // A section's data table, same sheet as the home page's calc table: the first
 // cell of each row is the row header, the rest render as inline copy so a
-// cell can carry a link.
+// cell can carry a link. A row that carries evidence (sourceUrl) gets its
+// citation and check date on the row; the whole table states its roll-up
+// check date once beside the table.
 function DocTable({ table }: { table?: Section["table"] }) {
-  if (!table?.rows?.length) return null;
-  const columns: string[] = (table.columns ?? []).map((c) =>
+  const t = table as
+    | (NonNullable<Section["table"]> & { caption?: string; lastCheckedAt?: string })
+    | undefined;
+  if (!t?.rows?.length) return null;
+  const columns: string[] = (t.columns ?? []).map((c) =>
     typeof c === "string" ? c : ((c as { label?: string; title?: string })?.label ?? (c as { title?: string })?.title ?? ""),
   );
-  const rows = (table.rows ?? []).map((r) =>
-    Array.isArray(r) ? r.map((c) => String(c)) : ((r as { cells?: unknown[] }).cells ?? []).map((c) => String(c)),
-  );
+  const rows = (t.rows ?? []).map((r) => {
+    const o = (Array.isArray(r) ? { cells: r } : r) as TableRow;
+    return {
+      cells: (o.cells ?? []).map((c) => String(c)),
+      status: typeof o.status === "string" ? o.status : undefined,
+      sourceUrl: typeof o.sourceUrl === "string" ? o.sourceUrl : undefined,
+      observedAt: typeof o.observedAt === "string" ? o.observedAt : undefined,
+    };
+  });
   return (
     <div className="ss-scroll">
       <table className="data-table doc-table">
+        {t.caption ? <caption className="doc-table__caption">{t.caption}</caption> : null}
         <thead>
           <tr>
             {columns.map((c, i) => (
@@ -68,24 +104,45 @@ function DocTable({ table }: { table?: Section["table"] }) {
           </tr>
         </thead>
         <tbody>
-          {rows.map((cells, i) => (
-            <tr key={i}>
-              <th scope="row">{cells[0]}</th>
-              {cells.slice(1).map((c, j) => (
+          {rows.map((row, i) => (
+            <tr key={i} className={row.status === "unconfirmed" ? "row--unconfirmed" : undefined}>
+              <th scope="row">{row.cells[0]}</th>
+              {row.cells.slice(1).map((c, j) => (
                 <td key={j}>
                   <CopyLine text={c} />
+                  {j === row.cells.length - 2 && row.sourceUrl ? (
+                    <span className="cell-src">
+                      <a href={row.sourceUrl} target="_blank" rel="noopener noreferrer">
+                        出处
+                      </a>
+                      {row.observedAt ? (
+                        <>
+                          {" · "}
+                          <time dateTime={row.observedAt}>{row.observedAt}</time>
+                        </>
+                      ) : null}
+                    </span>
+                  ) : null}
                 </td>
               ))}
             </tr>
           ))}
         </tbody>
       </table>
+      {t.lastCheckedAt ? (
+        <p className="table-stamp">
+          表内各行的核对日期以每行为准；最近一轮整表核对见{" "}
+          <time dateTime={t.lastCheckedAt}>{t.lastCheckedAt}</time>
+        </p>
+      ) : null}
     </div>
   );
 }
 
-// One document sheet for the site's policy pages: the receipts' paper tone,
-// a sticky index of the sections on the left, running copy on the sheet.
+// One document sheet for the site's policy and reference pages: the receipts'
+// paper tone, a sticky index of the sections on the left, running copy on the
+// sheet. Sections render in content order and choose their treatment by
+// their own shape (prose, table, items, steps) — never by fixed position.
 export function DocumentPage({
   content,
   related,
@@ -94,14 +151,19 @@ export function DocumentPage({
   content: DocContent;
   /** Extra cross-links the page owes the reader, rendered like doc-back. */
   related?: { label: string; href: string }[];
-  /** The page's own last content change (YYYY-MM-DD); the policy pages keep the sheet's default date. */
+  /** Overrides the date derived from the tables; the policy pages keep the sheet's default. */
   updated?: string;
 }) {
   const s = siteStringsFor("zh");
-  const updatedOn = updated ?? "2026-12-03";
+  const updatedOn =
+    updated ??
+    newestCheck(content) ??
+    (content as { schema?: { dateModified?: string } }).schema?.dateModified ??
+    "2026-12-03";
   const sections = (content.sections ?? []).filter((sec) => sec.title || sec.body);
   const title = content.h1 ?? content.title;
   const lede = content.heroText ?? content.description ?? content.intro;
+  const ctas = (content.ctas ?? []).filter((c): c is DocCta & { label: string; href: string } => Boolean(c.label && c.href));
 
   return (
     <>
@@ -110,6 +172,15 @@ export function DocumentPage({
         <div className="container doc-hero">
           <h1>{title}</h1>
           {lede ? <p className="doc-lede">{lede}</p> : null}
+          {ctas.length ? (
+            <div className="doc-ctas">
+              {ctas.map((cta) => (
+                <a key={`${cta.href} ${cta.label}`} href={cta.href} className={cta.primary ? "btn btn--primary" : "btn btn--secondary"}>
+                  {cta.label}
+                </a>
+              ))}
+            </div>
+          ) : null}
           <p className="doc-updated">
             最后更新 <time dateTime={updatedOn}>{updatedOn}</time>
           </p>
@@ -127,7 +198,7 @@ export function DocumentPage({
           </nav>
           <article className="doc-body">
             {sections.map((sec, i) => (
-              <section id={sec.id ?? `s${i + 1}`} key={sec.id ?? i} className="doc-section">
+              <section id={sec.id ?? `s${i + 1}`} key={sec.id ?? i} className="doc-section" data-sec={sec.id}>
                 {sec.title ? <h2>{sec.title}</h2> : null}
                 <CopyText text={sec.body} className="doc-prose" />
                 <DocTable table={sec.table} />

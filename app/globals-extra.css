@@ -2,7 +2,7 @@
    composition and the pricing page. Imported after globals.css in app/layout. */
 
 /* ---- document pages (privacy · terms · refunds · cookies) ---- */
-.doc-hero{padding:clamp(36px,5vw,64px) 0 clamp(18px,2.4vw,28px)}
+.doc-hero{padding-block:clamp(36px,5vw,64px) clamp(18px,2.4vw,28px)}
 .doc-hero h1{font-size:clamp(30px,4vw,48px);line-height:1.28;max-width:100%;margin:0 0 14px}
 .doc-lede{max-width:48em;font-size:17px;line-height:1.7;color:var(--text-soft,#c9bfae);margin:0}
 .doc-shell{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:clamp(28px,4vw,64px);padding-bottom:clamp(48px,6vw,88px);align-items:start}
@@ -28,7 +28,7 @@
 .doc-def dt{font-weight:600;font-size:17px;color:var(--text,#f3ede2);margin:0 0 4px}
 .doc-def dd{margin:0}
 .doc-table-wrap{margin:18px 0 0}
-.doc-table th[scope=row]{text-align:left;color:var(--text,#f3ede2);font-weight:600;white-space:nowrap}
+.doc-table th[scope=row]{text-align:left;color:var(--paper-ink);font-weight:600;white-space:nowrap}
 .doc-note{margin:16px 0 0;padding:14px 16px;border-radius:12px;background:rgba(246,241,230,.06);font-size:15px;line-height:1.7;color:var(--text-soft,#d8cfbe)}
 .qa{padding:16px 0}
 .qa dt,.qa h3{font-weight:600;margin:0 0 6px;font-size:17px;color:var(--text,#f3ede2)}

@@ -26,7 +26,10 @@ type GtagWindow = Window & {
 export default function AnalyticsTags() {
   useEffect(() => {
     if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return;
-    const tags = siteConfig.analyticsTags as AnalyticsTags | undefined;
+    // The key is absent until Shipsite writes it (the owner's connected
+    // analytics); read it tolerantly so the component compiles and mounts
+    // nothing before then.
+    const tags = (siteConfig as unknown as { analyticsTags?: AnalyticsTags }).analyticsTags;
     if (!tags || typeof tags !== "object") return;
 
     const append = (src: string, attrs: Record<string, string> = {}) => {

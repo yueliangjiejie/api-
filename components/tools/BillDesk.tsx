@@ -1,434 +1,394 @@
 "use client";
 
-import { fill } from "../../lib/ui-strings";
-
-import { useState } from "react";
-import { track } from "../../lib/shipsite-events";
-import { useToolRun } from "../../lib/use-tool-run";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  MONTH_OPTIONS,
   TOKEN_MODELS,
+  UNIT_KINDS,
+  UNIT_OPTION_KEY,
+  UNIT_WORD_KEY,
   computeTokenBill,
+  computeUnitBill,
   formatMoney,
   formatNumber,
-  type TokenBill,
+  type BillLine,
+  type UnitId,
 } from "../../lib/price-data";
-import type { UiStrings } from "../../lib/ui-strings";
+import { fill, type UiStrings } from "../../lib/ui-strings";
 
-import { OfferCard, ENTRY_OFFER, PACK_BULLETS } from "../Paywall";
+type Mode = "tok" | "gen";
+type BillState = "idle" | "working" | "success" | "error";
 
-function cnDate(value: string): string {
-  const [year, month, day] = value.split("-").map(Number);
-  return month && day ? `${month} 月 ${day} 日` : value;
-}
+type Ledger = {
+  title: string;
+  usage: string;
+  lines: BillLine[];
+  verifiedCount: number;
+  unverifiedCount: number;
+  max: number | null;
+  min: number | null;
+};
 
-// 存图：把当前账单按真实数据画在一张票据画布上，按下时才生成文件。
-// 画的就是结果区那一张账单（模型、用量、逐站月账单、差额、核对日）。
-function drawBillPng(bill: TokenBill, inNum: number, outNum: number, title: string): HTMLCanvasElement {
-  const scale = 2;
-  const width = 760;
-  const rowH = 44;
-  const totalLines = bill.months > 1 ? bill.totals.filter((line) => line.amount !== null).length : 0;
-  const height = 150 + bill.monthly.length * rowH + (totalLines > 0 ? 88 + totalLines * 32 : 0) + 56;
-  const canvas = document.createElement("canvas");
-  canvas.width = width * scale;
-  canvas.height = height * scale;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) throw new Error("no-2d-context");
-  ctx.scale(scale, scale);
-  const ink = "#26211B";
-  const muted = "#6F6557";
-  const font = (weight: string, size: number) =>
-    `${weight} ${size}px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif`;
+export default function BillDesk({ strings }: { strings: UiStrings["bill"] }) {
+  const [mode, setMode] = useState<Mode>("tok");
+  const [modelId, setModelId] = useState<string>(TOKEN_MODELS[0]?.id ?? "");
+  const [inTok, setInTok] = useState("1000000");
+  const [outTok, setOutTok] = useState("500000");
+  const [unitId, setUnitId] = useState<UnitId>(UNIT_KINDS[0]);
+  const [qty, setQty] = useState("100");
+  const [state, setState] = useState<BillState>("idle");
+  const [inTokError, setInTokError] = useState<string | null>(null);
+  const [outTokError, setOutTokError] = useState<string | null>(null);
+  const [qtyError, setQtyError] = useState<string | null>(null);
+  const [ledger, setLedger] = useState<Ledger | null>(null);
+  const [saveError, setSaveError] = useState(false);
+  const resultRef = useRef<HTMLDivElement | null>(null);
 
-  ctx.fillStyle = "#F6F1E7";
-  ctx.fillRect(0, 0, width, height);
-
-  let y = 56;
-  ctx.fillStyle = ink;
-  ctx.font = font("700", 26);
-  ctx.fillText(title, 40, y);
-  y += 34;
-  ctx.font = font("400", 15);
-  ctx.fillStyle = muted;
-  ctx.fillText(
-    `模型 ${bill.modelName} · 输入 ${formatNumber(inNum)} · 输出 ${formatNumber(outNum)} · ${bill.months} 个月`,
-    40,
-    y,
-  );
-  y += 42;
-
-  ctx.fillStyle = ink;
-  ctx.font = font("600", 13);
-  ctx.fillText("中转站", 40, y);
-  ctx.fillText("每月账单", 320, y);
-  ctx.fillText("差额", 470, y);
-  ctx.fillText("核对日", 570, y);
-  y += 12;
-  ctx.strokeStyle = "rgba(38, 33, 27, 0.25)";
-  ctx.beginPath();
-  ctx.moveTo(40, y);
-  ctx.lineTo(width - 40, y);
-  ctx.stroke();
-  y += 30;
-
-  for (const line of bill.monthly) {
-    ctx.fillStyle = ink;
-    ctx.font = font("600", 15);
-    ctx.fillText(line.siteName, 40, y);
-    if (line.amount === null) {
-      ctx.fillStyle = muted;
-      ctx.font = font("400", 14);
-      ctx.fillText("未核对", 320, y);
-    } else {
-      ctx.fillStyle = ink;
-      ctx.font = font("400", 15);
-      ctx.fillText(`${formatMoney(line.amount, line.currency)}${line.cheapest ? " · 最低" : ""}`, 320, y);
-      ctx.fillText(line.cheapest || line.gap === null ? "—" : `+${formatMoney(line.gap, line.currency)}`, 470, y);
+  const submit = useCallback(() => {
+    setSaveError(false);
+    setState("working");
+    if (mode === "tok") {
+      const inNum = Number(inTok);
+      const outNum = Number(outTok);
+      const inMissing = inTok.trim() === "";
+      const outMissing = outTok.trim() === "";
+      const inBad = inMissing || !Number.isFinite(inNum) || inNum < 0;
+      const outBad = outMissing || !Number.isFinite(outNum) || outNum < 0;
+      setQtyError(null);
+      if (inBad || outBad) {
+        setInTokError(inMissing ? strings.errorInput : strings.errorInvalid);
+        setOutTokError(outMissing ? strings.errorOutput : strings.errorInvalid);
+        setState("error");
+        return;
+      }
+      setInTokError(null);
+      setOutTokError(null);
+      const bill = computeTokenBill(modelId, inNum, outNum);
+      if (!bill) return;
+      setLedger({
+        title: strings.outputLabel,
+        usage: fill(strings.usageLine, { model: bill.model, input: formatNumber(inNum), output: formatNumber(outNum) }),
+        lines: bill.lines,
+        verifiedCount: bill.verifiedCount,
+        unverifiedCount: bill.unverifiedCount,
+        max: bill.max,
+        min: bill.min,
+      });
+      setState("success");
+      return;
     }
-    ctx.fillStyle = muted;
-    ctx.font = font("400", 13);
-    ctx.fillText(line.checkedAt, 570, y);
-    y += rowH;
-  }
-
-  if (totalLines > 0) {
-    y += 18;
-    ctx.fillStyle = ink;
-    ctx.font = font("700", 17);
-    ctx.fillText(`${bill.months} 个月合计`, 40, y);
-    y += 34;
-    for (const line of bill.totals) {
-      if (line.amount === null) continue;
-      ctx.fillStyle = ink;
-      ctx.font = font("400", 15);
-      ctx.fillText(line.siteName, 40, y);
-      ctx.fillText(formatMoney(line.amount, line.currency), 320, y);
-      y += 32;
+    const qtyNum = Number(qty);
+    const qtyMissing = qty.trim() === "";
+    const qtyBad = qtyMissing || !Number.isFinite(qtyNum) || qtyNum < 0;
+    setInTokError(null);
+    setOutTokError(null);
+    if (qtyBad) {
+      setQtyError(strings.errorQty);
+      setState("error");
+      return;
     }
-  }
-
-  ctx.fillStyle = muted;
-  ctx.font = font("400", 12);
-  ctx.fillText("免费比价在你自己的浏览器里按各站价格页的公开标价算出；金额随各站标价更新。", 40, height - 28);
-  return canvas;
-}
-
-type Props = { strings: UiStrings };
-
-export function BillDesk({ strings }: Props) {
-  const t = strings.bill;
-  const [model, setModel] = useState(TOKEN_MODELS[0].id);
-  const [inTokens, setInTokens] = useState("");
-  const [outTokens, setOutTokens] = useState("");
-  const [months, setMonths] = useState(1);
-  const [error, setError] = useState<string | null>(null);
-  const [saving, setSaving] = useState(false);
-  const [saveNote, setSaveNote] = useState<string | null>(null);
-
-  const inNum = Number(inTokens);
-  const outNum = Number(outTokens);
-  const filled = inTokens.trim().length > 0 && outTokens.trim().length > 0;
-  const numeric = Number.isFinite(inNum) && Number.isFinite(outNum) && inNum >= 0 && outNum >= 0;
-  const ready = filled && numeric;
-
-  let bill: TokenBill | null = null;
-  // 账单随合法输入即时算出（不预置任何示例结果）：数字一填齐，结果区就有了
-  // 内容，多月合计区随之进入 success 态；「算这张账单」负责校验与漏填提示。
-  if (ready) {
-    bill = computeTokenBill(model, inNum / 1_000_000, outNum / 1_000_000, months);
-  }
-
-  // 一次确认的运行：点「算这张账单」后经过 working 态收尾，kit 由此记下
-  // task_start 与 task_complete，站内 cross_site_bill 在同一时刻发出——
-  // 开始与成功一一对应，不多发也不漏发。
-  const { working, begin } = useToolRun(() => {
-    if (ready) track("cross_site_bill", { tool: "cross-site-token-bill" });
-  });
-
-  async function saveImage() {
+    setQtyError(null);
+    const bill = computeUnitBill(unitId, qtyNum);
     if (!bill) return;
-    setSaving(true);
-    setSaveNote(null);
+    const units = `${formatNumber(qtyNum)} ${strings[UNIT_WORD_KEY[unitId]]}`;
+    setLedger({
+      title: strings.genOutputLabel,
+      usage: fill(strings.genUsageLine, { model: bill.anchor, units }),
+      lines: bill.lines,
+      verifiedCount: bill.verifiedCount,
+      unverifiedCount: bill.unverifiedCount,
+      max: bill.max,
+      min: bill.min,
+    });
+    setState("success");
+  }, [mode, inTok, outTok, qty, modelId, unitId, strings]);
+
+  /** 结果渲染提交后再滚动：手机上把账单滚到视口顶部，桌面只做最小滚动。 */
+  useEffect(() => {
+    if (!ledger) return;
+    resultRef.current?.scrollIntoView({
+      block: matchMedia("(max-width: 640px)").matches ? "start" : "nearest",
+      behavior: "auto",
+    });
+  }, [ledger]);
+
+  /** 把当前账单画成一张票据纸图片并下载；失败只报错，不清掉已出的账单。 */
+  const saveImage = useCallback(() => {
+    if (!ledger) return;
+    setSaveError(false);
     try {
-      const canvas = drawBillPng(bill, inNum, outNum, t.title);
-      const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
-      if (!blob) throw new Error("no-blob");
-      // 下载这一步由本组件自己上报一次 export；站点自己的上报先入 ownReports，
-      // 事件包就不会再为同一份文件补发第二条。
-      track("export", { tool: "cross-site-token-bill", format: "png" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `token-bill-${bill.modelId}-${bill.months}mo.png`;
-      a.dataset.shipsiteExport = "png";
-      document.body.append(a);
-      a.click();
-      a.remove();
-      window.setTimeout(() => URL.revokeObjectURL(url), 10000);
+      const scale = 2;
+      const width = 760;
+      const pad = 32;
+      const rowH = 42;
+      const height = pad * 2 + 120 + ledger.lines.length * rowH + 96;
+      const canvas = document.createElement("canvas");
+      canvas.width = width * scale;
+      canvas.height = height * scale;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) throw new Error("no-2d");
+      ctx.scale(scale, scale);
+      ctx.fillStyle = "#FBF8EF";
+      ctx.fillRect(0, 0, width, height);
+      ctx.fillStyle = "#26211B";
+      ctx.font = "700 21px 'PingFang SC','Microsoft YaHei',sans-serif";
+      ctx.fillText(strings.title, pad, pad + 6);
+      ctx.font = "400 14px 'PingFang SC','Microsoft YaHei',sans-serif";
+      ctx.fillText(ledger.usage, pad, pad + 40);
+      let y = pad + 78;
+      ctx.font = "600 13px 'PingFang SC','Microsoft YaHei',sans-serif";
+      ctx.fillText(strings.station, pad, y);
+      ctx.fillText(strings.monthly, 330, y);
+      ctx.fillText(strings.gap, 500, y);
+      ctx.fillText(strings.checked, 610, y);
+      for (const line of ledger.lines) {
+        y += rowH;
+        ctx.fillStyle = line.verified ? "#26211B" : "#8A8375";
+        ctx.font = "600 15px 'PingFang SC','Microsoft YaHei',sans-serif";
+        ctx.fillText(line.site.name, pad, y);
+        if (line.verified && line.amount !== null) {
+          ctx.fillText(formatMoney(line.amount), 330, y);
+          ctx.fillText(line.gap !== null ? `+${formatMoney(line.gap)}` : "—", 500, y);
+          ctx.fillText(line.checkedAt ?? "", 610, y);
+        } else {
+          ctx.fillText(strings.unverified, 330, y);
+          ctx.fillText("—", 500, y);
+          ctx.fillText("—", 610, y);
+        }
+      }
+      y += rowH + 6;
+      ctx.fillStyle = "#26211B";
+      ctx.font = "400 13px 'PingFang SC','Microsoft YaHei',sans-serif";
+      ctx.fillText(fill(strings.summary, { count: ledger.verifiedCount, unverified: ledger.unverifiedCount }), pad, y);
+      ctx.fillStyle = "#8A8375";
+      ctx.fillText(strings.statusLine, pad, y + 26);
+      const link = document.createElement("a");
+      link.href = canvas.toDataURL("image/png");
+      link.download = "bill.png";
+      link.click();
     } catch {
-      setSaveNote("图片没有生成出来，请再按一次。");
-    } finally {
-      setSaving(false);
+      setSaveError(true);
     }
-  }
+  }, [ledger, strings]);
 
-  function start() {
-    if (!filled) {
-      setError(inTokens.trim().length === 0 && outTokens.trim().length === 0 ? t.errorBoth : inTokens.trim().length === 0 ? t.errorInput : t.errorOutput);
-      const firstId = inTokens.trim().length === 0 ? "bill-in" : "bill-out";
-      document.getElementById(firstId)?.focus();
-      return;
-    }
-    if (!numeric) {
-      setError(t.errorInvalid);
-      return;
-    }
-    setError(null);
-    begin();
-  }
-
-  const maxAmount = bill
-    ? Math.max(...bill.monthly.map((line) => line.amount ?? 0), 0.000001)
-    : 1;
-  const cheapestAmount = bill
-    ? Math.min(...bill.monthly.filter((line) => line.amount !== null).map((line) => line.amount as number), Number.POSITIVE_INFINITY)
-    : 0;
-  const base = bill && Number.isFinite(cheapestAmount) ? cheapestAmount : 0;
-  const checkedDates = bill
-    ? bill.monthly.map((line) => line.checkedAt).filter(Boolean).sort()
-    : [];
-  const freshDate = checkedDates.length ? cnDate(checkedDates[checkedDates.length - 1]) : "";
+  const unitWord = strings[UNIT_WORD_KEY[unitId]];
 
   return (
-    <section
-      className={bill ? "desk" : "desk desk--empty"}
-      id="tool"
-      aria-labelledby="bill-title"
-      data-capability="cross-site-token-bill"
-      data-also="output-unit-bill multi-month-total"
-      data-capabilities="cross-site-token-bill multi-month-total"
-      data-operation="tool-spec"
-      data-instrument
-      data-state={error ? "error" : working ? "working" : bill ? "success" : "idle"}
-    >
-      <div className="desk__head">
-        <h2 id="bill-title">{t.title}</h2>
+    <div className="bd" data-capability="token-bill" data-also="gen-bill" data-operation="bill" data-state={state}>
+      <div className="bd-mode" role="group" aria-label={strings.modeLabel}>
+        <button type="button" className="bd-mode__btn" aria-pressed={mode === "tok"} onClick={() => setMode("tok")}>
+          {strings.modeToken}
+        </button>
+        <button type="button" className="bd-mode__btn" aria-pressed={mode === "gen"} onClick={() => setMode("gen")}>
+          {strings.modeGen}
+        </button>
       </div>
-      <div className="desk__form">
-        <div className="field">
-          <label htmlFor="model">{t.model}</label>
-          <select id="model" data-tool-input="model" name="model" value={model} onChange={(event) => setModel(event.target.value)}>
-            {TOKEN_MODELS.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.name}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className="field">
-          <label htmlFor="input-tokens">{t.inputTokens}</label>
+
+      <div className={`bd-fields bd-fields--tok${mode === "tok" ? " is-on" : " is-idle"}`}>
+        <div className="bd-field">
+          <label htmlFor="intok">{strings.inputTokens}</label>
           <input
-            id="input-tokens" data-tool-input="input-tokens"
-            name="input-tokens"
+            id="intok"
+            data-tool-input="intok"
             type="number"
+            inputMode="numeric"
             min={0}
-            step="any"
-            inputMode="decimal"
-            placeholder="例如 30000000"
-            value={inTokens}
+            step={1000}
+            value={inTok}
+            placeholder={strings.phIn}
+            onFocus={() => setMode("tok")}
             onChange={(event) => {
-              setInTokens(event.target.value);
-              setError(null);
+              setInTok(event.target.value);
+              setMode("tok");
+              if (inTokError) setInTokError(null);
             }}
-            aria-describedby="bill-in-hint"
-            aria-invalid={error !== null && inTokens.trim().length === 0 ? true : undefined}
+            aria-invalid={inTokError ? true : undefined}
+            aria-describedby={inTokError ? "intok-error" : undefined}
           />
-          <p className="field__hint" id="bill-in-hint">
-            {t.unitHint}
-          </p>
+          {inTokError ? (
+            <p className="bd-error" id="intok-error">
+              {inTokError}
+            </p>
+          ) : null}
         </div>
-        <div className="field">
-          <label htmlFor="output-tokens">{t.outputTokens}</label>
+        <div className="bd-field">
+          <label htmlFor="outtok">{strings.outputTokens}</label>
           <input
-            id="output-tokens" data-tool-input="output-tokens"
-            name="output-tokens"
+            id="outtok"
+            data-tool-input="outtok"
             type="number"
+            inputMode="numeric"
             min={0}
-            step="any"
-            inputMode="decimal"
-            placeholder="例如 10000000"
-            value={outTokens}
+            step={1000}
+            value={outTok}
+            placeholder={strings.phOut}
+            onFocus={() => setMode("tok")}
             onChange={(event) => {
-              setOutTokens(event.target.value);
-              setError(null);
+              setOutTok(event.target.value);
+              setMode("tok");
+              if (outTokError) setOutTokError(null);
             }}
-            aria-invalid={error === t.errorOutput || error === t.errorBoth ? true : undefined}
+            aria-invalid={outTokError ? true : undefined}
+            aria-describedby={outTokError ? "outtok-error" : undefined}
           />
+          {outTokError ? (
+            <p className="bd-error" id="outtok-error">
+              {outTokError}
+            </p>
+          ) : null}
         </div>
-        <div className="field">
-          <label htmlFor="month-count">{t.months}</label>
-          <select id="month-count" data-tool-input="month-count" name="month-count" value={months} onChange={(event) => setMonths(Number(event.target.value))}>
-            {MONTH_OPTIONS.map((value) => (
-              <option key={value} value={value}>
-                {fill(t.monthsUnit, { n: value })}
-              </option>
-            ))}
-          </select>
-        </div>
-        {error ? (
-          <p className="field__error" role="alert" data-tool-output="bill">
-            {error}
-          </p>
-        ) : null}
-        <div className="desk__actions">
-          <button
-            type="button"
-            className={ready ? "btn btn--primary" : "btn btn--primary is-waiting"}
-            onClick={start}
-            data-jtbd-action data-tool-start="cross-site-token-bill"
+        <p className="bd-hint">{strings.unitHint}</p>
+      </div>
+
+      <div className={`bd-fields bd-fields--gen${mode === "gen" ? " is-on" : " is-idle"}`}>
+        <div className="bd-field">
+          <label htmlFor="genmodel">{strings.genModel}</label>
+          <select
+            id="genmodel"
+            data-tool-input="genmodel"
+            value={unitId}
+            onFocus={() => setMode("gen")}
+            onChange={(event) => {
+              setUnitId(event.target.value as UnitId);
+              setMode("gen");
+            }}
           >
-            {working ? t.working : ready ? t.start : t.startNotReady}
-          </button>
-          <p className="desk__what">{t.whatComesBack}</p>
+            {UNIT_KINDS.map((kind) => (
+              <option key={kind} value={kind}>
+                {strings[UNIT_OPTION_KEY[kind]]}
+              </option>
+            ))}
+          </select>
         </div>
-      </div>
-
-        <div className="desk__results">
-          {bill ? (
-            <div className="slip" data-tool-output="bill">
-              <p className="slip__meta">
-              {fill(t.usageLine, { input: formatNumber(inNum), output: formatNumber(outNum), model: bill.modelName })} · {fill(t.monthsUnit, { n: bill.months })}
-            </p>
-            <p className="slip__summary">
-              {fill(t.summary, {
-                model: bill.modelName,
-                count: bill.monthly.filter((line) => line.amount !== null).length,
-                unverified: bill.monthly.filter((line) => line.amount === null).length,
-              })}
-            </p>
-            <table className="bill-table">
-              <caption className="sr-only">
-                {fill(t.ledgerAria, { model: bill.modelName, n: bill.months })}
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col">{t.station}</th>
-                  <th scope="col">{t.monthly}</th>
-                  <th scope="col">{t.gap}</th>
-                  <th scope="col">{t.checked}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {bill.monthly.map((line) => {
-                  const share = line.amount === null ? 0 : (base / maxAmount) * 100;
-                  const extra = line.amount === null ? 0 : ((line.amount - base) / maxAmount) * 100;
-                  return (
-                    <tr key={line.siteId}>
-                      <th scope="row">
-                        {line.siteName}
-                        {line.cheapest ? <span className="tag">{t.cheapest}</span> : null}
-                      </th>
-                      <td>
-                        {line.amount === null ? (
-                          <span className="tag tag--muted">{t.unverified}</span>
-                        ) : (
-                          <>
-                            <span className="bill-amount">{formatMoney(line.amount, line.currency)}</span>
-                            <span className="bar-cell" aria-hidden="true">
-                              <span className="bar-track">
-                                <span className="bar-base" style={{ width: `${share}%` }} />
-                                <span className="bar-extra" style={{ width: `${extra}%` }} />
-                              </span>
-                            </span>
-                          </>
-                        )}
-                      </td>
-                      <td>
-                        {line.amount === null || line.gap === null ? (
-                          <span className="bill-note">—</span>
-                        ) : line.cheapest ? (
-                          <span className="bill-note">{t.cheapest}</span>
-                        ) : (
-                          <span className="bill-amount">{fill(t.gapAmount, { amount: formatMoney(line.gap, line.currency) })}</span>
-                        )}
-                      </td>
-                      <td>
-                        <time dateTime={line.checkedAt}>{line.checkedAt}</time>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-            <p className="slip__fresh">价格是 {freshDate} 核对的；要看今天的，用今日核价。</p>
-                <div className="slip__save">
-                  <button type="button" className="btn btn--ghost" onClick={saveImage} disabled={saving}>
-                    存为图片
-                  </button>
-                  {saveNote ? <p className="field__error" role="alert">{saveNote}</p> : null}
-                </div>
-            {/* 很少用的控件收进一个折叠的「更多选项」组：逐站价格出处、
-                和账单对不上的反馈入口。结果区本身只留表格与合计。 */}
-            <details className="slip__more">
-              <summary>更多选项</summary>
-              <p className="slip__more-title">{t.source}</p>
-              <ul className="slip__sources">
-                {bill.monthly.map((line) => (
-                  <li key={line.siteId}>
-                    <span>{line.siteName}</span>
-                    <time dateTime={line.checkedAt}>{line.checkedAt}</time>
-                    <a
-                      className="quiet-link"
-                      href={line.sourceUrl}
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      {line.siteName} 价格页
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <p className="tool-feedback">
-                这张账单和你在站方价格页看到的对得上吗？对不上、或有想补的站，<a href="/contact/">写一封信告诉我们</a>，我们照着改。
-              </p>
-            </details>
+        <div className="bd-field bd-field--qty">
+          <label htmlFor="genqty">{strings.genQty}</label>
+          <div className="bd-qtyrow">
+            <input
+              id="genqty"
+              data-tool-input="genqty"
+              type="number"
+              inputMode="numeric"
+              min={0}
+              step={1}
+              value={qty}
+              placeholder={strings.phQty}
+              onFocus={() => setMode("gen")}
+              onChange={(event) => {
+                setQty(event.target.value);
+                setMode("gen");
+                if (qtyError) setQtyError(null);
+              }}
+              aria-invalid={qtyError ? true : undefined}
+              aria-describedby={qtyError ? "genqty-error" : undefined}
+            />
+            <span className="bd-unit" aria-live="polite">
+              {fill(strings.unitSpan, { unit: unitWord })}
+            </span>
           </div>
-        ) : null}
-        {bill ? <OfferCard moment="result" offer={ENTRY_OFFER} title="今日核价" bullets={PACK_BULLETS} /> : null}
-      </div>
-
-      <div
-        className="bill-total"
-        data-capability="multi-month-total"
-        data-operation="tool-spec"
-        data-state={error ? "error" : working ? "working" : bill ? "success" : "idle"}
-      >
-        <div className="bill-total__head">
-          <h3>
-            {t.totalsTitle}
-            {bill ? <> · {fill(t.monthsUnit, { n: bill.months })}</> : null}
-          </h3>
-        </div>
-        <div data-tool-output="multi-month-total">
-          {error ? (
-            <p className="field__error" role="alert">{error}</p>
-          ) : bill ? (
-            <ul>
-              {bill.totals
-                .filter((line) => line.amount !== null)
-                .map((line) => (
-                  <li key={line.siteId}>
-                    <span>{line.siteName}</span>
-                    <span className="bill-amount">{formatMoney(line.amount as number, line.currency)}</span>
-                  </li>
-                ))}
-            </ul>
+          {qtyError ? (
+            <p className="bd-error" id="genqty-error">
+              {qtyError}
+            </p>
           ) : (
-            <p className="slip__empty">{t.totalsEmpty}</p>
+            <p className="bd-hint">{strings.qtyHint}</p>
           )}
         </div>
       </div>
-    </section>
+
+      <button type="button" className="btn btn--primary bd-start" data-jtbd-action onClick={submit}>
+        {strings.start}
+      </button>
+      <p className="bd-status">{strings.statusLine}</p>
+
+      <div ref={resultRef} className="bd-result" data-tool-output aria-live="polite" hidden={!ledger}>
+        {ledger ? (
+          <>
+            <h3 className="bd-result__title">{ledger.title}</h3>
+            <p className="bd-result__usage">{ledger.usage}</p>
+            <div className="ss-scroll">
+              <table className="bd-ledger">
+                <thead>
+                  <tr>
+                    <th scope="col">{strings.station}</th>
+                    <th scope="col">{strings.monthly}</th>
+                    <th scope="col">{strings.gap}</th>
+                    <th scope="col">{strings.checked}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {ledger.lines.map((line) => (
+                    <tr key={line.site.id} className={line.verified ? "" : "is-unverified"}>
+                      <th scope="row" className="bd-site">
+                        <a
+                          className="bd-site__name"
+                          href={line.sourceUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {line.site.name}
+                        </a>
+                        {!line.verified && line.note ? <span className="bd-site__note">{line.note}</span> : null}
+                      </th>
+                      {line.verified && line.amount !== null ? (
+                        <>
+                          <td className="bd-amount">
+                            <span className="bd-barwrap" aria-hidden="true">
+                              <span
+                                className="bd-bar"
+                                style={{
+                                  width: ledger.max
+                                    ? `${Math.max((line.amount / ledger.max) * 100, 4)}%`
+                                    : "0%",
+                                }}
+                              >
+                                {line.gap !== null && line.amount > 0 ? (
+                                  <span
+                                    className="bd-bar__diff"
+                                    style={{ width: `${Math.min((line.gap / line.amount) * 100, 100)}%` }}
+                                  />
+                                ) : null}
+                              </span>
+                            </span>
+                            <span className="bd-money">{formatMoney(line.amount)}</span>
+                            {line.cheapest ? <span className="bd-tag">{strings.cheapest}</span> : null}
+                          </td>
+                          <td className="bd-gap">
+                            {line.gap !== null ? fill(strings.gapAmount, { amount: formatMoney(line.gap) }) : "—"}
+                          </td>
+                          <td className="bd-date">
+                            <time dateTime={line.checkedAt ?? undefined}>{line.checkedAt}</time>
+                          </td>
+                        </>
+                      ) : (
+                        <>
+                          <td className="bd-amount">
+                            <span className="bd-barwrap" aria-hidden="true" />
+                            <span className="bd-unverified">{strings.unverified}</span>
+                          </td>
+                          <td className="bd-gap">—</td>
+                          <td className="bd-date">—</td>
+                        </>
+                      )}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="bd-summary">
+              {fill(strings.summary, { count: ledger.verifiedCount, unverified: ledger.unverifiedCount })}
+            </p>
+            <div className="bd-result__actions">
+              <button type="button" className="btn btn--ghost" onClick={saveImage}>
+                {strings.savePng}
+              </button>
+            </div>
+            {saveError ? (
+              <p className="bd-error" role="alert">
+                {strings.saveError}
+              </p>
+            ) : null}
+          </>
+        ) : null}
+      </div>
+    </div>
   );
 }

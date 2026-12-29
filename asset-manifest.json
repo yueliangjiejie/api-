@@ -7,15 +7,16 @@
     "/images/price-sheet.jpg",
     "/images/vision-manifest.json",
     "/images/writing-letter.jpg",
-    "/images/entities/rs-gemini-3-8-flash.svg",
-    "/images/entities/cr-gemini-3-8-flash.svg",
-    "/images/entities/apimart-gemini-3-8-flash.svg",
-    "/images/entities/apimart-gpt-image-2-ext-1k.svg",
-    "/images/entities/billing-method.svg",
-    "/images/entities/where-it-runs.svg",
-    "/images/entities/cloud-quota.svg",
-    "/images/entities/quota-reset.svg",
-    "/images/entities/who-it-suits.svg"
+    "/images/entities/ithy-pricing-2026-12-29.svg",
+    "/images/entities/302ai-kimi-k3-1-pro-2026-12-29.svg",
+    "/images/entities/apipick-pricing-2026-12-29.svg",
+    "/images/entities/apipick-credits-2026-12-29.svg",
+    "/images/entities/302-ai-payg.svg",
+    "/images/entities/ithy-subscription.svg",
+    "/images/entities/apipick-credits.svg",
+    "/images/entities/criteria-shutdown.svg",
+    "/images/entities/criteria-updated.svg",
+    "/images/entities/criteria-source.svg"
   ],
   "missing": []
 }
