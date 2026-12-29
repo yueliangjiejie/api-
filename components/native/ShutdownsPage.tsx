@@ -10,9 +10,9 @@ export function ShutdownsPage() {
     <DocumentPage
       content={shutdowns as unknown as DocContent}
       related={[
-        { label: "相关页：中转站对比——已核价的计价方式与价格透明度并排", href: "/compare/" },
-        { label: "相关页：逐项核价明细——中转站价格与状态", href: "/station-prices/" },
-        { label: "相关页：退款说明——已充值后的申请路径", href: "/refunds/" },
+        { label: "相关页：聚合平台对比——价格、状态与核对日期并排", href: "/compare/" },
+        { label: "相关页：平台价格快照——每家的核对日期与来源", href: "/station-prices/" },
+        { label: "相关页：退款与取消说明——已充值后的申请路径", href: "/refunds/" },
       ]}
     />
   );

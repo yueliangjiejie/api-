@@ -127,9 +127,9 @@ export default function BillDesk({ strings }: { strings: UiStrings["bill"] }) {
       const ctx = canvas.getContext("2d");
       if (!ctx) throw new Error("no-2d");
       ctx.scale(scale, scale);
-      ctx.fillStyle = "#FBF8EF";
+      ctx.fillStyle = "#263a48";
       ctx.fillRect(0, 0, width, height);
-      ctx.fillStyle = "#26211B";
+      ctx.fillStyle = "#1e303d";
       ctx.font = "700 21px 'PingFang SC','Microsoft YaHei',sans-serif";
       ctx.fillText(strings.title, pad, pad + 6);
       ctx.font = "400 14px 'PingFang SC','Microsoft YaHei',sans-serif";
@@ -142,7 +142,7 @@ export default function BillDesk({ strings }: { strings: UiStrings["bill"] }) {
       ctx.fillText(strings.checked, 610, y);
       for (const line of ledger.lines) {
         y += rowH;
-        ctx.fillStyle = line.verified ? "#26211B" : "#8A8375";
+        ctx.fillStyle = line.verified ? "#1e303d" : "#8A8375";
         ctx.font = "600 15px 'PingFang SC','Microsoft YaHei',sans-serif";
         ctx.fillText(line.site.name, pad, y);
         if (line.verified && line.amount !== null) {
@@ -156,7 +156,7 @@ export default function BillDesk({ strings }: { strings: UiStrings["bill"] }) {
         }
       }
       y += rowH + 6;
-      ctx.fillStyle = "#26211B";
+      ctx.fillStyle = "#1e303d";
       ctx.font = "400 13px 'PingFang SC','Microsoft YaHei',sans-serif";
       ctx.fillText(fill(strings.summary, { count: ledger.verifiedCount, unverified: ledger.unverifiedCount }), pad, y);
       ctx.fillStyle = "#8A8375";

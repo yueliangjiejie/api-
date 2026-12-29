@@ -13,8 +13,8 @@ export function PricingPage() {
     <DocumentPage
       content={pricing as unknown as DocContent}
       related={[
-        { label: "逐项核价明细：中转站价格与状态", href: "/station-prices/" },
-        { label: "相关页：逐项对比与结论", href: "/compare/" },
+        { label: "平台价格快照：每家的核对日期与来源", href: "/station-prices/" },
+        { label: "相关页：聚合平台对比——哪家好，看价格快照", href: "/compare/" },
         { label: "退款与取消说明", href: "/refunds/" },
       ]}
     />

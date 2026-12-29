@@ -5,82 +5,60 @@ import { ContactForm } from "../tools/ContactForm";
 import { siteStringsFor } from "../../lib/site-strings";
 import type { DocContent } from "../site/DocumentPage";
 
+// /contact/: the message form is the page. It sits where the eye lands
+// (left column on desktop, first on a phone), with what to write beside it;
+// what this site cannot help with reads quietly below. Sections render in
+// content order — the first beside the form, the rest stacked under it —
+// and nothing here carries a date: the page is a letter box, not a record.
 export function ContactPage() {
   const content = contact as unknown as DocContent;
   const s = siteStringsFor("zh");
   const sections = content.sections ?? [];
+  const [first, ...rest] = sections;
+  const firstItems =
+    (first as { items?: { title: string; body: string }[] } | undefined)?.items ?? [];
 
   return (
     <>
       <SiteHeader />
       <main id="main">
-      <article>
-        <div className="container contact-hero">
-          <h1>{content.h1 ?? content.title}</h1>
-          <p className="doc-lede">{content.heroText ?? content.description}</p>
-          <p className="doc-updated">
-            最后更新 <time dateTime="2026-12-03">2026-12-03</time>
-          </p>
-        </div>
-        <div className="container contact-grid">
-          <div className="contact-form-card">
-            <ContactForm />
-            <p className="contact-time">{s.contact.responseTime}</p>
+        <article>
+          <div className="container contact-hero">
+            <h1>{content.h1 ?? content.title}</h1>
+            <p className="doc-lede">{content.heroText ?? content.description}</p>
           </div>
-          <div className="contact-copy">
-            {sections.map((sec, i) => (
-              <section id={sec.id ?? `s${i + 1}`} key={sec.id ?? i} className="contact-section">
-                <h2>{sec.title}</h2>
-                <CopyText text={sec.body} className="doc-prose" />
-                {sec.id === "what-to-write" && sec.items?.length ? (
-                  <div className="ss-scroll">
-                    <table className="data-table contact-table">
-                      <thead>
-                        <tr>
-                          <th scope="col">情形</th>
-                          <th scope="col">要写清什么</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {sec.items.map((item, j) => (
-                          <tr key={j}>
-                            <th scope="row">{String((item as { title?: string }).title ?? "")}</th>
-                            <td><CopyText text={String((item as { body?: string }).body ?? "")} className="doc-item-text" /></td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                ) : sec.items?.length ? (
-                  <ul className="doc-list">
-                    {sec.items.map((item, j) => (
-                      <li key={j}>
-                        <CopyText text={typeof item === "string" ? item : String((item as { body?: string; title?: string }).body ?? (item as { title?: string }).title ?? "")} className="doc-item-text" />
+          <div className="container contact-grid">
+            <div className="contact-form-card">
+              <ContactForm />
+              <p className="contact-time">{s.contact.responseTime}</p>
+            </div>
+            {first ? (
+              <section className="contact-copy" id={first.id}>
+                <h2>{first.title}</h2>
+                <CopyText text={first.body} className="doc-prose" />
+                {firstItems.length ? (
+                  <ul className="contact-list">
+                    {firstItems.map((item) => (
+                      <li key={item.title}>
+                        <h3>{item.title}</h3>
+                        <CopyText text={item.body} className="doc-item-text" />
                       </li>
                     ))}
                   </ul>
                 ) : null}
               </section>
-            ))}
-            {content.faq?.length ? (
-              <section className="contact-section" id="faq">
-                <h2>{s.doc.faq}</h2>
-                <dl>
-                  {content.faq.map((q, i) => (
-                    <div key={i} className="qa">
-                      <dt>{q.question}</dt>
-                      <dd>
-                        <CopyText text={q.answer} className="doc-item-text" />
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </section>
             ) : null}
           </div>
-        </div>
-      </article>
-    </main>
+          <div className="container">
+            {rest.map((section) => (
+              <section className="contact-section" key={section.id} id={section.id}>
+                <h2>{section.title}</h2>
+                <CopyText text={section.body} className="doc-prose" />
+              </section>
+            ))}
+          </div>
+        </article>
+      </main>
       <SiteFooter />
     </>
   );

@@ -159,7 +159,7 @@ export function DocumentPage({
     updated ??
     newestCheck(content) ??
     (content as { schema?: { dateModified?: string } }).schema?.dateModified ??
-    "2026-12-03";
+    null;
   const sections = (content.sections ?? []).filter((sec) => sec.title || sec.body);
   const title = content.h1 ?? content.title;
   const lede = content.heroText ?? content.description ?? content.intro;
@@ -171,7 +171,11 @@ export function DocumentPage({
       <main id="main">
         <div className="container doc-hero">
           <h1>{title}</h1>
-          {lede ? <p className="doc-lede">{lede}</p> : null}
+          {lede ? (
+            <p className="doc-lede">
+              <CopyLine text={lede} />
+            </p>
+          ) : null}
           {ctas.length ? (
             <div className="doc-ctas">
               {ctas.map((cta) => (
@@ -181,9 +185,11 @@ export function DocumentPage({
               ))}
             </div>
           ) : null}
-          <p className="doc-updated">
-            最后更新 <time dateTime={updatedOn}>{updatedOn}</time>
-          </p>
+          {updatedOn ? (
+            <p className="doc-updated">
+              最后更新 <time dateTime={updatedOn}>{updatedOn}</time>
+            </p>
+          ) : null}
         </div>
         <div className="container doc-shell">
           <nav className="doc-toc" aria-label={s.doc.onThisPage}>
@@ -235,7 +241,10 @@ export function DocumentPage({
               </section>
             ))}
             {content.faq?.length ? (
-              <section className="doc-section doc-faq" id="faq">
+              <section
+                className="doc-section doc-faq"
+                id={sections.some((sec) => sec.id === "faq") ? "faq-list" : "faq"}
+              >
                 <h2>{s.doc.faq}</h2>
                 <dl>
                   {content.faq.map((q, i) => (

@@ -6,26 +6,26 @@
    Dark ink desk (案面) holds the work; the answer is printed on paper (票据纸).
    --------------------------------------------------------------------------- */
 :root {
-  --ink: #1a1613;
-  --ink-2: #26211b;
-  --ink-3: #322b23;
-  --ink-4: #3d352b;
-  --paper: #ece3d0;
-  --paper-2: #f6f0e2;
-  --paper-line: #d5c8ae;
-  --paper-ink: #26211b;
-  --paper-muted: #675d4e;
-  --text: #f3ede2;
-  --muted: #b3a794;
-  --muted-2: #9a8f7d;
-  --accent: #17715f;      /* on paper only */
-  --accent-ink: #2fb39b;  /* on ink only */
-  --accent-deep: #0f4c40;
-  --field-edge: #8a7f6b;
-  --field-bg: #171310;
-  --good: #8fd8c4;
-  --warn: #e7c27a;
-  --bad: #e8a08a;
+  --ink: #14212b;
+  --ink-2: #1e303d;
+  --ink-3: #263a48;
+  --ink-4: #3a5160;
+  --paper: #1e303d;
+  --paper-2: #263a48;
+  --paper-line: #3a5160;
+  --paper-ink: #eaf2ec;
+  --paper-muted: #9fb4ae;
+  --text: #eaf2ec;
+  --muted: #9fb4ae;
+  --muted-2: #8fa39e;
+  --accent: #2ebd8b;      /* on paper only */
+  --accent-ink: #2ebd8b;  /* on ink only */
+  --accent-deep: #27a57a;
+  --field-edge: #617b8d;
+  --field-bg: #263a48;
+  --good: #2ebd8b;
+  --warn: #e0b36a;
+  --bad: #e48374;
   --font-serif: "Songti SC", "STSong", "Source Han Serif SC", "SimSun", "Site Serif CJK", Georgia, serif;
   --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", "Site Sans CJK", system-ui, -apple-system, sans-serif;
   --step-display: clamp(32px, 4vw, 52px);
@@ -40,10 +40,10 @@
   --space-5: 48px;
   --space-section: var(--space-5);
   --space-6: 72px;
-  --radius-lg: 18px;
+  --radius-lg: 14px;
   --radius-md: 12px;
   --radius-sm: 8px;
-  --container: 1200px;
+  --container: 1120px;
 }
 
 /* 正文行长（可读行宽）：布局 kit 对 CJK 的默认量宽是 36em，17px 正文下每行仅约 36 字，
@@ -81,7 +81,7 @@ h1, h2, h3 {
 }
 
 a { color: var(--accent-ink); text-underline-offset: 3px; }
-a:hover { color: #4fd3bb; }
+a:hover { color: #27a57a; }
 
 :focus-visible {
   outline: 2px solid var(--accent-ink);
@@ -184,21 +184,21 @@ a:hover { color: #4fd3bb; }
   color: var(--paper-2);
   background: transparent;
 }
-.btn--outline:hover { background: rgba(236, 227, 208, 0.1); color: var(--paper-2); }
+.btn--outline:hover { background: rgba(234, 242, 236, 0.08); color: var(--paper-2); }
 .btn--primary {
   background: var(--accent-ink);
-  color: #10201c;
+  color: #0a2620;
   border-color: var(--accent-ink);
 }
-.btn--primary:hover { background: #4fd3bb; border-color: #4fd3bb; color: #0b1714; }
-.btn--primary:active { background: #1e9a85; border-color: #1e9a85; transform: translateY(1px); }
+.btn--primary:hover { background: #27a57a; border-color: #27a57a; color: #0a2620; }
+.btn--primary:active { background: #1f8a66; border-color: #1f8a66; transform: translateY(1px); }
 .btn--primary.is-waiting {
   background: var(--accent-lit);
   border-color: var(--accent-lit);
-  color: #10201c;
+  color: #0a2620;
   cursor: pointer;
 }
-.btn--primary.is-waiting:hover { background: #3cc4ab; border-color: #3cc4ab; color: #0b1714; }
+.btn--primary.is-waiting:hover { background: #27a57a; border-color: #27a57a; color: #0a2620; }
 .btn--paper {
   background: var(--accent);
   color: var(--paper-2);
@@ -394,7 +394,7 @@ a:hover { color: #4fd3bb; }
   background-position: right 14px center;
 }
 .field input:hover,
-.field select:hover { border-color: #b3a68f; }
+.field select:hover { border-color: #6E8496; }
 .field input:focus-visible,
 .field select:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; border-color: var(--accent-ink); }
 .field__hint { margin: 0; color: var(--muted-2); font-size: var(--step-small); line-height: 1.5; }
@@ -494,14 +494,14 @@ a:hover { color: #4fd3bb; }
   color: var(--paper-2);
   white-space: nowrap;
 }
-.tag--muted { background: #d9cdb5; color: #4c4437; }
+.tag--muted { background: #263a48; color: #9fb4ae; }
 
 .bar-cell { min-width: 120px; }
 .bar-track {
   position: relative;
   height: 9px;
   border-radius: 3px;
-  background: #d9cdb5;
+  background: #263a48;
   overflow: hidden;
   display: flex;
 }
@@ -544,7 +544,7 @@ a:hover { color: #4fd3bb; }
 .check-result dd { margin: 0 0 6px; font-variant-numeric: tabular-nums; }
 .check-result dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; }
 .check-result .status { font-weight: 600; }
-.check-error { margin: 0; color: #7a3b22; font-size: 15px; line-height: 1.7; }
+.check-error { margin: 0; color: #e48374; font-size: 15px; line-height: 1.7; }
 .check-error a { color: var(--accent); }
 
 /* progress */
@@ -552,7 +552,7 @@ a:hover { color: #4fd3bb; }
 .progress__bar {
   height: 8px;
   border-radius: 4px;
-  background: #d9cdb5;
+  background: #263a48;
   overflow: hidden;
 }
 .progress__fill {
@@ -606,6 +606,13 @@ a:hover { color: #4fd3bb; }
 .point-list { display: grid; gap: var(--space-3); max-width: 62em; padding: 0; margin: 0; list-style: none; }
 .point-list .point { margin: 0; }
 .point-list .point strong { font-weight: 600; display: block; }
+/* In-text links stay findable by underline as well as colour (WCAG 1.4.1):
+   a quiet link inside a reading paragraph keeps the underline. */
+.point-list .point a,
+.steps-list .step a,
+.doc-item-text a,
+.doc-def dd a,
+.qa dd a { text-decoration: underline; text-underline-offset: 3px; }
 
 /* --- faq ---------------------------------------------------------------- */
 .faq-list { display: grid; gap: var(--space-3); max-width: 62em; }
@@ -659,7 +666,7 @@ a:hover { color: #4fd3bb; }
 .plan-card__flag {
   align-self: flex-start;
   font-size: 12.5px;
-  color: #10201c;
+  color: #0a2620;
   background: var(--accent-ink);
   border-radius: 999px;
   padding: 2px 10px;
@@ -771,8 +778,8 @@ a:hover { color: #4fd3bb; }
 .legal-body { max-width: 48em; }
 .legal-body section { margin-bottom: var(--space-5); scroll-margin-top: 24px; }
 .legal-body h2 { font-size: 22px; margin-bottom: var(--space-2); }
-.legal-body p { margin: 0 0 var(--space-3); color: #ded5c4; line-height: 1.85; }
-.legal-body ul { margin: 0 0 var(--space-3); padding-left: 1.15em; color: #ded5c4; }
+.legal-body p { margin: 0 0 var(--space-3); color: #c6d3cf; line-height: 1.85; }
+.legal-body ul { margin: 0 0 var(--space-3); padding-left: 1.15em; color: #c6d3cf; }
 .legal-body li { margin-bottom: 8px; line-height: 1.8; }
 .legal-body a { color: var(--accent-ink); }
 .legal-back { margin-top: var(--space-4); }
@@ -782,7 +789,7 @@ a:hover { color: #4fd3bb; }
    screen keeps only what a letter needs. */
 .contact-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
   gap: clamp(24px, 5vw, 64px);
   align-items: start;
   padding-bottom: var(--space-5);
@@ -801,7 +808,7 @@ a:hover { color: #4fd3bb; }
   line-height: 1.7;
   resize: vertical;
 }
-.contact-form .field textarea:hover { border-color: #b3a68f; }
+.contact-form .field textarea:hover { border-color: #6E8496; }
 .contact-form .field textarea:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
 .form-status {
   margin: 0;
@@ -853,8 +860,10 @@ a:hover { color: #4fd3bb; }
   font-size: 14.5px;
   line-height: 1.5;
   padding-block: 6px;
+  padding-inline: 10px;
+  margin-inline: -10px; /* hit area widens past the short label; the text edge stays put */
   display: inline-flex;
-  min-height: 32px;
+  min-height: 44px;
   align-items: center;
 }
 .footer-group a:hover { color: var(--text); text-decoration: underline; }
@@ -1027,7 +1036,7 @@ a:hover { color: #4fd3bb; }
 .contact-form-card .field > label, .slip .field > label, .paper .field > label { color: var(--paper-muted); }
 
 /* The finder and the fold sit on the ink ground: their labels take the ink
-   label tone (the recipe's paper ink #5C5449 is for the slip, and it is
+   label tone (the recipe's paper ink #9fb4ae is for the slip, and it is
    painted after this file, so these rules out-specify it). */
 .finder .field--inline > label,
 .fold .field > label { color: var(--muted); }
@@ -1093,52 +1102,53 @@ a:hover { color: #4fd3bb; }
 .doc-section p, .doc-section li { font-size: 16px; line-height: 1.75; }
 
 /* Pricing cards are dark surfaces: the not-on-sale line reads as card body text. */
-.plan-card .plan-card__soon { margin: 0; font-size: 14px; color: #c9bfae; }
+.plan-card .plan-card__soon { margin: 0; font-size: 14px; color: #9fb4ae; }
 
 /* =====================================================================
-   Design alignment pass — the approved recipe: desk #26211B, receipt
-   sheet #F2EDE3, ledger teal #17715F on paper only, one solid accent
-   #2FB39B for buttons and links on ink. Appended after the first pass,
+   Design alignment pass — the approved recipe: desk #1e303d, receipt
+   sheet #1e303d, ledger teal #2ebd8b on paper only, one solid accent
+   #2ebd8b for buttons and links on ink. Appended after the first pass,
    so these tokens and rules win the cascade.
    ===================================================================== */
 :root {
-  --ink: #26211b;
-  --ink-2: #332b21;
-  --ink-3: #3b3227;
-  --ink-4: #4a3f31;
-  --paper: #f2ede3;
-  --paper-2: #efe9da;
-  --paper-line: #d8d0be;
-  --paper-ink: #241f17;
-  --paper-muted: #675d4e;
-  --paper-bright: #fbf8ef;
-  --text: #ede6d8;
-  --muted: #bdb3a0;
-  --muted-2: #a89c88;
-  --accent: #2fb39b;      /* dark-ground accent (the recipe sheet asserts this value last) */
-  --paper-accent: #17715f; /* paper only: stamps, table heads, paper links */
-  --accent-ink: #2fb39b;  /* ink only: the one solid accent + links */
-  --accent-deep: #125d4c;
-  --accent-lit: #9ccfc4;
-  --link: #2fb39b;
+  --ink: #14212b;
+  --ink-2: #1e303d;
+  --ink-3: #263a48;
+  --ink-4: #3a5160;
+  --paper: #1e303d;
+  --paper-2: #263a48;
+  --paper-line: #3a5160;
+  --paper-ink: #eaf2ec;
+  --paper-muted: #9fb4ae;
+  --paper-bright: #263a48;
+  --text: #eaf2ec;
+  --muted: #9fb4ae;
+  --muted-2: #8fa39e;
+  --text-soft: #9fb4ae;
+  --accent: #2ebd8b;      /* dark-ground accent (the recipe sheet asserts this value last) */
+  --paper-accent: #2ebd8b; /* paper only: stamps, table heads, paper links */
+  --accent-ink: #2ebd8b;  /* ink only: the one solid accent + links */
+  --accent-deep: #27a57a;
+  --accent-lit: #1e4a3c;
+  --link: #2ebd8b;
   --fs-small: 13.5px;
-  --field-edge: #b4aa92;
+  --field-edge: #617b8d;
   --radius-lg: 14px;
   --radius-md: 12px;
   --radius-sm: 8px;
-  --container: 1160px;
+  --container: 1120px;
   --font-display: var(--font-serif);
 }
-h1, h2, h3 { font-weight: 700; }
+h1, h2, h3 { font-weight: 600; }
 .open h1 { font-size: clamp(26px, 3.4vw, 38px); }
 .brand__name { font-family: var(--font-serif); font-weight: 700; }
 
 /* buttons: 48px tall, one accent fill, states that keep the hue */
 .btn { min-height: 48px; padding: 12px 22px; }
-.btn--primary:hover { background: #35c2aa; border-color: #35c2aa; color: #10241f; }
-.btn--primary:active { background: #279680; border-color: #279680; color: #10241f; }
-.btn--primary.is-waiting { background: var(--accent-lit); border-color: var(--accent-lit); color: #3e5b54; }
-.btn--primary.is-waiting:hover { background: #8fc6b9; border-color: #8fc6b9; color: #3e5b54; }
+.btn--primary:hover { background: #27a57a; border-color: #27a57a; color: #0a2620; }
+.btn--primary:active { background: #1f8a66; border-color: #1f8a66; color: #0a2620; }
+.btn--primary.is-waiting { background: var(--accent-lit); border-color: var(--accent-lit); color: #bfddd1; }
+.btn--primary.is-waiting:hover { background: #1f8a66; border-color: #1f8a66; color: #bfddd1; }
 .btn--outline { border-color: var(--ink-4); color: var(--text); background: transparent; }
 .btn--outline:hover { border-color: var(--accent-ink); color: var(--accent-ink); background: transparent; }
 .btn--outline:active { background: var(--ink-3); color: var(--text); }
@@ -1240,24 +1250,24 @@ body :is(a, button, input, select, textarea):focus-visible { outline: 2px solid 
 .doc-body { max-width: 48em; min-width: 0; }
 .doc-section { margin-bottom: var(--space-5); scroll-margin-top: 24px; }
 .doc-section h2 { font-size: 22px; margin-bottom: var(--space-2); }
-.doc-prose { color: #ded5c4; }
+.doc-prose { color: #c6d3cf; }
 .doc-prose p { margin: 0 0 var(--space-3); line-height: 1.85; }
 .doc-prose a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
-.doc-prose a:hover { color: #5acbb6; }
+.doc-prose a:hover { color: #27a57a; }
 .doc-item-text { line-height: 1.8; }
 .doc-item-text p { margin: 0 0 8px; }
 .doc-item-text p:last-child { margin-bottom: 0; }
 .doc-defs { margin: var(--space-2) 0 0; display: grid; gap: 12px; }
 .doc-def { display: grid; gap: 3px; }
 .doc-def dt { font-weight: 600; color: var(--text); }
-.doc-def dd { margin: 0; color: #ded5c4; }
-.doc-list { margin: var(--space-2) 0 0; padding-left: 1.15em; color: #ded5c4; }
+.doc-def dd { margin: 0; color: #c6d3cf; }
+.doc-list { margin: var(--space-2) 0 0; padding-left: 1.15em; color: #c6d3cf; }
 .doc-list li { margin-bottom: 8px; line-height: 1.8; }
 .doc-list--steps li::marker { color: var(--accent-ink); font-weight: 600; }
 .doc-note { margin: var(--space-2) 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.7; }
 .qa { margin-bottom: 14px; }
 .qa dt { font-weight: 600; font-size: 16px; }
-.qa dd { margin: 6px 0 0; color: #ded5c4; line-height: 1.8; }
+.qa dd { margin: 6px 0 0; color: #c6d3cf; line-height: 1.8; }
 .doc-back, .doc-contact { margin: var(--space-4) 0 0; }
 .doc-back a, .doc-contact a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
 
@@ -1285,13 +1295,13 @@ body :is(a, button, input, select, textarea):focus-visible { outline: 2px solid 
   background: var(--paper-bright);
   color: var(--paper-ink);
   border-color: var(--field-edge);
-  color-scheme: light;
+  color-scheme: dark;
 }
-.contact-form-card .field :is(input, textarea, select):hover { border-color: #8a7c60; }
+.contact-form-card .field :is(input, textarea, select):hover { border-color: #617b8d; }
 .contact-form-card .field :is(input, textarea):focus-visible { outline-color: var(--paper-accent); border-color: var(--paper-accent); }
 .contact-form-card .form-status { color: var(--paper-muted); }
 .contact-form-card .form-status[data-state="ok"] { color: var(--paper-accent); }
-.contact-form-card .form-status[data-state="error"] { color: #8f2c1d; }
+.contact-form-card .form-status[data-state="error"] { color: #e48374; }
 .contact-time { margin: 0; color: var(--paper-muted); font-size: 13px; }
 .contact-copy { min-width: 0; }
 .contact-copy h2 { font-size: 22px; }
@@ -1369,7 +1379,7 @@ body :is(a, button, input, select, textarea):focus-visible { outline: 2px solid 
   border: 1.5px solid var(--field-edge);
   transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
 }
-.bd-mode__btn:hover { color: var(--paper-ink); border-color: #8a7c60; }
+.bd-mode__btn:hover { color: var(--paper-ink); border-color: #617b8d; }
 .bd-mode__btn[aria-pressed="true"] { background: var(--paper-accent); border-color: var(--paper-accent); color: var(--paper); }
 .bd-mode__btn[aria-pressed="true"]:hover { background: var(--accent-deep); border-color: var(--accent-deep); color: var(--paper); }
 
@@ -1387,28 +1397,28 @@ body :is(a, button, input, select, textarea):focus-visible { outline: 2px solid 
   border-radius: var(--radius-sm);
   font: inherit;
   font-size: 16px;
-  color-scheme: light;
+  color-scheme: dark;
 }
 .bd-field select {
   appearance: none;
   padding-right: 38px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23241f17' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%239fb4ae' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 14px center;
 }
-.bd-field input:hover, .bd-field select:hover { border-color: #8a7c60; }
+.bd-field input:hover, .bd-field select:hover { border-color: #617b8d; }
 .bd-field input:focus-visible, .bd-field select:focus-visible {
   outline: 2px solid var(--paper-accent);
   outline-offset: 1px;
   border-color: var(--paper-accent);
   background: #ffffff;
 }
-.bd-field input[aria-invalid="true"] { border-color: #b3402e; }
-.bd-field input::placeholder { color: #8f8471; }
+.bd-field input[aria-invalid="true"] { border-color: #e48374; }
+.bd-field input::placeholder { color: #9fb4ae; }
 .bd-qtyrow { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .bd-qtyrow input { flex: 1 1 60px; width: auto; min-width: 0; }
 .bd-unit { flex: 0 0 auto; color: var(--paper-muted); font-size: 14.5px; white-space: nowrap; }
-.bd-error { margin: 2px 0 0; color: #8f2c1d; font-size: 14px; line-height: 1.5; }
+.bd-error { margin: 2px 0 0; color: #e48374; font-size: 14px; line-height: 1.5; }
 .bd-hint { margin: 0; color: var(--paper-muted); font-size: var(--fs-small); line-height: 1.6; }
 .bd-start { justify-self: start; min-width: 240px; min-height: 52px; padding-inline: 34px; font-size: 17px; }
 .bd-status { margin: 0; color: var(--paper-muted); font-size: 13px; line-height: 1.6; }
@@ -1475,7 +1485,7 @@ body :is(a, button, input, select, textarea):focus-visible { outline: 2px solid 
   min-width: 90px;
   height: 8px;
   border-radius: 4px;
-  background: #e4dcc8;
+  background: #263a48;
   overflow: hidden;
 }
 .bd-bar { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--paper-accent); }
@@ -1510,11 +1520,31 @@ body :is(a, button, input, select, textarea):focus-visible { outline: 2px solid 
 /* the lede under the tool no longer reserves a figure column that has no picture */
 .open > .intro-band { grid-template-columns: minmax(0, 1fr); }
 .contact-form-card .field textarea { min-height: 180px; }
-.contact-form-card input::placeholder { color: #8f8471; }
+.contact-form-card input::placeholder { color: #9fb4ae; }
 @media (max-width: 640px) {
   .bd { width: min(1000px, 100% - 24px); padding: 18px 16px; gap: 14px; }
   .bd-start { width: 100%; min-width: 0; }
   .bd-amount { min-width: 150px; }
   .bd-barwrap { min-width: 64px; }
   .bd-money { min-width: 64px; font-size: 14.5px; }
+}
+
+/* --- home snapshot table shares the paper data-table look --- */
+.snap-table { margin: 0; }
+.snap-table figcaption { margin: 10px 0 0; font-size: 13px; line-height: 1.6; color: var(--paper-muted); font-variant-numeric: tabular-nums; }
+.data-table tr.is-unverified :is(td, th) { color: var(--paper-muted); }
+
+/* --- contact page --- */
+.contact-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; max-width: 48em; }
+.contact-list h3 { font-size: 15.5px; font-weight: 600; margin: 0 0 2px; }
+.contact-list p { margin: 0; color: var(--muted); }
+.contact-cannot { max-width: 48em; padding-bottom: var(--space-section); }
+
+/* --- header on a phone: brand + action one row, nav a short row under --- */
+@media (max-width: 720px) {
+  .site-header { padding-block: 8px; }
+  .site-header__inner { flex-wrap: wrap; gap: 2px 16px; }
+  .site-nav { order: 3; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; display: flex; gap: 0 20px; }
+  .site-nav a { line-height: 44px; white-space: nowrap; }
+  .header-cta { margin-inline-start: auto; }
 }

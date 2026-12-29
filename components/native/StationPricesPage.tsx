@@ -64,6 +64,7 @@ function PriceTable({ table }: { table: any }) {
   );
   const rows: any[] = table?.rows ?? [];
   const lastCheckedAt: string | null = table?.lastCheckedAt ?? null;
+  if (!rows.length || !columns.length) return null;
   return (
     <figure className="price-table">
       <div className="ss-scroll">
@@ -81,32 +82,30 @@ function PriceTable({ table }: { table: any }) {
           <tbody>
             {rows.map((row: any, i: number) => {
               const cells: string[] = (row?.cells ?? []).map((c: any) => String(c));
-              const model = cells[0] ?? "";
-              const station = cells[1] ?? "";
-              const inPrice = cells[2] ?? "—";
-              const outPrice = cells[3] ?? "—";
-              const date = cells[4] ?? "";
+              const linkIdx = cells.length - 2;
+              const unverified = Boolean(row?.status && row.status !== "working");
               return (
-                <tr key={row?.recordKey ?? i}>
-                  <th scope="row" className="cell-model">
-                    {model}
-                    {row?.sourceUrl ? (
-                      <a
-                        className="src-link"
-                        href={row.sourceUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        出处
-                      </a>
-                    ) : null}
-                  </th>
-                  <td>{station}</td>
-                  <td>{inPrice}</td>
-                  <td>{outPrice}</td>
-                  <td className="cell-date">
-                    {date ? <time dateTime={date}>{date}</time> : "—"}
-                  </td>
+                <tr key={row?.recordKey ?? i} className={unverified ? "is-unverified" : undefined}>
+                  <th scope="row">{cells[0] ?? ""}</th>
+                  {cells.slice(1).map((cell, j) => {
+                    const colIdx = j + 1;
+                    const isDate = /^\d{4}-\d{2}-\d{2}$/.test(cell);
+                    return (
+                      <td key={j} data-label={columns[colIdx] ?? ""} className={isDate ? "cell-date" : undefined}>
+                        {isDate ? <time dateTime={cell}>{cell}</time> : cell}
+                        {colIdx === linkIdx && row?.sourceUrl ? (
+                          <a
+                            className="src-link"
+                            href={row.sourceUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            出处
+                          </a>
+                        ) : null}
+                      </td>
+                    );
+                  })}
                 </tr>
               );
             })}

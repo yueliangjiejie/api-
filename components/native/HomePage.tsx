@@ -10,7 +10,11 @@ function paragraphs(body?: string) {
   return String(body)
     .split(/\n{2,}/)
     .filter((p) => p.trim() !== "")
-    .map((p, i) => <p key={i}>{p}</p>);
+    .map((p, i) => (
+      <p key={i}>
+        <CopyLine text={p} />
+      </p>
+    ));
 }
 
 function itemText(item: any): { title?: string; body: string } {
@@ -59,6 +63,67 @@ function SectionHead({ id, title, body }: { id: string; title?: string; body?: s
   );
 }
 
+/** One verified-snapshot table: source link beside each checked figure,
+    the whole table's check date stated once under it. Unverified rows
+    read grey with no numbers. On phones the rows restack as cards. */
+function PriceTable({ table }: { table: any }) {
+  if (!table?.rows?.length || !table?.columns?.length) return null;
+  const cols: string[] = table.columns;
+  return (
+    <figure className="snap-table">
+      <div className="ss-scroll">
+        <table className="data-table snap-table__table">
+          <caption>{table.caption}</caption>
+          <thead>
+            <tr>
+              {cols.map((c, i) => (
+                <th key={i} scope="col">
+                  {c}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {table.rows.map((row: any, r: number) => {
+              const unverified = row.status && row.status !== "working";
+              const linkIdx = Array.isArray(row.cells) ? row.cells.length - 2 : -1;
+              return (
+                <tr key={r} className={unverified ? "is-unverified" : undefined}>
+                  {row.cells.map((cell: string, ci: number) => (
+                    <td key={ci} data-label={cols[ci]}>
+                      {ci === linkIdx && row.sourceUrl ? (
+                        <>
+                          {cell}{" "}
+                          <a
+                            className="src-link"
+                            href={row.sourceUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            出处
+                          </a>
+                        </>
+                      ) : (
+                        cell
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      {table.lastCheckedAt ? (
+        <figcaption>
+          表中核对日期统一为{" "}
+          <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>
+        </figcaption>
+      ) : null}
+    </figure>
+  );
+}
+
 export function HomePage({ content, config }: PageProps) {
   const language = config?.language ?? "zh";
   const strings = uiStringsFor(language);
@@ -67,6 +132,8 @@ export function HomePage({ content, config }: PageProps) {
   const ctas: any[] = content?.ctas ?? [];
   const faqSection = sections.find((s: any) => s.id === "faq");
   const bodySections = sections.filter((s: any) => s.id !== "faq");
+  const primaryCta = ctas.find((c: any) => c?.primary && c?.label);
+  const quietCtas = ctas.filter((c: any) => !c?.primary && c?.label && c?.href);
 
   return (
     <div className="site">
@@ -75,19 +142,6 @@ export function HomePage({ content, config }: PageProps) {
         <div className="container open">
           <section className="hero" aria-labelledby="page-title">
             <h1 id="page-title">{content?.h1 ?? content?.title}</h1>
-            {ctas.length ? (
-              <p className="hero__links">
-                {ctas.slice(0, 3).map((cta: any, i: number) => {
-                  const label = cta?.label ?? cta?.text;
-                  const href = cta?.href ?? "#tool";
-                  return (
-                    <a key={i} className="quiet-link" href={href}>
-                      {label}
-                    </a>
-                  );
-                })}
-              </p>
-            ) : null}
           </section>
 
           <section className="band band--tool" id="tool" aria-label={strings.bill.title}>
@@ -109,6 +163,7 @@ export function HomePage({ content, config }: PageProps) {
               <SectionHead id={s.id} title={s.title} body={s.body} />
               {s.steps?.length ? <StepsList steps={s.steps} /> : null}
               {s.items?.length ? <PointList items={s.items} /> : null}
+              {s.table?.rows?.length ? <PriceTable table={s.table} /> : null}
             </div>
           </section>
         ))}
@@ -132,11 +187,25 @@ export function HomePage({ content, config }: PageProps) {
                   </div>
                 ))}
               </dl>
-              <p className="band__end">
-                <a className="quiet-link" href="#tool">
-                  {strings.common.backToTool}
-                </a>
-              </p>
+            </div>
+          </section>
+        ) : null}
+
+        {primaryCta || quietCtas.length ? (
+          <section className="band band--end" aria-label={primaryCta?.label ?? strings.common.backToTool}>
+            <div className="container band__reading">
+              <div className="end-actions">
+                {primaryCta ? (
+                  <a className="btn btn--primary btn--wide" href="#tool">
+                    {primaryCta.label}
+                  </a>
+                ) : null}
+                {quietCtas.map((c: any, i: number) => (
+                  <a key={i} className="quiet-link" href={c.href}>
+                    {c.label}
+                  </a>
+                ))}
+              </div>
             </div>
           </section>
         ) : null}
