@@ -56,7 +56,8 @@ export type UiStrings = {
     errorInput: string;
     errorOutput: string;
     errorBoth: string;
-    errorInvalid: string;
+    errorInInvalid: string;
+    errorOutInvalid: string;
     errorQty: string;
     noResult: string;
     usageLine: string;
@@ -140,7 +141,7 @@ const zh: UiStrings = {
     monthly: "月账单",
     gap: "差额",
     checked: "核对日期",
-    cheapest: "最低",
+    cheapest: "最便宜",
     unverified: "未核对",
     source: "价格出处",
     sources: "各站价格出处",
@@ -150,7 +151,8 @@ const zh: UiStrings = {
     errorInput: "「每月输入 token 数」还没有填。",
     errorOutput: "「每月输出 token 数」还没有填。",
     errorBoth: "「每月输入 token 数」和「每月输出 token 数」两个都要填。",
-    errorInvalid: "两个数都要填 0 或更大的数字。",
+    errorInInvalid: "每月输入 token 数不能为负，要填 0 或更大的数字。",
+    errorOutInvalid: "每月输出 token 数不能为负，要填 0 或更大的数字。",
     errorQty: "「每月生成量」还没有填。",
     noResult: "还没有账单：填好用量，点「计算月账单」。",
     usageLine: "{model}，每月输入 {input} token、输出 {output} token",
@@ -239,7 +241,8 @@ const en: UiStrings = {
     errorInput: "The monthly input token count is missing.",
     errorOutput: "The monthly output token count is missing.",
     errorBoth: "Both the input and the output token counts are needed.",
-    errorInvalid: "Both numbers must be 0 or more.",
+    errorInInvalid: "The monthly input token count can't be negative — enter 0 or more.",
+    errorOutInvalid: "The monthly output token count can't be negative — enter 0 or more.",
     errorQty: "The monthly output is missing.",
     noResult: "No bill yet: fill in the usage, then press the button.",
     usageLine: "{model}, {input} input tokens and {output} output tokens a month",

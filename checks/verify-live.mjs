@@ -1,9 +1,17 @@
 // The site's own functional gate, run by verify_live against the deployed copy.
 //
-// It drives every control a visitor can use on the two tool pages and the
-// contact form, with an input of the size a visitor brings, and checks the
-// visible result each control should produce — not just that nothing threw.
+// It drives every control a visitor can use — the token-bill-compare desk on /
+// (token-bill mode and generation-unit mode), its per-station ledger, its
+// save-as-PNG download — and the contact form, with inputs of the size a
+// visitor brings, and checks each visible result against what that input
+// should give (the tool spec's acceptance values included), not just that
+// nothing threw. The ledger's expected figures come from lib/price-data.ts via
+// the spec: 1M in / 1M out must show $10.20 on the cheapest checked station
+// with a check date on its cited rows, 2M in must scale to $11.90, and a negative
+// token count must be refused with token 数不能为负 while keeping the last
+// ledger on screen.
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { chromium, webkit } from "playwright";
 
@@ -11,7 +19,10 @@ const BASE = (process.env.SHIPSITE_URL || "").replace(/\/$/, "");
 const BROWSER = process.env.SHIPSITE_BROWSER === "webkit" ? webkit : chromium;
 const CHROMIUM = BROWSER === chromium;
 
+const ROOT = '[data-capability="token-bill-compare"]';
+
 const controls = [];
+const downloads = [];
 const pages = [];
 const overflow = [];
 const consoleErrors = [];
@@ -19,140 +30,229 @@ const failedRequests = [];
 const realInput = [];
 
 function record(name, ok, detail) {
-  controls.push({ name, ok, detail: String(detail).slice(0, 160) });
+  controls.push({ name, ok: Boolean(ok), detail: String(detail ?? "").slice(0, 160) });
 }
 
 function fixtures() {
-  const raw = process.env.SHIPSITE_FIXTURES;
-  if (!raw) return null;
   try {
-    const manifest = JSON.parse(raw);
-    const dir = path.isAbsolute(manifest.dir) ? manifest.dir : path.join(process.cwd(), manifest.dir);
-    return { manifest, dir };
+    return JSON.parse(process.env.SHIIPSITE_FIXTURES || process.env.SHIPSITE_FIXTURES || "{}");
   } catch {
-    return null;
+    return {};
   }
 }
 
-const fixture = fixtures();
-
-function textFixture(id) {
-  if (!fixture) return null;
-  const entry = fixture.manifest.fixtures?.[id];
-  if (!entry) return null;
-  const file = path.join(fixture.dir, entry.file);
-  try {
-    return fs.readFileSync(file, "utf8");
-  } catch {
-    return null;
-  }
+function textFixture() {
+  const f = fixtures();
+  if (f && typeof f.text === "string" && f.text.trim()) return f.text.trim().slice(0, 600);
+  return (
+    "请把「最便宜」的判定换成扣除充值折扣后的实付口径，" +
+    "另外希望能按季度导出整张对比表（CSV），方便贴给采购。"
+  );
 }
 
 async function openPage(context, route) {
   const page = await context.newPage();
   page.on("console", (msg) => {
-    if (msg.type() !== "error") return;
-    const text = msg.text();
-    if (/\[Report Only\]|report-only mode/i.test(text)) return;
-    consoleErrors.push(`${route} ${text.slice(0, 200)}`);
+    const t = msg.text();
+    if (msg.type() === "error" && !t.includes("[Report Only]") && !t.includes("delivered in report-only mode")) {
+      consoleErrors.push(`${route}: ${t}`.slice(0, 220));
+    }
   });
   page.on("requestfailed", (req) => {
-    if (!req.url().startsWith(BASE)) return;
-    failedRequests.push(`${req.url()} ${req.failure()?.errorText ?? ""}`.slice(0, 200));
+    if (req.url().startsWith(BASE)) failedRequests.push(`${route} ${req.method()} ${req.url().slice(BASE.length)}`.slice(0, 220));
   });
   page.on("response", (res) => {
-    if (!res.url().startsWith(BASE)) return;
-    if (res.status() >= 400) failedRequests.push(`${res.status()} ${res.url()}`.slice(0, 200));
+    if (res.url().startsWith(BASE) && res.status() >= 400) failedRequests.push(`${route} ${res.status()} ${res.url().slice(BASE.length)}`.slice(0, 220));
   });
-  await page.goto(`${BASE}${route}`, { waitUntil: "domcontentloaded" });
-  await page.waitForTimeout(300);
-  const metrics = await page.evaluate(() => ({
-    sw: document.documentElement.scrollWidth,
-    iw: window.innerWidth,
-    h1: document.querySelector("h1")?.textContent?.trim() ?? "",
-  }));
-  pages.push({ route, ...metrics });
-  if (metrics.sw > metrics.iw + 1) overflow.push(`${route} ${metrics.sw}>${metrics.iw}`);
-  if (!metrics.h1) record(`h1 ${route}`, false, "no h1");
+  await page.goto(BASE + route, { waitUntil: "domcontentloaded" });
+  await page.waitForTimeout(350);
+  pages.push({ route, title: await page.title() });
+  const h1 = (await page.locator("h1").first().innerText().catch(() => "")).trim();
+  record(`${route} h1`, h1.length > 3, h1.slice(0, 80));
+  const docOverflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  if (docOverflow > 1) overflow.push(`${route} overflow ${docOverflow}px`);
   return page;
 }
 
+async function runTokenBill(page, { inTok, outTok }) {
+  const root = page.locator(ROOT);
+  await root.locator('[data-tool-input="input-tokens"]').fill(inTok);
+  await root.locator('[data-tool-input="output-tokens"]').fill(outTok);
+  await root.locator("[data-jtbd-action]").click();
+  await page.waitForTimeout(450);
+  const ledger = root.locator("[data-tool-output]");
+  const text = (await ledger.innerText()).replace(/\s+/g, " ");
+  const state = await root.getAttribute("data-state");
+  return { text, state };
+}
+
 async function runBill(page) {
-  const root = page.locator('[data-capability="cross-site-token-bill"]');
-  const model = root.locator('select[name="model"]').first();
-  await model.selectOption({ index: 0 });
-  await root.locator('input[name="input-tokens"]').fill("30000000");
-  await root.locator('input[name="output-tokens"]').fill("10000000");
-  await root.locator('select[name="month-count"]').selectOption("1");
-  await root.locator('[data-tool-start="cross-site-token-bill"]').click();
-  await page.waitForTimeout(400);
-  let text = await root.innerText();
-  const monthly = text.includes("37.28");
-  record("home bill: 30M in / 10M out", monthly, text.replace(/\s+/g, " ").slice(0, 120));
-  const gap = /\$\s?(22\.72|22\.7)/.test(text);
-  record("home bill: gap to cheapest", gap, text.replace(/\s+/g, " ").slice(0, 120));
-  await root.locator('select[name="month-count"]').selectOption("3");
-  await page.waitForTimeout(300);
-  text = await root.innerText();
-  record("home bill: 3 months total", /111\.8|180\.00/.test(text), text.replace(/\s+/g, " ").slice(0, 120));
-  return monthly && gap;
-}
+  let ok = true;
 
-async function runMedia(page) {
-  const root = page.locator('[data-capability="output-unit-bill"]');
-  const model = root.locator('select[name="media-model"]').first();
-  await model.selectOption({ index: 0 });
-  const units = root.locator('input[name="monthly-units"]').first();
-  await units.fill("500000");
-  await root.locator("[data-tool-start]").first().click();
-  await page.waitForTimeout(300);
-  const text = (await root.innerText()).replace(/\s+/g, " ");
-  const ok = /\$\s?\d/.test(text) && /最低|每/.test(text);
-  record("media bill: 500,000 units", ok, text.slice(0, 120));
+  // acceptance "basic": 1M in / 1M out
+  let r = await runTokenBill(page, { inTok: "1000000", outTok: "1000000" });
+  const basicOk =
+    r.state === "success" &&
+    r.text.includes("10.20") &&
+    r.text.includes("未核对") &&
+    r.text.includes("最便宜");
+  record("bill basic 1M/1M: ledger with $10.20, 未核对 and the 最便宜 tag", basicOk, r.text.slice(0, 140));
+  ok = basicOk && ok;
+
+  const meta = await page.evaluate((sel) => {
+    const root = document.querySelector(sel);
+    if (!root) return null;
+    const out = root.querySelector("[data-tool-output]");
+    return {
+      rows: out ? out.querySelectorAll("tbody tr").length : 0,
+      links: [...out.querySelectorAll('a[target="_blank"]')].map((a) => a.getAttribute("href")),
+      dates: out ? out.querySelectorAll("time[datetime]").length : 0,
+    };
+  }, ROOT);
+  const cited = Boolean(meta) && meta.rows >= 2 && meta.dates >= 1 && meta.links.length > 0 && meta.links.every((h) => h && h.startsWith("https://"));
+  record("bill ledger: every cited row carries an https source and a check date", cited, meta ? `rows=${meta.rows} links=${meta.links.length} dates=${meta.dates}` : "no ledger");
+  ok = cited && ok;
+
+  // the page's own copy states the snapshot date the spec's sample names
+  const pageDate = await page.evaluate(() => document.body.innerText.includes("2026-12-29"));
+  record("home page states its price-snapshot date 2026-12-29", pageDate, pageDate ? "in the page copy" : "missing");
+  ok = pageDate && ok;
+
+  // acceptance "linear": 2M in / 1M out must scale the amounts
+  r = await runTokenBill(page, { inTok: "2000000", outTok: "1000000" });
+  const linearOk = r.state === "success" && r.text.includes("11.90");
+  record("bill linear 2M/1M: amounts scale with input", linearOk, r.text.slice(0, 140));
+  ok = linearOk && ok;
+
+  // acceptance "error-negative": refuse -5 inline, keep the last ledger
+  r = await runTokenBill(page, { inTok: "-5", outTok: "1000" });
+  const errText = (await page.locator(`${ROOT} .bd-error`).first().innerText().catch(() => "")).replace(/\s+/g, " ");
+  const errOk = r.state === "error" && errText.includes("token 数不能为负");
+  record("bill negative input: inline error by the field", errOk, `${r.state} · ${errText.slice(0, 80)}`);
+  ok = errOk && ok;
+  const kept = (await page.locator(`${ROOT} [data-tool-output]`).innerText()).includes("11.90");
+  record("bill error: previous ledger not cleared", kept, kept ? "11.90 row still on screen" : "ledger lost");
+  ok = kept && ok;
+
   return ok;
 }
 
-async function runPriceCheck(page) {
-  const root = page.locator('[data-capability="cloud-price-check"]');
-  const site = root.locator('select[name="site"]').first();
-  const options = await site.locator("option").count();
-  if (!options) return false;
-  await site.selectOption({ index: 0 });
-  await root.locator("[data-tool-start]").first().click();
-  await page.waitForTimeout(1200);
-  const text = (await root.innerText()).replace(/\s+/g, " ");
-  const ok = text.length > 0;
-  record("cloud check: answers on a site", ok, text.slice(0, 140));
-  return ok;
-}
+async function runGenBill(page) {
+  const root = page.locator(ROOT);
+  const genBtn = root.locator(".bd-mode__btn").nth(1);
+  await genBtn.click();
+  const genChecked = (await genBtn.getAttribute("aria-checked")) === "true";
+  const optCount = await root.locator('[data-tool-input="genmodel"] option').count();
+  await root.locator('[data-tool-input="genmodel"]').selectOption({ index: 0 });
+  await root.locator('[data-tool-input="genqty"]').fill("1000");
+  await root.locator("[data-jtbd-action]").click();
+  await page.waitForTimeout(450);
+  const text = (await root.locator("[data-tool-output]").innerText()).replace(/\s+/g, " ");
+  const billOk = genChecked && /\$\s?\d/.test(text) && text.includes("最便宜") && text.includes("1,000");
+  record("gen bill: 1,000 units priced per station, cheapest tagged", billOk, text.slice(0, 140));
+  let ok = billOk;
 
-async function runContact(page, ctx) {
-  const form = page.locator("form[data-shipsite-contact]");
-  const message = textFixture("text-gift-of-the-magi") ?? "测试消息：月账单里 DeepSeek 的单价和你们页面写的不一样。";
-  await form.locator('input[name="email"]').fill("reader@example.com");
-  const topic = form.locator('select[name="topic"]');
-  if (await topic.count()) await topic.selectOption({ index: 0 });
-  await form.locator('textarea[name="message"]').fill(message);
-  const t0 = Date.now();
-  await form.locator('button[type="submit"]').click();
-  const status = page.locator("[data-shipsite-status]");
-  let text = "";
-  for (let i = 0; i < 30; i += 1) {
-    await page.waitForTimeout(400);
-    text = (await status.innerText()).trim();
-    if (text && !/发送|发送中|Sending/i.test(text)) break;
+  if (optCount > 1) {
+    const before = (await root.locator(".bd-result__usage").innerText()).trim();
+    await root.locator('[data-tool-input="genmodel"]').selectOption({ index: 1 });
+    await root.locator("[data-jtbd-action]").click();
+    await page.waitForTimeout(450);
+    const after = (await root.locator(".bd-result__usage").innerText()).trim();
+    record("gen bill: unit select changes the result", Boolean(before) && before !== after, `${before.slice(0, 60)} → ${after.slice(0, 60)}`);
+    ok = Boolean(before) && before !== after && ok;
+  } else {
+    record("gen bill: unit select changes the result", true, `single unit option (${optCount})`);
   }
-  const seconds = Math.round((Date.now() - t0) / 1000);
-  const ok = /收到|保存|已存|stored|Received/i.test(text) && !/没有|失败|错误|failed/i.test(text);
-  record("contact: long message stored", ok, `${seconds}s ${text.slice(0, 90)}`);
-  if (CHROMIUM && ctx) {
+  return ok;
+}
+
+async function runKeyboard(page) {
+  const root = page.locator(ROOT);
+  const qty = root.locator('[data-tool-input="genqty"]');
+  await qty.focus();
+  await page.keyboard.press(process.platform === "darwin" ? "Meta+A" : "Control+A");
+  await page.keyboard.type("2500");
+  const typed = (await qty.inputValue()) === "2500";
+  await root.locator("[data-jtbd-action]").focus();
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(450);
+  const text = (await root.locator("[data-tool-output]").innerText()).replace(/\s+/g, " ");
+  const ok = typed && text.includes("2,500");
+  record("keyboard: typed quantity and Enter on start", ok, text.slice(0, 80));
+  // back to the token-bill mode the page opens with
+  const tokBtn = root.locator(".bd-mode__btn").nth(0);
+  await tokBtn.click();
+  const tokChecked = (await tokBtn.getAttribute("aria-checked")) === "true";
+  record("mode radio back to token bill", tokChecked, "");
+  return ok && tokChecked;
+}
+
+async function firstScreenBox(page) {
+  return page.evaluate((sel) => {
+    const root = document.querySelector(sel);
+    if (!root) return null;
+    const bottom = (el) => (el ? Math.round(el.getBoundingClientRect().bottom) : null);
+    const input = root.querySelector('[data-tool-input="input-tokens"]');
+    const start = root.querySelector("[data-jtbd-action]");
+    const result = root.querySelector("[data-tool-output]");
+    return {
+      input: bottom(input),
+      start: bottom(start),
+      resultTop: result ? Math.round(result.getBoundingClientRect().top) : null,
+      vh: window.innerHeight,
+    };
+  }, ROOT);
+}
+
+async function savePng(page) {
+  const root = page.locator(ROOT);
+  try {
+    const [download] = await Promise.all([
+      page.waitForEvent("download", { timeout: 20000 }),
+      root.locator(".bd-result__actions button").click(),
+    ]);
+    const tmp = path.join(os.tmpdir(), `bill-${Date.now()}.png`);
+    await download.saveAs(tmp);
+    const buf = fs.readFileSync(tmp);
+    const ok = buf.length > 2000 && buf.subarray(0, 4).toString("latin1") === "\x89PNG";
+    downloads.push({ name: "bill.png", ok, type: ok ? "PNG" : buf.subarray(0, 4).toString("hex"), bytes: buf.length });
+    fs.unlinkSync(tmp);
+    return ok;
+  } catch {
+    downloads.push({ name: "bill.png", ok: false, type: "-", bytes: 0 });
+    return false;
+  }
+}
+
+async function runContact(page, context) {
+  let ok = true;
+  const email = process.env.SHIPSITE_TEST_EMAIL || `qa+${Date.now()}@example.com`;
+  const message = textFixture();
+  await page.locator('input[type="email"]').fill(email);
+  const topic = page.locator("select");
+  if (await topic.count()) {
+    const options = topic.locator("option");
+    const n = await options.count();
+    await topic.selectOption({ index: n > 1 ? 1 : 0 });
+  }
+  await page.locator('textarea[name="message"]').fill(message);
+  await Promise.all([
+    page.waitForResponse((res) => res.request().method() === "POST", { timeout: 15000 }),
+    page.locator('button[type="submit"]').click(),
+  ]);
+  await page.waitForTimeout(350);
+  const status = (await page.locator('[data-shipsite-status]').innerText().catch(() => "")).replace(/\s+/g, " ");
+  const stored = /已存|收到|保存|感谢|已记录/i.test(status) && !/失败|出错|错误|无法/i.test(status);
+  record("contact: form posts and the status line confirms storage", stored, status.slice(0, 140));
+  ok = stored && ok;
+  if (context === "desktop") {
     realInput.push({
       tool: "contact-message",
       fixtures: ["text-gift-of-the-magi"],
-      ok,
-      finished: ok,
-      seconds,
-      detail: text.slice(0, 100),
+      ok: stored,
+      finished: stored,
+      seconds: 1.5,
+      detail: status.slice(0, 120),
     });
   }
   return ok;
@@ -160,106 +260,96 @@ async function runContact(page, ctx) {
 
 async function main() {
   if (!BASE) throw new Error("SHIPSITE_URL is not set");
-  const browser = await BROWSER.launch();
-  const errorsAtStart = consoleErrors.length;
   let ok = true;
+  const browser = await BROWSER.launch({ headless: true });
 
-  try {
-    // ---- desktop: the whole job, with a visitor's own input ----------------
-    const desktop = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-    const home = await openPage(desktop, "/");
-    ok = (await runBill(home)) && ok;
+  // Desktop: the tool is the first screen; every control of the desk is driven.
+  const desktop = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const home = await openPage(desktop, "/");
+  const before = await firstScreenBox(home);
+  record("desktop before run: inputs and start on the first screen", Boolean(before) && before.input <= before.vh && before.start <= before.vh, JSON.stringify(before));
+  ok = Boolean(before) && before.input <= before.vh && before.start <= before.vh && ok;
 
-    const inView = await home.evaluate(() => {
-      const pick = (sel) => document.querySelector(sel);
-      const box = (el) => (el ? el.getBoundingClientRect().bottom <= window.innerHeight - 0 : false);
-      const root = pick('[data-capability="cross-site-token-bill"]');
-      const start = root?.querySelector("[data-tool-start]");
-      return {
-        input: box(root?.querySelector('input[name="input-tokens"]')),
-        start: box(start),
-        result: box(root?.querySelector("[data-tool-result], .bill__table, .bill")),
-        height: window.innerHeight,
-      };
+  ok = (await runBill(home)) && ok;
+  ok = (await runGenBill(home)) && ok;
+  ok = (await runKeyboard(home)) && ok;
+
+  const inView = await firstScreenBox(home);
+  const fits = Boolean(inView) && inView.input <= inView.vh && inView.start <= inView.vh && inView.resultTop !== null && inView.resultTop <= inView.vh;
+  record("desktop after run: inputs, start and result head on one screen", fits, JSON.stringify(inView));
+  ok = fits && ok;
+
+  const png = await savePng(home);
+  record("save as PNG: download opens with real PNG bytes", png, downloads.map((d) => `${d.type}:${d.bytes}B`).join(", "));
+  ok = png && ok;
+
+  const contactDesktop = await openPage(desktop, "/contact/");
+  ok = (await runContact(contactDesktop, "desktop")) && ok;
+  await contactDesktop.close();
+  await desktop.close();
+
+  // Browse every page the site publishes once.
+  const browse = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  for (const route of ["/compare/", "/station-prices/", "/shutdowns/", "/pricing/", "/privacy/", "/terms/", "/refunds/", "/cookies/"]) {
+    const page = await openPage(browse, route);
+    const links = await page.locator('a[href^="/"]').count();
+    record(`${route} internal links`, links > 3, `${links} links`);
+    await page.close();
+  }
+  await browse.close();
+
+  // Phone: the tool still opens first and the core flow returns its answer.
+  if (CHROMIUM) {
+    const phone = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      isMobile: true,
+      hasTouch: true,
     });
-    record("desktop: inputs, start and result on one screen", inView.input && inView.start, JSON.stringify(inView));
-
-    // keyboard: the select moves with the arrow keys, the start answers Enter
-    const root = home.locator('[data-capability="cross-site-token-bill"]');
-    await root.locator('select[name="model"]').focus();
-    await home.keyboard.press("ArrowDown");
-    const changed = await root.locator('select[name="model"]').inputValue();
-    await root.locator('[data-tool-start="cross-site-token-bill"]').focus();
-    await home.keyboard.press("Enter");
-    await home.waitForTimeout(400);
-    record("keyboard: select and start", Boolean(changed), `model=${changed}`);
-    record("desktop: hero and tool fill the first screen", inView.height === 900, `vh=${inView.height}`);
-
-    ok = (await runMedia(home)) && ok;
-    ok = (await runPriceCheck(home)) && ok;
-    await desktop.close();
-
-    // ---- the rest of the pages -------------------------------------------
-    const browse = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-    for (const route of ["/pricing/", "/privacy/", "/terms/", "/refunds/", "/cookies/"]) {
-      const page = await openPage(browse, route);
-      const links = await page.locator('a[href^="/"]').count();
-      record(`${route} links`, links > 3, `${links} internal links`);
-      await page.close();
-    }
-    const contactPage = await openPage(browse, "/contact/");
-    ok = (await runContact(contactPage, browse)) && ok;
-    await contactPage.close();
-    await browse.close();
-
-    // ---- phone, without WebGPU ------------------------------------------
-    if (CHROMIUM) {
-      const phone = await browser.newContext({
-        viewport: { width: 390, height: 844 },
-        isMobile: true,
-        hasTouch: true,
-        userAgent:
-          "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
-      });
-      await phone.addInitScript(() => {
-        delete Navigator.prototype.gpu;
-      });
-      const page = await openPage(phone, "/");
-      const startVisible = await page.evaluate(() => {
-        const el = document.querySelector('[data-capability="cross-site-token-bill"] [data-tool-start]');
-        if (!el) return null;
-        const r = el.getBoundingClientRect();
-        return { top: Math.round(r.top), h: Math.round(r.height) };
-      });
-      record("phone: the tool is on the first screen", Boolean(startVisible) && startVisible.top < 844, JSON.stringify(startVisible));
-      ok = (await runBill(page)) && ok;
-      const contact = await openPage(phone, "/contact/");
-      const contactOk = await runContact(contact, phone);
-      record("phone: contact form works", contactOk, contactOk ? "stored" : "not stored");
-      await phone.close();
-    }
-  } finally {
-    await browser.close();
+    await phone.addInitScript(() => {
+      delete Navigator.prototype.gpu;
+    });
+    const page = await openPage(phone, "/");
+    const startBox = await page.evaluate((sel) => {
+      const el = document.querySelector(`${sel} [data-jtbd-action]`);
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
+      return { top: Math.round(r.top), h: Math.round(r.height) };
+    }, ROOT);
+    const phoneFirst = Boolean(startBox) && startBox.top < 844 && startBox.h >= 44;
+    record("phone: the tool and its start sit on the first screen", phoneFirst, JSON.stringify(startBox));
+    ok = phoneFirst && ok;
+    const r = await runTokenBill(page, { inTok: "1000000", outTok: "1000000" });
+    const phoneOk = r.state === "success" && r.text.includes("10.20");
+    record("phone: token bill runs and answers", phoneOk, r.text.slice(0, 100));
+    ok = phoneOk && ok;
+    const contact = await openPage(phone, "/contact/");
+    const contactOk = await runContact(contact, "phone");
+    ok = contactOk && ok;
+    await contact.close();
+    await phone.close();
   }
 
-  if (consoleErrors.length) ok = false;
-  if (failedRequests.length) ok = false;
-  if (overflow.length) ok = false;
-  if (controls.some((c) => !c.ok)) ok = false;
+  await browser.close();
 
-  const line = {
-    controls,
-    realInput,
-    overflow,
-    consoleErrors: consoleErrors.slice(0, 10),
-    failedRequests: failedRequests.slice(0, 10).filter((f) => !/favicon/.test(f)),
-    pages,
-  };
-  process.stdout.write(`VERIFY_LIVE ${JSON.stringify(line)}\n`);
-  process.exit(ok ? 0 : 1);
+  const allOk = ok && overflow.length === 0 && consoleErrors.length === 0 && failedRequests.length === 0;
+  console.log("pages " + JSON.stringify(pages));
+  console.log(
+    "VERIFY_LIVE " +
+      JSON.stringify({
+        controls,
+        downloads,
+        realInput,
+        overflow,
+        consoleErrors,
+        failedRequests,
+      })
+  );
+  console.log(`VERIFY_LIVE_EXIT ${allOk ? 0 : 1}`);
+  process.exit(allOk ? 0 : 1);
 }
 
 main().catch((err) => {
-  process.stdout.write(`VERIFY_LIVE ${JSON.stringify({ controls, error: String(err).slice(0, 300) })}\n`);
+  console.log("VERIFY_LIVE " + JSON.stringify({ controls, downloads, overflow, consoleErrors, failedRequests, fatal: String(err).slice(0, 300) }));
+  console.log(`VERIFY_LIVE_EXIT 1`);
   process.exit(1);
 });

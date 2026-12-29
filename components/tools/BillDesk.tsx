@@ -55,8 +55,8 @@ export default function BillDesk({ strings }: { strings: UiStrings["bill"] }) {
       const outBad = outMissing || !Number.isFinite(outNum) || outNum < 0;
       setQtyError(null);
       if (inBad || outBad) {
-        setInTokError(inMissing ? strings.errorInput : strings.errorInvalid);
-        setOutTokError(outMissing ? strings.errorOutput : strings.errorInvalid);
+        setInTokError(inMissing ? strings.errorInput : strings.errorInInvalid);
+        setOutTokError(outMissing ? strings.errorOutput : strings.errorOutInvalid);
         setState("error");
         return;
       }
@@ -173,12 +173,12 @@ export default function BillDesk({ strings }: { strings: UiStrings["bill"] }) {
   const unitWord = strings[UNIT_WORD_KEY[unitId]];
 
   return (
-    <div className="bd" data-capability="token-bill" data-also="gen-bill" data-operation="bill" data-state={state}>
-      <div className="bd-mode" role="group" aria-label={strings.modeLabel}>
-        <button type="button" className="bd-mode__btn" aria-pressed={mode === "tok"} onClick={() => setMode("tok")}>
+    <div className="bd" data-capability="token-bill-compare" data-also="token-bill gen-bill" data-operation="bill" data-state={state}>
+      <div className="bd-mode" role="radiogroup" aria-label={strings.modeLabel}>
+        <button type="button" className="bd-mode__btn" role="radio" aria-checked={mode === "tok"} onClick={() => setMode("tok")}>
           {strings.modeToken}
         </button>
-        <button type="button" className="bd-mode__btn" aria-pressed={mode === "gen"} onClick={() => setMode("gen")}>
+        <button type="button" className="bd-mode__btn" role="radio" aria-checked={mode === "gen"} onClick={() => setMode("gen")}>
           {strings.modeGen}
         </button>
       </div>
@@ -188,7 +188,7 @@ export default function BillDesk({ strings }: { strings: UiStrings["bill"] }) {
           <label htmlFor="intok">{strings.inputTokens}</label>
           <input
             id="intok"
-            data-tool-input="intok"
+            data-tool-input="input-tokens"
             type="number"
             inputMode="numeric"
             min={0}
@@ -214,7 +214,7 @@ export default function BillDesk({ strings }: { strings: UiStrings["bill"] }) {
           <label htmlFor="outtok">{strings.outputTokens}</label>
           <input
             id="outtok"
-            data-tool-input="outtok"
+            data-tool-input="output-tokens"
             type="number"
             inputMode="numeric"
             min={0}
