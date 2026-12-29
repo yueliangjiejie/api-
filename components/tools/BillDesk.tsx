@@ -299,7 +299,12 @@ export default function BillDesk({ strings }: { strings: UiStrings["bill"] }) {
       </button>
       <p className="bd-status">{strings.statusLine}</p>
 
-      <div ref={resultRef} className="bd-result" data-tool-output aria-live="polite" hidden={!ledger}>
+      <div ref={resultRef} className="bd-result" data-tool-output aria-live="polite" hidden={!ledger && state !== "error"}>
+        {state === "error" ? (
+          <p className="bd-error" role="alert">
+            {[inTokError, outTokError, qtyError].filter(Boolean).join(" ")}
+          </p>
+        ) : null}
         {ledger ? (
           <>
             <h3 className="bd-result__title">{ledger.title}</h3>
