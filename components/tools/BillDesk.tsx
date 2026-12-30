@@ -173,7 +173,23 @@ export default function BillDesk({ strings }: { strings: UiStrings["bill"] }) {
         </div>
             </form>
 
-      <div ref={resultRef} className="bd-result" data-tool-output aria-live="polite" hidden={!bill}>
+      <div
+        ref={resultRef}
+        className="bd-result"
+        data-tool-output
+        aria-live="polite"
+        role="status"
+        hidden={!bill && state !== "error"}
+      >
+        {!bill && state === "error" ? (
+          <div className="bd-ledger bd-ledger--error">
+            <p className="bd-result__error">
+              {inErr && outErr
+                ? `${inErr} ${outErr}`
+                : (inErr ?? outErr ?? "")}
+            </p>
+          </div>
+        ) : null}
         {bill ? (
           <div className="bd-ledger">
             <h3 className="bd-result__title">{strings.outputLabel}</h3>

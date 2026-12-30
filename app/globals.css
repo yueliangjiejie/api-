@@ -1423,6 +1423,7 @@ body :is(a, button, input, select, textarea):focus-visible { outline: 2px solid 
   to { opacity: 1; transform: none; }
 }
 .bd-result__title { margin: 0; font-size: 19px; }
+  .bd-result__error { margin: 0; color: var(--bad); font-size: 15px; line-height: 1.6; }
 .bd-result__usage { margin: 2px 0 0; color: var(--paper-muted); font-size: 14px; line-height: 1.6; }
 .bd-rows { margin: 12px 0 0; padding: 0; list-style: none; display: grid; }
 .bd-row {
