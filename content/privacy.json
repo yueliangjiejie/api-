@@ -1,34 +1,34 @@
 {
-  "title": "隐私政策：免 cookie 聚合统计，不采集内容 — API 聚合网站",
-  "description": "API 聚合网站的隐私政策：价格计算在浏览器本地完成，所填 token 数不上传；统计免 cookie 聚合，不采集提问与内容。",
+  "title": "隐私政策 — API 聚合网站",
+  "description": "API 聚合网站 的隐私政策：数据实践、承诺与联系方式。",
   "h1": "隐私政策",
-  "heroText": "",
+  "heroText": "本页说明 API 聚合网站 的隐私政策。最后更新见页脚版权年份；实践如有变更会先更新本页。",
   "ctas": [],
   "sections": [
     {
-      "id": "who-we-are",
-      "title": "本站是谁",
-      "body": "API 聚合网站是一个由站长独立运营的第三方信息站，发布聚合平台的[价格快照](/station-prices/)与[关停记录](/shutdowns/)。本页说明这个网站收集什么、不收集什么。"
+      "id": "data-categories",
+      "title": "我们收集哪些数据",
+      "body": "本站处理以下类别的数据：What a visitor gives the tool (files, text, settings)（来源：the visitor；用途：to do the job the visitor asked for；保留：only for the request; not kept after it unless the visitor saves it；处理方：the visitor's own browser, or gemini-flash-class for the paid tools that run on a server；法律依据：contract）；Account email（来源：the visitor, at sign-in；用途：sign-in, purchases and the receipts and notices that go with them；保留：while the account is open, then deleted on request；处理方：the site's sign-in provider；法律依据：contract）；Payment details（来源：the visitor, at checkout；用途：to take payment；保留：held by the payment provider, never by this site；处理方：the hosted payment provider；法律依据：contract）。超出所述范围的个人数据不会被收集。 为了解哪些页面对访客有用，正式站会以汇总方式统计页面浏览和点击次数。统计不使用 Cookie、不使用访客或会话标识、不读取或写入你设备上的任何存储，各次记录互不关联，也无法关联到你本人；浏览器发送“请勿跟踪”或“全球隐私控制”信号时不会被统计。"
     },
     {
-      "id": "calculator",
-      "title": "计算在浏览器里完成",
-      "body": "价格计算器只在你自己的浏览器里运行：你填写的每月输入与输出 token 数在页面上乘以随页面打包的各家单价，得出估算月账单。这些数字不上传，我们不存档，也不与任何第三方共享。"
+      "id": "processors",
+      "title": "数据处理方",
+      "body": "处理这些数据的一方：the visitor's own browser, or gemini-flash-class for the paid tools that run on a server：What a visitor gives the tool (files, text, settings)；the site's sign-in provider：Account email；the hosted payment provider：Payment details。除此之外，数据不会提供给其他任何一方。"
     },
     {
-      "id": "statistics",
-      "title": "免 cookie 的聚合统计",
-      "body": "为了知道哪些页面有人看，本站使用免 cookie 的聚合统计：只记录匿名化的页面访问计数，不建立个人档案，不记录你在页面里填写的任何内容，也不用于跨站跟踪。"
+      "id": "retention",
+      "title": "数据保留",
+      "body": "各类数据的保留期限：What a visitor gives the tool (files, text, settings)：only for the request; not kept after it unless the visitor saves it；Account email：while the account is open, then deleted on request；Payment details：held by the payment provider, never by this site。期限届满后数据会被删除。"
     },
     {
-      "id": "third-parties",
-      "title": "第三方",
-      "body": "本站不嵌入需要个人数据的第三方服务。点击页面上的来源链接会离开本站，到达各平台自己的页面，之后的数据处理由对方按其自己的隐私政策进行，与本站无关。"
+      "id": "rights-contact",
+      "title": "你的权利",
+      "body": "你有权了解、更正或要求删除与你相关的数据。通过本站页面提供的联系渠道提出请求，运营者会在合理时限内回应。"
     },
     {
-      "id": "changes-contact",
-      "title": "政策变更与联系",
-      "body": "本页如有实质变更，我们会在此更新并注明生效日期。对本政策的疑问或删除请求，请通过[联系页面](/contact/)的留言表单提出，说明涉及的页面即可。"
+      "id": "non-affiliation",
+      "title": "非官方声明",
+      "body": "本站是独立的非官方资料站，与其所介绍的产品或商标持有者无从属、赞助或背书关系。所有商标归其各自持有者所有。"
     },
     {
       "id": "your-files",
@@ -38,6 +38,8 @@
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@type": "WebPage",
+    "name": "隐私政策",
+    "dateModified": "2026-12-30"
   }
 }

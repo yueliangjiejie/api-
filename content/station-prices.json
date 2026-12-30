@@ -1,140 +1,135 @@
 {
   "title": "聚合平台价格快照：每家的核对日期与来源",
-  "description": "聚合平台价格快照：每家的计费方式、核对日期与来源链接一目了然，未经核对的价格显示「未核对」，不给数字。",
-  "h1": "平台价格快照：每家的核对日期与来源",
-  "heroText": "这页把各家聚合平台公布的价格收进一份价格快照：每条带核对日期和来源链接，你能看出哪条价是哪天、从哪个页面核对的。要按自己的用量算具体金额，用首页的月账单对比工具。",
+  "description": "API 聚合平台价格快照明细：每家的计费方式、核对日期与来源链接，附我们的查价方法与对账步骤。",
+  "h1": "聚合平台价格快照与价格明细",
+  "heroText": "这一页是本站价格数据的台账：哪家平台、什么计费方式、哪天核对的、出处在哪。任何一栏没有核对到的数字，宁可不写。",
   "ctas": [
     {
-      "label": "算我的月账单",
+      "label": "用计算器套用这些单价",
       "href": "/",
       "primary": true
+    },
+    {
+      "label": "看平台对比",
+      "href": "/compare/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "snapshot-list",
-      "title": "已核对的快照",
-      "body": "下表是目前核对过的平台。核对于 2026-12-29 完成，来源是各平台自己的公布页面。",
+      "id": "snapshot-table",
+      "title": "价格快照",
+      "body": "不是每家的定价都以「每百万 token」标价：按积分或按套餐计费的平台，我们在复核出折算口径后才给数字，之前一律标「未核对」。",
       "table": {
-        "caption": "聚合平台价格快照",
+        "caption": "核对日期即本站最后一次打开该定价页确认内容的日期",
         "columns": [
           "平台",
-          "公布的计费方式",
+          "公开定价方式",
+          "单价（每百万 token）",
           "核对日期",
-          "状态"
+          "来源"
         ],
         "rows": [
           {
             "cells": [
-              "302.ai",
-              "按量付费，按厂商与模型分别计价",
-              "2026-12-29",
-              "working"
+              "apipick",
+              "按量积分，$1 = 1,000 积分，仅 HTTP 200 计费",
+              "按端点计分，未核对到每百万 token 折算价",
+              "2026-12-30",
+              "apipick.com/pricing"
             ],
             "status": "working",
-            "recordKey": "302-ai-payg",
+            "recordKey": "apipick-snapshot",
             "evidenceRefs": [
-              "ev_057"
+              "ev_049"
             ],
-            "observedAt": "2026-12-29",
-            "sourceUrl": "https://302.ai/"
-          },
-          {
-            "cells": [
-              "ithy.com",
-              "免费档 + Pro 订阅，Pro 含每月 100 美元 API 额度",
-              "2026-12-29",
-              "working"
-            ],
-            "status": "working",
-            "recordKey": "ithy-subscription",
-            "evidenceRefs": [
-              "ev_053"
-            ],
-            "observedAt": "2026-12-29",
-            "sourceUrl": "https://ithy.com/pricing"
-          },
-          {
-            "cells": [
-              "apipick.com",
-              "积分按量计费，1 美元 = 1,000 积分，积分不过期",
-              "2026-12-29",
-              "working"
-            ],
-            "status": "working",
-            "recordKey": "apipick-credits",
-            "evidenceRefs": [
-              "ev_056"
-            ],
-            "observedAt": "2026-12-29",
+            "observedAt": "2026-12-30",
             "sourceUrl": "https://apipick.com/pricing"
+          },
+          {
+            "cells": [
+              "302.AI",
+              "定价页已读取，具体单价待复核",
+              "未核对",
+              "2026-12-30",
+              "302.ai/pricing/"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "302ai-snapshot",
+            "observedAt": "2026-12-30",
+            "sourceUrl": "https://302.ai/pricing/"
+          },
+          {
+            "cells": [
+              "ithy",
+              "订阅制，Pro 档含每月 $100 API 额度",
+              "按订阅套餐，未核对到每百万 token 折算价",
+              "2026-12-30",
+              "ithy.com/pricing"
+            ],
+            "status": "working",
+            "recordKey": "ithy-snapshot",
+            "evidenceRefs": [
+              "ev_045"
+            ],
+            "observedAt": "2026-12-30",
+            "sourceUrl": "https://ithy.com/pricing"
           }
         ],
-        "lastCheckedAt": "2026-12-29"
+        "lastCheckedAt": "2026-12-30"
       }
     },
     {
-      "id": "how-to-read",
-      "title": "一条快照怎么读",
-      "body": "每条快照只承诺「核对当日、来源页面上是什么」，不承诺价格此后不变。",
+      "id": "method",
+      "title": "查价方法",
+      "body": "本站核对一次平台价格，按固定四步走，结果才进快照表。",
       "steps": [
         {
-          "title": "看计费方式",
-          "body": "先分清这家是按 token 按量计费、月订阅还是积分制，这决定你的用量怎么折算成账单。"
+          "title": "打开官方定价页",
+          "body": "只认平台自己公布的定价页，不用第三方转述的价格；每行快照都带出处链接。"
         },
         {
-          "title": "看核对日期",
-          "body": "核对日期是我们读取来源页面的日期。超过 30 天的快照标记待复核；价格变动后我们重新核对并更新日期。"
+          "title": "记录计费单位",
+          "body": "每百万 token、按积分还是按套餐，单位不同就没法直接比；统一折算口径后再进计算器。"
         },
         {
-          "title": "看状态",
-          "body": "working 表示核对当日价格在来源页面可读；unconfirmed 表示当时没有读到可靠数字。未经核对的站显示「未核对」，不给数字。"
+          "title": "用调用日志对账",
+          "body": "已有账号的话，用平台控制台的调用日志把实际用量和账单对一遍，确认单价适用于你调的端点。"
+        },
+        {
+          "title": "记下核对日期",
+          "body": "平台调价不提前通知，快照表的核对日期就是数据的保质期；计算器里每个金额旁也显示同一日期。"
         }
       ]
     },
     {
-      "id": "per-token",
-      "title": "每百万 token 单价在哪",
-      "body": "按 token 计费的平台的每百万 token 单价，随首页对比工具逐家打包。输入你的每月输入与输出 token 数，逐站算出月账单，每个金额旁标注来源链接与核对日期。",
-      "items": [
-        {
-          "title": "没核对的站怎么办",
-          "body": "这一层单价我们逐条核对后才给数字；尚未核对的站，工具里显示「未核对」。"
-        },
-        {
-          "title": "订阅制与积分制为何不折算",
-          "body": "ithy.com 按月订阅，apipick.com 按积分扣次，折算成单价需要先假设用量，因此快照里只记录它们的公布结构，不折算。"
-        }
-      ]
+      "id": "corrections",
+      "title": "发现价格变了？",
+      "body": "如果你看到某家平台调价而表里还是旧数字，欢迎通过[联系页](/contact/)纠错，附上定价页链接即可；我们复核后更新该行与核对日期。"
     }
   ],
   "faq": [
     {
-      "question": "发现某家平台的价格和快照不一致怎么办？",
-      "answer": "以平台自己页面当时公布的价格为准。请通过[联系页](/contact/)告诉我们平台名、你看到的价格和你看到它的日期，我们复核后更新快照并标注新的核对日期。"
+      "question": "「未核对」是什么意思？",
+      "answer": "表示我们还没在平台官方定价页上复核到可引用的该栏数字。标「未核对」的行和计算器里的对应站点都不给金额，避免用过期或转述的价格误导预算。"
     },
     {
-      "question": "快照覆盖哪些平台？",
-      "answer": "只收录我们核对过来源页面的平台，宁缺毋滥：核对不了的价格不上表。已核对的见上表；如果你在用一家表里没有的平台，也欢迎提交复核请求。"
+      "question": "快照多久更新一次？",
+      "answer": "在有同口径新数据时更新，不做定时改稿；每次更新改对应行的金额与核对日期，历史出处链接保留。"
+    },
+    {
+      "question": "怎么核对平台价格最省事？",
+      "answer": "直接看平台官方定价页确认计费单位，再用控制台的调用日志核对自己的实际用量与账单。本页的查价方法一节有完整四步。"
+    },
+    {
+      "question": "这些单价可以直接用于我的账单预算吗？",
+      "answer": "可以，但以核对日期为准：快照只是那天的读数，平台随时可能调价。要按你自己的 token 数算月账单，用[首页价格计算器](/)更直接。"
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "headline": "平台价格快照：每家的核对日期与来源",
-        "author": {
-          "@type": "Organization",
-          "name": "API 聚合网站"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "API 聚合网站"
-        },
-        "datePublished": "2026-12-29",
-        "about": "聚合平台价格快照与核对方法"
-      }
-    ]
+    "@type": "Article",
+    "headline": "聚合平台价格快照与价格明细",
+    "inLanguage": "zh-CN"
   }
 }

@@ -1,194 +1,250 @@
 {
   "title": "API 聚合网站收费：聚合平台价格快照与计费方式",
-  "description": "聚合平台怎么收费：按量计费、订阅、余额充值三种计费模式，配每家的价格快照与核对日期。先看核对价，再选平台。",
-  "h1": "价格快照：API 聚合平台怎么收费，每家多少钱",
-  "heroText": "API 聚合网站不卖会员，也不代充值：这页讲清聚合平台的收费方式，并把每家公布的价格做成带核对日期的[价格快照](/station-prices/)，供你在充值前核对。想在算清自己用量要花多少钱后再决定，直接用首页的月账单对比工具。",
+  "description": "API 聚合网站的核价额度怎么买：免费试用、一次性核价包与核价月卡、核价工作室的价格、有效期与取消方式，一次看全。",
+  "h1": "API 聚合网站收费与价格快照",
+  "heroText": "这里的核价额度给两类人：想把几家聚合平台的每月账单一次算清的开发者，和需要反复核价、比价的团队。先免费试用，用量上来再选一次性包或按月订阅。",
   "ctas": [
     {
-      "label": "去核对各平台价格",
-      "href": "/station-prices/",
+      "label": "免费算一次",
+      "href": "/",
       "primary": true
     },
     {
-      "label": "算我的月账单",
+      "label": "登录领每月额度",
       "href": "/",
-      "primary": false
+      "primary": false,
+      "action": "google_login"
+    },
+    {
+      "label": "买 40 次核价包",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "plan-pack-40",
+      "provider": "stripe"
+    },
+    {
+      "label": "买 250 次核价包",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "plan-pack-250",
+      "provider": "stripe"
+    },
+    {
+      "label": "买 1200 次核价包",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "plan-pack-1200",
+      "provider": "stripe"
+    },
+    {
+      "label": "订阅核价月卡",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "plan-monthly",
+      "provider": "stripe"
+    },
+    {
+      "label": "订阅核价工作室",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "plan-studio",
+      "provider": "stripe"
     }
   ],
   "sections": [
     {
-      "id": "snapshot",
-      "title": "价格快照：先看核对日期，再看价格",
-      "body": "任何一家平台报给你的价格都应以它自己页面当时的公布价为准。价格快照记录的是我们核对当日从平台页面读到的计费方式与公布价格，每条快照带来源链接和核对日期。",
+      "id": "plans",
+      "title": "核价套餐",
+      "body": "额度按次计：一次核价就是把你的每月输入与输出 token 数乘以几家平台公布的单价、算出各站月账单的那一次计算。",
       "items": [
         {
-          "title": "核对日期是什么",
-          "body": "我们读取平台公布页的日期。价格之后可能变动，核对日期超过 30 天的快照标记待复核，复核后更新。"
+          "title": "免费版",
+          "body": "$0。未登录每天 1 次核价；用 Google 登录后每月 30 次（替代每日额度）。工具在首页，直接可用。"
         },
         {
-          "title": "状态字段",
-          "body": "每条快照带 working 或 unconfirmed 状态：working 表示核对当日价格在来源页面可读；unconfirmed 表示当时未能读到，页面显示「未核对」而不给数字。"
+          "title": "一次性核价包",
+          "body": "40 次核价 $5（约 $0.125/次）· 250 次核价 $25（约 $0.10/次）· 1200 次核价 $100（约 $0.083/次）。买一次用一次，核价额度永不过期。"
         },
         {
-          "title": "每百万 token 单价在哪",
-          "body": "不在快照表里逐格展开：它们随首页对比工具逐家打包，每个金额旁标注来源链接与核对日期，未经核对的站只显示「未核对」。"
-        }
-      ],
-      "table": {
-        "caption": "已核对的平台计费方式（核对日期 2026-12-29）",
-        "columns": [
-          "平台",
-          "公布的计费方式",
-          "核对日期",
-          "状态"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "302.ai",
-              "按量付费，按厂商与模型分别计价",
-              "2026-12-29",
-              "working"
-            ],
-            "status": "working",
-            "recordKey": "302-ai-payg",
-            "evidenceRefs": [
-              "ev_057"
-            ],
-            "observedAt": "2026-12-29",
-            "sourceUrl": "https://302.ai/"
-          },
-          {
-            "cells": [
-              "ithy.com",
-              "免费档 + Pro 订阅，Pro 含每月 100 美元 API 额度",
-              "2026-12-29",
-              "working"
-            ],
-            "status": "working",
-            "recordKey": "ithy-subscription",
-            "evidenceRefs": [
-              "ev_053"
-            ],
-            "observedAt": "2026-12-29",
-            "sourceUrl": "https://ithy.com/pricing"
-          },
-          {
-            "cells": [
-              "apipick.com",
-              "积分按量计费，1 美元 = 1,000 积分，积分不过期",
-              "2026-12-29",
-              "working"
-            ],
-            "status": "working",
-            "recordKey": "apipick-credits",
-            "evidenceRefs": [
-              "ev_056"
-            ],
-            "observedAt": "2026-12-29",
-            "sourceUrl": "https://apipick.com/pricing"
-          }
-        ],
-        "lastCheckedAt": "2026-12-29"
-      }
-    },
-    {
-      "id": "billing-models",
-      "title": "三种计费模式",
-      "body": "聚合平台的收费不外乎三种模式，差异在于你按什么单位付钱、用不完怎么办。",
-      "items": [
-        {
-          "title": "按量计费",
-          "body": "按实际消耗的 token 量扣费，用多少付多少。302.ai 走的就是这条路：页面标明「按量付费」，不同模型分别计价（2026-12-29 核对，[来源](https://302.ai/)）。适合用量波动大的人。"
+          "title": "核价月卡",
+          "body": "$15/月，450 次核价，约 $0.033/次；额度每月重置，可随时取消。年付 $150（合 $12.50/月，省约 17%）。"
         },
         {
-          "title": "订阅制",
-          "body": "固定月费换固定额度或功能档位。ithy.com 的 Pro 按月订阅，含每月 100 美元 API 额度与更大的研究容量（2026-12-29 核对，[来源](https://ithy.com/pricing)）。适合用量稳定、想要可预算账单的人。"
-        },
-        {
-          "title": "积分制",
-          "body": "预购积分，按次调用扣积分。apipick.com 定价 1 美元 = 1,000 积分，积分不过期，且只对成功调用扣费（2026-12-29 核对，[来源](https://apipick.com/pricing)）。适合想一次充值、长期慢慢用的人。"
+          "title": "核价工作室",
+          "body": "$40/月，1300 次核价，约 $0.031/次；适合多人、多项目反复核价的团队。年付 $400（合 $33.33/月，省约 17%）。"
         }
       ]
     },
     {
       "id": "faq",
       "title": "计费常见问题",
-      "body": "以下问题从三种计费模式与快照核对方法中来，正文没有展开的部分在这里补齐。"
+      "body": "计费、取消与退款的关键问题在这里答；更细的规则见退款与取消说明页。"
+    },
+    {
+      "id": "comparison",
+      "title": "套餐差别",
+      "body": "额度用完后，工具会如实提示剩余额度，并给出登录或升级的下一步，不会给假结果。",
+      "table": {
+        "caption": "按额度有效期与重置方式选择",
+        "columns": [
+          "套餐",
+          "价格",
+          "核价次数",
+          "额度规则",
+          "适合"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "免费版",
+              "$0",
+              "未登录 1 次/天；登录 30 次/月",
+              "登录后每日额度被月度额度替代",
+              "先试再用"
+            ],
+            "status": "working",
+            "recordKey": "plan-free",
+            "observedAt": "2026-12-30"
+          },
+          {
+            "cells": [
+              "40 次核价",
+              "$5 一次性",
+              "40 次",
+              "永不过期",
+              "偶尔核价"
+            ],
+            "status": "working",
+            "recordKey": "plan-pack-40",
+            "observedAt": "2026-12-30"
+          },
+          {
+            "cells": [
+              "250 次核价",
+              "$25 一次性",
+              "250 次",
+              "永不过期",
+              "项目期集中用"
+            ],
+            "status": "working",
+            "recordKey": "plan-pack-250",
+            "observedAt": "2026-12-30"
+          },
+          {
+            "cells": [
+              "1200 次核价",
+              "$100 一次性",
+              "1200 次",
+              "永不过期",
+              "重度但不想订阅"
+            ],
+            "status": "working",
+            "recordKey": "plan-pack-1200",
+            "observedAt": "2026-12-30"
+          },
+          {
+            "cells": [
+              "核价月卡",
+              "$15/月（年付 $150）",
+              "450 次/月",
+              "每月重置",
+              "个人持续使用"
+            ],
+            "status": "working",
+            "recordKey": "plan-monthly",
+            "observedAt": "2026-12-30"
+          },
+          {
+            "cells": [
+              "核价工作室",
+              "$40/月（年付 $400）",
+              "1300 次/月",
+              "每月重置",
+              "团队多项目"
+            ],
+            "status": "working",
+            "recordKey": "plan-studio",
+            "observedAt": "2026-12-30"
+          }
+        ],
+        "lastCheckedAt": "2026-12-30"
+      }
     }
   ],
   "faq": [
     {
-      "question": "官方直连和聚合平台，计费上有什么差别？",
-      "answer": "官方直连是模型厂商自己的账户体系：注册厂商账号、绑定支付、按厂商公布价计费，不同厂商要分别充值和管理。聚合平台把多家模型收进一个入口，按平台自己的价目扣费，一份余额用多家模型。入口少了，但价格是否与官方一致、服务是否稳定，就要靠核对和试用判断。"
+      "question": "一次性核价包的额度会过期吗？",
+      "answer": "不会。40 次、250 次和 1200 次三档核价包都是一次购买、额度永不过期，用完为止。适合用量不稳定、不想按月付费的人。"
     },
     {
-      "question": "免费试用额度是真的免费吗？",
-      "answer": "多数平台给新账户一笔试用额度，例如 apipick.com 注册送 100 积分、无需信用卡（2026-12-29 核对）。它确实不需要先付费，但额度用完就要转入付费模式。用试用额度时建议顺手核对：扣费是否只算成功调用、余额展示是否清楚，这些决定后续充值是否放心。"
+      "question": "订阅的额度每月怎么算？",
+      "answer": "核价月卡和核价工作室的额度每月重置：当月用不完不滚存到下月，下月按套餐额度重新计算。取消后，额度保留到已付费周期结束。"
     },
     {
-      "question": "余额充值后，平台关停了怎么办？",
-      "answer": "预存的余额和积分是聚合模式最大的风险：平台停服时余额通常很难追回。两点可以降低风险——小额多次充值而不是一次充大额；充值前查平台的关停记录与运营时长，我们维护了一份[聚合平台关停记录](/shutdowns/)供查阅。"
+      "question": "免费额度用完了怎么办？",
+      "answer": "未登录每天 1 次，登录后每月 30 次（登录后月度额度替代每日额度）。用完后页面会提示登录或升级，不会给出未经计算的结果。"
     },
     {
-      "question": "怎么核对我看到的价格没有被换掉？",
-      "answer": "三步：在平台自己的价格页面确认单价，而不是只看转述；记下你看到的日期；用首页工具输入你的每月 token 用量，逐家算出月账单，每个金额旁就是来源链接与核对日期。核对日期太久远的快照不要当作当前价。"
+      "question": "可以退款吗？",
+      "answer": "退款与取消规则见[退款与取消说明](/refunds/)页；订阅取消后权益保留到当期结束，一次性包按已购额度使用。"
+    },
+    {
+      "question": "核价结果里的价格从哪来？",
+      "answer": "每次核价乘的是各聚合平台自己公布的每百万 token 单价，金额旁带价格出处链接与核对日期；未经核对的站会标「未核对」而不是给数字。"
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "@graph": [
+    "@type": "SoftwareApplication",
+    "name": "API 聚合网站价格计算器",
+    "applicationCategory": "FinanceApplication",
+    "offers": [
       {
-        "@type": "Article",
-        "headline": "价格快照：API 聚合平台怎么收费，每家多少钱",
-        "author": {
-          "@type": "Organization",
-          "name": "API 聚合网站"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "API 聚合网站"
-        },
-        "about": "API 聚合平台的计费模式与价格核对方法",
-        "datePublished": "2026-12-29"
+        "@type": "Offer",
+        "name": "核价月卡",
+        "price": "15.00",
+        "priceCurrency": "USD"
       },
       {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "官方直连和聚合平台，计费上有什么差别？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "官方直连是模型厂商自己的账户体系，按厂商公布价计费；聚合平台把多家模型收进一个入口，按平台自己的价目扣费。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "免费试用额度是真的免费吗？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "多数平台给新账户一笔不需先付费的试用额度，用完即转入付费模式。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "余额充值后，平台关停了怎么办？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "平台停服时余额通常难以追回，建议小额多次充值并先查关停记录。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "怎么核对我看到的价格没有被换掉？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "在平台自己的价格页确认单价并记下日期，再用首页工具按自己的 token 用量逐家算月账单。"
-            }
-          }
-        ]
+        "@type": "Offer",
+        "name": "核价工作室",
+        "price": "40.00",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "核价月卡（年付）",
+        "price": "150.00",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "核价工作室（年付）",
+        "price": "400.00",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "40 次核价包",
+        "price": "5.00",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "250 次核价包",
+        "price": "25.00",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "1200 次核价包",
+        "price": "100.00",
+        "priceCurrency": "USD"
       }
     ]
   }

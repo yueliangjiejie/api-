@@ -4,8 +4,8 @@
   "description": "站在用户一边的 API 聚合选型站：带核对日期的聚合平台价格快照、状态更新时间与关停记录，帮你核对哪家平台此刻可信。",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#14212b",
-  "theme_color": "#14212b",
+  "background_color": "#e9edef",
+  "theme_color": "#e9edef",
   "icons": [
     {
       "src": "/favicon.svg",
