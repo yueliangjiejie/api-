@@ -1,216 +1,282 @@
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
-import { CopyLine } from "../site/CopyText";
 import BillDesk from "../tools/BillDesk";
 import { uiStringsFor } from "../../lib/ui-strings";
+import { HOME_TABLE_LAST_CHECKED } from "../../lib/price-data";
+import { CopyLine } from "../site/CopyText";
 
-type PageProps = { content: any; config: any };
+type HomeCta = { label: string; href: string };
 
-function paragraphs(body?: string) {
-  if (!body) return null;
-  return String(body)
-    .split(/\n{2,}/)
-    .filter((p) => p.trim() !== "")
-    .map((p, i) => (
-      <p key={i}>
-        <CopyLine text={p} />
-      </p>
-    ));
-}
+type HomeSection = {
+  id: string;
+  title: string;
+  body?: string;
+  items?: { title: string; body: string }[];
+  steps?: { title: string; body: string }[];
+  table?: {
+    caption: string;
+    columns: string[];
+    rows: { cells: string[]; sourceUrl?: string }[];
+    lastCheckedAt?: string;
+  };
+};
 
-function itemText(item: any): { title?: string; body: string } {
-  if (typeof item === "string") return { body: item };
-  return { title: item?.title, body: item?.body ?? item?.text ?? "" };
-}
+type HomeContent = {
+  title: string;
+  description: string;
+  heroText: string;
+  sections: HomeSection[];
+  ctas?: { primary?: HomeCta; quiet?: HomeCta[] };
+  faq: { question: string; answer: string }[];
+  hero?: { src: string; alt: string; credit?: string; sourceUrl?: string };
+};
 
-function PointList({ items }: { items: any[] }) {
-  return (
-    <ul className="point-list">
-      {items.map((raw: any, i: number) => {
-        const item = itemText(raw);
-        return (
-          <li className="point" key={i}>
-            {item.title ? <strong>{item.title}</strong> : null}
-            <CopyLine text={item.body} />
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
-
-function StepsList({ steps }: { steps: any[] }) {
-  return (
-    <ol className="steps-list">
-      {steps.map((raw: any, i: number) => {
-        const item = itemText(raw);
-        return (
-          <li className="step" key={i}>
-            {item.title ? <strong>{item.title}</strong> : null}
-            <CopyLine text={item.body} />
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
-
-function SectionHead({ id, title, body }: { id: string; title?: string; body?: string }) {
-  return (
-    <div className="section-head">
-      {title ? <h2 id={`${id}-title`}>{title}</h2> : null}
-      {body ? <div className="lead">{paragraphs(body)}</div> : null}
-    </div>
-  );
-}
-
-/** One verified-snapshot table: source link beside each checked figure,
-    the whole table's check date stated once under it. Unverified rows
-    read grey with no numbers. On phones the rows restack as cards. */
-function PriceTable({ table }: { table: any }) {
-  if (!table?.rows?.length || !table?.columns?.length) return null;
-  const cols: string[] = table.columns;
-  return (
-    <figure className="snap-table">
-      <div className="ss-scroll">
-        <table className="data-table snap-table__table">
-          <caption>{table.caption}</caption>
-          <thead>
-            <tr>
-              {cols.map((c, i) => (
-                <th key={i} scope="col">
-                  {c}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {table.rows.map((row: any, r: number) => {
-              const unverified = row.status && row.status !== "working";
-              const linkIdx = Array.isArray(row.cells) ? row.cells.length - 2 : -1;
-              return (
-                <tr key={r} className={unverified ? "is-unverified" : undefined}>
-                  {row.cells.map((cell: string, ci: number) => (
-                    <td key={ci} data-label={cols[ci]}>
-                      {ci === linkIdx && row.sourceUrl ? (
-                        <>
-                          {cell}{" "}
-                          <a
-                            className="src-link"
-                            href={row.sourceUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            出处
-                          </a>
-                        </>
-                      ) : (
-                        cell
-                      )}
-                    </td>
-                  ))}
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
-      {table.lastCheckedAt ? (
-        <figcaption>
-          表中核对日期统一为{" "}
-          <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>
-        </figcaption>
-      ) : null}
-    </figure>
-  );
-}
-
-export function HomePage({ content, config }: PageProps) {
+export default function HomePage(props: { content: unknown; config: any }) {
+  const content = props.content as HomeContent;
+  const config = props.config;
   const language = config?.language ?? "zh";
   const strings = uiStringsFor(language);
-  const sections: any[] = content?.sections ?? [];
-  const faq: any[] = content?.faq ?? [];
-  const ctas: any[] = content?.ctas ?? [];
-  const faqSection = sections.find((s: any) => s.id === "faq");
-  const bodySections = sections.filter((s: any) => s.id !== "faq");
-  const primaryCta = ctas.find((c: any) => c?.primary && c?.label);
-  const quietCtas = ctas.filter((c: any) => !c?.primary && c?.label && c?.href);
+
+  const primaryCta = content.ctas?.primary;
+  const quietCtas = content.ctas?.quiet ?? [];
+  const faqSection = content.sections.find((s) => s.id === "faq");
+  const bodySections = content.sections.filter((s) => s.id !== "faq");
+  const hasStart = bodySections.some((s) => s.id === "start");
 
   return (
-    <div className="site">
+    <>
       <SiteHeader config={config} language={language} currentPath="/" />
       <main id="main">
-        <div className="container open">
-          <section className="hero" aria-labelledby="page-title">
-            <h1 id="page-title">{content?.h1 ?? content?.title}</h1>
+        <div className="open">
+          {/* 首屏只有一行宋体标题和工具本身：无导语、无徽章、无图。 */}
+          <section className="hero">
+            <h1>{content.title}</h1>
           </section>
 
-          <section className="band band--tool" id="tool" aria-label={strings.bill.title}>
-            <BillDesk strings={strings.bill} />
-          </section>
-
-          {content?.heroText ? (
-            <div className="intro-band">
-              <p className="hero__lede lead">
-                <CopyLine text={content.heroText} />
-              </p>
-            </div>
-          ) : null}
+      <section className="band band--tool" id="tool" aria-label={strings.bill.title}>
+        <div className="container">
+          <BillDesk strings={strings.bill} />
         </div>
+      </section>
 
-        {bodySections.map((s: any) => (
-          <section className="band" id={s.id} key={s.id} aria-labelledby={`${s.id}-title`}>
-            <div className="container band__reading">
-              <SectionHead id={s.id} title={s.title} body={s.body} />
-              {s.steps?.length ? <StepsList steps={s.steps} /> : null}
-              {s.items?.length ? <PointList items={s.items} /> : null}
-              {s.table?.rows?.length ? <PriceTable table={s.table} /> : null}
-            </div>
-          </section>
-        ))}
+      {/* 短答案在工具下面：一行导语，不带按钮。 */}
+      <section className="intro-band intro-band--solo">
+        <div className="container">
+          <p className="hero__lede"><CopyLine text={content.heroText} /></p>
+        </div>
+      </section>
 
-        {faqSection || faq.length ? (
-          <section className="band band--faq" id="faq" aria-labelledby="faq-title">
+      {bodySections.map((s) =>
+        s.id === "start" ? (
+          // 结尾动作：工具自己的动词，回本页计算器。
+          <section className="band band--end" key={s.id} id={s.id} aria-labelledby={`${s.id}-title`}>
             <div className="container band__reading">
-              <h2 id="faq-title">{faqSection?.title ?? strings.faqTitle}</h2>
-              {faqSection?.body ? (
-                <p className="lead">
-                  <CopyLine text={faqSection.body} />
-                </p>
+              <div className="section-head">
+                <h2 id={`${s.id}-title`}>{s.title}</h2>
+              </div>
+              {s.body ? <p className="band-body"><CopyLine text={s.body} /></p> : null}
+              {primaryCta || quietCtas.length > 0 ? (
+                <div className="end-actions">
+                  {primaryCta ? (
+                    <a className="btn btn--primary" href="#tool">
+                      {primaryCta.label}
+                    </a>
+                  ) : null}
+                  {quietCtas.map((cta) => (
+                    <a key={cta.href} className="quiet-link" href={cta.href}>
+                      {cta.label}
+                    </a>
+                  ))}
+                </div>
               ) : null}
-              <dl className="faq-list">
-                {faq.map((f: any, i: number) => (
-                  <div className="faq-item" key={i}>
-                    <dt>{f.question}</dt>
-                    <dd>
-                      <CopyLine text={f.answer} />
-                    </dd>
-                  </div>
-                ))}
-              </dl>
             </div>
           </section>
-        ) : null}
-
-        {primaryCta || quietCtas.length ? (
-          <section className="band band--end" aria-label={primaryCta?.label ?? strings.common.backToTool}>
-            <div className="container band__reading">
-              <div className="end-actions">
-                {primaryCta ? (
-                  <a className="btn btn--primary btn--wide" href="#tool">
-                    {primaryCta.label}
-                  </a>
-                ) : null}
-                {quietCtas.map((c: any, i: number) => (
-                  <a key={i} className="quiet-link" href={c.href}>
-                    {c.label}
-                  </a>
-                ))}
+        ) : s.id === "why-check-dates" && content.hero?.src ? (
+          // 为什么核对日期：7/5 分栏，正文 + 一张属于这一段的实拍。
+          <section className="band" key={s.id} id={s.id} aria-labelledby={`${s.id}-title`}>
+            <div className="container">
+              <div className="split-75">
+                <div className="split-75__main">
+                  <div className="section-head">
+                    <h2 id={`${s.id}-title`}>{s.title}</h2>
+                  </div>
+                  {s.body ? <p className="band-body"><CopyLine text={s.body} /></p> : null}
+                  {s.items ? (
+                    <ul className="point-list">
+                      {s.items.map((item) => (
+                        <li key={item.title}>
+                          <strong>{item.title}</strong>
+                          <p><CopyLine text={item.body} /></p>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </div>
+                <aside className="split-75__aside">
+                  <figure className="media-card">
+                    <img src={content.hero.src} alt={content.hero.alt} loading="lazy" />
+                    <figcaption>
+                      {content.hero.credit
+                        ? `${content.hero.alt}（图：${content.hero.credit}）`
+                        : content.hero.alt}
+                    </figcaption>
+                  </figure>
+                </aside>
               </div>
             </div>
           </section>
-        ) : null}
+        ) : s.table ? (
+          // 带核对日期的价格快照：真表格，数字右对齐，状态列盖章。
+          <section className="band" key={s.id} id={s.id} aria-labelledby={`${s.id}-title`}>
+            <div className="container band__reading">
+              <div className="section-head">
+                <h2 id={`${s.id}-title`}>{s.title}</h2>
+              </div>
+              {s.body ? <p className="band-body"><CopyLine text={s.body} /></p> : null}
+              {s.items ? (
+                <ul className="point-list">
+                  {s.items.map((item) => (
+                    <li key={item.title}>
+                      <strong>{item.title}</strong>
+                      <p><CopyLine text={item.body} /></p>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              <figure className="snap-figure">
+                <div className="ss-scroll">
+                  <table className="snap-table">
+                    <caption>{s.table.caption}</caption>
+                    <thead>
+                      <tr>
+                        {s.table.columns.map((col, i) => (
+                          <th key={col} scope="col" className={i >= 2 && i <= 4 ? "num" : undefined}>
+                            {col}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {s.table.rows.map((row, ri) => {
+                        const statusIdx = s.table!.columns.length - 1;
+                        const unverified = (row.cells[statusIdx] ?? "") !== "working";
+                        return (
+                          <tr key={ri} className={unverified ? "is-unverified" : undefined}>
+                            {row.cells.map((cell, ci) => {
+                              if (ci === 0) {
+                                return (
+                                  <td key={ci} data-label={s.table!.columns[ci]}>
+                                    <span className="cell-name">{cell}</span>
+                                    {row.sourceUrl ? (
+                                      <a
+                                        className="src-link"
+                                        href={row.sourceUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                      >
+                                        {strings.common.readSource}
+                                      </a>
+                                    ) : null}
+                                  </td>
+                                );
+                              }
+                              if (ci === statusIdx) {
+                                return (
+                                  <td key={ci} data-label={s.table!.columns[ci]}>
+                                    <span className={unverified ? "stamp stamp--grey" : "stamp"}>
+                                      {unverified ? strings.bill.unverified : strings.bill.stampOk}
+                                    </span>
+                                  </td>
+                                );
+                              }
+                              return (
+                                <td
+                                  key={ci}
+                                  data-label={s.table!.columns[ci]}
+                                  className={ci >= 2 && ci <= 4 ? "num" : undefined}
+                                >
+                                  {cell}
+                                </td>
+                              );
+                            })}
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+                <figcaption className="snap-figure__caption">
+                  {strings.bill.checkedAll}{" "}
+                  <time dateTime={s.table.lastCheckedAt ?? HOME_TABLE_LAST_CHECKED}>
+                    {s.table.lastCheckedAt ?? HOME_TABLE_LAST_CHECKED}
+                  </time>
+                </figcaption>
+              </figure>
+            </div>
+          </section>
+        ) : (
+          <section className="band" key={s.id} id={s.id} aria-labelledby={`${s.id}-title`}>
+            <div className="container band__reading">
+              <div className="section-head">
+                <h2 id={`${s.id}-title`}>{s.title}</h2>
+              </div>
+              {s.body ? <p className="band-body"><CopyLine text={s.body} /></p> : null}
+              {s.steps ? (
+                <ol className="steps-list">
+                  {s.steps.map((step) => (
+                    <li key={step.title} className="step">
+                      <strong>{step.title}</strong>
+                      <p><CopyLine text={step.body} /></p>
+                    </li>
+                  ))}
+                </ol>
+              ) : s.items ? (
+                <ul className="point-list">
+                  {s.items.map((item) => (
+                    <li key={item.title}>
+                      <strong>{item.title}</strong>
+                      <p><CopyLine text={item.body} /></p>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </div>
+          </section>
+        ),
+      )}
+
+      {/* 问答：单列，问句加重，靠间距分隔。 */}
+      <section className="band band--faq" id="faq" aria-labelledby="faq-title">
+        <div className="container band__reading">
+          <div className="section-head">
+            <h2 id="faq-title">{faqSection?.title ?? strings.faqTitle}</h2>
+          </div>
+          <dl className="faq-list">
+            {content.faq.map((item) => (
+              <div className="faq-item" key={item.question}>
+                <dt><CopyLine text={item.question} /></dt>
+                <dd><CopyLine text={item.answer} /></dd>
+              </div>
+            ))}
+          </dl>
+          {!hasStart && (primaryCta || quietCtas.length > 0) ? (
+            <div className="end-actions">
+              {primaryCta ? (
+                <a className="btn btn--primary" href="#tool" aria-label={primaryCta.label}>
+                  {primaryCta.label}
+                </a>
+              ) : null}
+              {quietCtas.map((cta) => (
+                <a key={cta.href} className="quiet-link" href={cta.href}>
+                  {cta.label}
+                </a>
+              ))}
+            </div>
+          ) : null}
+        </div>
+      </section>
+        </div>
       </main>
       <SiteFooter config={config} language={language} />
-    </div>
+    </>
   );
 }

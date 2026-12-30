@@ -1,5 +1,5 @@
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
-import { CopyLine } from "../site/CopyText";
+import { CopyLine, inlineCopy } from "../site/CopyText";
 import { uiStringsFor } from "../../lib/ui-strings";
 
 type PageProps = { content: any; config: any };
@@ -9,7 +9,7 @@ function paragraphs(body?: string) {
   return String(body)
     .split(/\n{2,}/)
     .filter((p) => p.trim() !== "")
-    .map((p, i) => <p key={i}>{p}</p>);
+    .map((p, i) => <p key={i}>{inlineCopy(p)}</p>);
 }
 
 function itemText(item: any): { title?: string; body: string } {

@@ -26,6 +26,13 @@ export function ContactPage() {
           <div className="container contact-hero">
             <h1>{content.h1 ?? content.title}</h1>
             <p className="doc-lede">{content.heroText ?? content.description}</p>
+            <div className="doc-hero__links">
+              {(content.ctas ?? []).map((cta) => (
+                <a key={cta.href} className={cta.primary ? "btn btn--primary" : "quiet-link"} href={cta.href}>
+                  {cta.label}
+                </a>
+              ))}
+            </div>
           </div>
           <div className="container contact-grid">
             <div className="contact-form-card">

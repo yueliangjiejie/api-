@@ -228,33 +228,71 @@ const PLAN_TIERS = {
     id: "free",
     priceUsd: 0,
     period: "month",
-    cloudChecks: 0,
-    cloudChecksPeriod: "none",
-    benefits: ["浏览器里算跨站月账单与差额", "不用注册、不计数", "单价未核到就写「未核对」"],
-  },
-  pro: {
-    id: "pro",
-    priceUsd: 6,
-    period: "month",
-    cloudChecks: 150,
+    cloudChecks: 30,
     cloudChecksPeriod: "month",
-    benefits: ["每月 150 次云端核价", "服务端打开价格页，回引原句与抓取时间", "可随时停止续费"],
+    anonymousDaily: 1,
+    benefits: [
+      "浏览器里算跨站月账单与差额，不限次",
+      "核价：未登录每天 1 次",
+      "Google 登录后核价每月 30 次（替代每日额度）",
+    ],
   },
-  "pro-annual": {
-    id: "pro-annual",
-    priceUsd: 60,
-    period: "year",
-    cloudChecks: 150,
-    cloudChecksPeriod: "month",
-    benefits: ["按年结算 $60，折合每月 $5", "每月同样 150 次云端核价", "比月付省 17%"],
-  },
-  "pack-7d": {
-    id: "pack-7d",
-    priceUsd: 3,
+  "plan-pack-40": {
+    id: "plan-pack-40",
+    priceUsd: 5,
     period: "once",
-    cloudChecks: 20,
-    cloudChecksPeriod: "7 days",
-    benefits: ["一次付 $3", "7 天内 20 次云端核价", "适合一次集中核价"],
+    cloudChecks: 40,
+    cloudChecksPeriod: "once",
+    benefits: ["一次付 $5", "40 次核价，约 $0.125/次", "核价额度永不过期"],
+  },
+  "plan-pack-250": {
+    id: "plan-pack-250",
+    priceUsd: 25,
+    period: "once",
+    cloudChecks: 250,
+    cloudChecksPeriod: "once",
+    recommended: true,
+    benefits: ["一次付 $25", "250 次核价，约 $0.10/次", "核价额度永不过期"],
+  },
+  "plan-pack-1200": {
+    id: "plan-pack-1200",
+    priceUsd: 100,
+    period: "once",
+    cloudChecks: 1200,
+    cloudChecksPeriod: "once",
+    benefits: ["一次付 $100", "1200 次核价，约 $0.083/次", "核价额度永不过期"],
+  },
+  "plan-monthly": {
+    id: "plan-monthly",
+    priceUsd: 15,
+    period: "month",
+    cloudChecks: 450,
+    cloudChecksPeriod: "month",
+    benefits: ["每月 450 次核价", "约 $0.033/次", "额度每月重置，可随时取消"],
+  },
+  "plan-monthly-annual": {
+    id: "plan-monthly-annual",
+    priceUsd: 150,
+    period: "year",
+    cloudChecks: 450,
+    cloudChecksPeriod: "month",
+    benefits: ["按年结算 $150，折合每月 $12.50", "每月同样 450 次核价", "比月付省 $30（约 17%）"],
+  },
+  "plan-studio": {
+    id: "plan-studio",
+    priceUsd: 40,
+    period: "month",
+    cloudChecks: 1300,
+    cloudChecksPeriod: "month",
+    benefits: ["每月 1300 次核价", "约 $0.031/次", "适合多人、多项目反复核价"],
+  },
+  "plan-studio-annual": {
+    id: "plan-studio-annual",
+    priceUsd: 400,
+    period: "year",
+    cloudChecks: 1300,
+    cloudChecksPeriod: "month",
+    benefits: ["按年结算 $400，折合每月约 $33.33", "每月同样 1300 次核价", "比月付省 $80（约 17%）"],
   },
 };
 
@@ -592,7 +630,11 @@ function planState(env) {
     plan: null,
     sale_open: false,
     sign_in_ready: signInReady(env),
-    limits: { cloud_checks: PLAN_TIERS.free.cloudChecks, period: PLAN_TIERS.free.cloudChecksPeriod },
+    limits: {
+      cloud_checks: PLAN_TIERS.free.cloudChecks,
+      period: PLAN_TIERS.free.cloudChecksPeriod,
+      anonymous_daily: PLAN_TIERS.free.anonymousDaily ?? 0,
+    },
     used: { cloud_checks: 0 },
     plans: PLAN_TIERS,
   };
@@ -607,7 +649,7 @@ async function handlePriceCheck(request, env) {
   if (!site) return jsonResponse({ error: "missing_site" }, 400);
   const apiKey = env.LLM_API_KEY;
   if (!apiKey) {
-    return jsonResponse({ ok: false, notConnected: true, error: "api_key_missing", message: "云端核价还没有开通：要先购买专业版，并由站长接入模型服务之后才可用。" }, 200);
+    return jsonResponse({ ok: false, notConnected: true, error: "api_key_missing", message: "云端核价还没有开通：由站长接入模型服务后开放，届时未登录每天 1 次、登录后每月 30 次。" }, 200);
   }
   const model = env.LLM_MODEL || "gemini-2.5-flash";
   const baseUrl = env.LLM_BASE_URL || "https://generativelanguage.googleapis.com/v1beta";

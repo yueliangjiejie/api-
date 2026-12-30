@@ -1,8 +1,8 @@
 {
-  "/images/date-stamp.png": {
-    "src": "/images/derived/share/date-stamp.6efc07cf.1200x630.jpg",
+  "/images/example-sum.jpg": {
+    "src": "/images/derived/share/example-sum.ec9bffa6.1200x630.jpg",
     "width": 1200,
     "height": 630,
-    "sha": "6efc07cf665b8a8b69e3fa89406a8c2ab704796cbaa21bf989a575e2b924330c"
+    "sha": "ec9bffa6a33250a2bbcd46a23466ddfdd99af53773a8a43f027e227836d37e17"
   }
 }

@@ -2,7 +2,9 @@
 
 import { usePathname } from "next/navigation";
 import { siteConfig, type SiteConfig } from "../../lib/site-config";
+import { uiStringsFor, fill } from "../../lib/ui-strings";
 import { SiteEvents } from "../SiteEvents";
+import { AccountArea } from "../AccountArea";
 
 type NavLink = { label: string; href: string };
 type FooterGroup = { title: string; links: NavLink[] };
@@ -36,6 +38,7 @@ function navGroupLinks(config: ChromeConfig): NavLink[] {
 
 export function SiteHeader({
   config = siteConfig as unknown as ChromeConfig,
+  language = "zh",
   currentPath,
 }: {
   config?: ChromeConfig;
@@ -44,20 +47,22 @@ export function SiteHeader({
 }) {
   const pathname = usePathname() ?? currentPath;
   const here = pathname ? normalize(pathname) : "";
+  const s = uiStringsFor(language);
+  const brand = config.brandName ?? s.chrome.brandFallback;
 
   return (
     <header className="site-header">
       <a className="skip-link" href="#main">
-        跳到主要内容
+        {s.skip}
       </a>
       <div className="container site-header__inner">
-        <a className="brand" href="/" aria-label={`${config.brandName ?? "API 聚合网站"} 首页`}>
+        <a className="brand" href="/" aria-label={`${brand} ${s.chrome.brandHome}`}>
           {config.brandLogo ? (
             <img className="brand-logo" src={String(config.brandLogo)} alt="" width={30} height={30} aria-hidden="true" />
           ) : null}
-          <span className="brand__name">{config.brandName ?? "API 聚合网站"}</span>
+          <span className="brand__name">{brand}</span>
         </a>
-        <nav className="site-nav" aria-label="主导航">
+        <nav className="site-nav" aria-label={s.nav}>
           {(config.nav ?? []).map((item) => (
             <a
               key={item.href}
@@ -77,9 +82,10 @@ export function SiteHeader({
             </a>
           ))}
         </nav>
-        <a className="btn btn--outline header-cta" href="/#tool">
-          算月账单
+        <a className="btn btn--outline header-cta" href="/pricing/">
+          {s.chrome.headerCta}
         </a>
+        <AccountArea labels={s.account} pricingHref="/pricing/" className="site-account" />
       </div>
     </header>
   );
@@ -87,6 +93,7 @@ export function SiteHeader({
 
 export function SiteFooter({
   config = siteConfig as unknown as ChromeConfig,
+  language = "zh",
   currentPath,
 }: {
   config?: ChromeConfig;
@@ -96,6 +103,8 @@ export function SiteFooter({
   const pathname = usePathname() ?? currentPath;
   const here = pathname ? normalize(pathname) : "";
   const year = new Date().getUTCFullYear();
+  const s = uiStringsFor(language);
+  const brand = config.brandName ?? s.chrome.brandFallback;
 
   return (
     <footer className="site-footer">
@@ -105,9 +114,9 @@ export function SiteFooter({
             {config.brandLogo ? (
               <img className="brand-logo" src={String(config.brandLogo)} alt="" width={28} height={28} aria-hidden="true" />
             ) : null}
-            <span className="brand__name">{config.brandName ?? "API 聚合网站"}</span>
+            <span className="brand__name">{brand}</span>
           </a>
-          <p className="footer-note">免费比价在浏览器里算完，不注册、不收集你的用量。</p>
+          <p className="footer-note">{s.chrome.footerBlurb}</p>
         </div>
         {(config.footerGroups ?? []).map((group) => (
           <nav className="footer-group" key={group.title} aria-label={group.title}>
@@ -129,9 +138,7 @@ export function SiteFooter({
       </div>
       <div className="container footer-smallprint">
         {config.footerNote ? <p className="footer-note">{config.footerNote}</p> : null}
-        <p className="footer-note">
-          © {year} {config.brandName ?? "API 聚合网站"}。本站不收 API Key，不代管你的密钥。
-        </p>
+        <p className="footer-note">{fill(s.chrome.rights, { year, brand })}</p>
       </div>
       {/* 一次来访记一次：每个页面都渲染页脚，SiteEvents 在这里挂载；Layout 页（not-found）由工具包自行上报，重复挂载靠同一 tick 的去重窗口合并。 */}
       <SiteEvents />
