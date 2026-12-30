@@ -10,6 +10,7 @@ export function ComparePage() {
     <DocumentPage
       content={compare as unknown as DocContent}
       related={[
+        { label: "相关页：什么是 API 聚合——概念科普与官方直连差别", href: "/what-is-api-aggregator/" },
         { label: "相关页：聚合平台关停记录——有出处的停服记录", href: "/shutdowns/" },
         { label: "平台价格快照：每家的核对日期与来源", href: "/station-prices/" },
         { label: "退款与取消说明", href: "/refunds/" },

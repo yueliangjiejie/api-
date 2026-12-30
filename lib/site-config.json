@@ -296,6 +296,17 @@
       "copyContractRef": "copy:8964353abdf385a87908222da9796c999d440da9390a139db500962ad7c72145",
       "verdict": "not_applicable",
       "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/what-is-api-aggregator/",
+      "contentKey": "what-is-api-aggregator",
+      "role": "guide",
+      "title": "API 聚合网站是什么：通俗解释与官方直连差别",
+      "description": "API 聚合网站是什么？本指南用新手能懂的话解释聚合平台如何把多家大模型 API 汇总到一个入口，讲清它与官方直连在计费与模型选择上的差别，说明哪类开发者适合用，并教你以官方刊例价为基准，记录核对日期、出处页与状态，逐一核对价格来源，警惕隐藏汇率差。",
+      "index": true,
+      "navLabel": "什么是 API 聚合",
+      "lastModified": "2026-12-30",
+      "canonical": "/what-is-api-aggregator/"
     }
   ],
   "nav": [
@@ -312,6 +323,10 @@
     {
       "label": "指南",
       "items": [
+        {
+          "label": "什么是 API 聚合",
+          "href": "/what-is-api-aggregator/"
+        },
         {
           "label": "平台对比",
           "href": "/compare/"
@@ -1019,14 +1034,7 @@
     {
       "title": "帮助",
       "links": [
-        {
-          "label": "联系",
-          "href": "/contact/"
-        },
-        {
-          "label": "退款说明",
-          "href": "/refunds/"
-        }
+        { "label": "联系", "href": "/contact/" }, { "label": "退款说明", "href": "/refunds/" }, { "label": "什么是 API 聚合", "href": "/what-is-api-aggregator/" }
       ]
     },
     {
