@@ -1,7 +1,6 @@
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { CopyLine } from "../site/CopyText";
-import { SignInQuietLink } from "../tools/SignInQuietLink";
 import { PricingLadder, type LadderContent, type LadderData } from "../tools/PricingLadder";
 
 type PricingCta = { label: string; href: string; primary?: boolean; action?: string };
@@ -85,7 +84,6 @@ export function PricingPage(props: { content: unknown; config: any }) {
   const strings = uiStringsFor(language);
 
   const primaryCta = content.ctas?.find((c) => c.primary);
-  const loginCta = content.ctas?.find((c) => c.action === "google_login");
 
   return (
     <>
@@ -103,7 +101,6 @@ export function PricingPage(props: { content: unknown; config: any }) {
                   {primaryCta.label}
                 </a>
               ) : null}
-              {loginCta ? <SignInQuietLink label={loginCta.label} returnTo="/pricing/" /> : null}
             </div>
           </section>
         </div>

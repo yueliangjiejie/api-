@@ -8,52 +8,6 @@
       "label": "免费算一次",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "登录领每月额度",
-      "href": "/",
-      "primary": false,
-      "action": "google_login"
-    },
-    {
-      "label": "买 40 次核价包",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "plan-pack-40",
-      "provider": "stripe"
-    },
-    {
-      "label": "买 250 次核价包",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "plan-pack-250",
-      "provider": "stripe"
-    },
-    {
-      "label": "买 1200 次核价包",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "plan-pack-1200",
-      "provider": "stripe"
-    },
-    {
-      "label": "订阅核价月卡",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "plan-monthly",
-      "provider": "stripe"
-    },
-    {
-      "label": "订阅核价工作室",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "plan-studio",
-      "provider": "stripe"
     }
   ],
   "sections": [

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { SignInQuietLink } from "./SignInQuietLink";
 
 // The /pricing/ ladder: three columns (免费 / 核价订阅 / 一次性核价包). Each
 // paid column is a list of selectable sizes; the selected size drives the
@@ -122,9 +121,6 @@ export function PricingLadder({
           <span className="ladder-figure__num">$0</span>
         </p>
         <p className="ladder-detail">{content.free.body}</p>
-        <div className="ladder-col__end">
-          <SignInQuietLink label={strings.freeCta} returnTo="/pricing/" className="btn btn--ghost ladder-login" />
-        </div>
       </section>
 
       <section className="ladder-col" aria-label={strings.subCol}>

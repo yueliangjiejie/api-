@@ -4,7 +4,6 @@ import { usePathname } from "next/navigation";
 import { siteConfig, type SiteConfig } from "../../lib/site-config";
 import { uiStringsFor, fill } from "../../lib/ui-strings";
 import { SiteEvents } from "../SiteEvents";
-import { AccountArea } from "../AccountArea";
 
 type NavLink = { label: string; href: string };
 type FooterGroup = { title: string; links: NavLink[] };
@@ -85,7 +84,6 @@ export function SiteHeader({
         <a className="btn btn--outline header-cta" href="/pricing/">
           {s.chrome.headerCta}
         </a>
-        <AccountArea labels={s.account} pricingHref="/pricing/" className="site-account" />
       </div>
     </header>
   );
