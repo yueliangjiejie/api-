@@ -692,13 +692,13 @@
         {
           "id": "input-tokens",
           "kind": "number",
-          "label": "每月输入 token 数",
+          "label": "输入 token 数",
           "required": true
         },
         {
           "id": "output-tokens",
           "kind": "number",
-          "label": "每月输出 token 数",
+          "label": "输出 token 数",
           "required": true
         }
       ],
