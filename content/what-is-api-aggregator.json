@@ -54,7 +54,7 @@
   "faq": [
     {
       "question": "api 聚合网站是什么？和 API 中转站是一回事吗？",
-      "answer": "基本是一回事，叫法不同。都指同一个统一入口：背后接多家大模型 API 平台，你只对接一次，就能在几家来源之间切换。有的站还管自己叫 API 聚合平台，核心特征相同。"
+      "answer": "基本是一回事，叫法不同。它们都是站在你和各家模型平台之间的那层接入入口，不训练模型。有的站还管自己叫 API 聚合平台，核心特征相同。"
     },
     {
       "question": "API 聚合网站是模型官方吗？",
@@ -82,7 +82,7 @@
       {
         "@type": "FAQPage",
         "mainEntity": [
-          { "@type": "Question", "name": "api 聚合网站是什么？和 API 中转站是一回事吗？", "acceptedAnswer": { "@type": "Answer", "text": "基本是一回事，叫法不同。都指同一个统一入口：背后接多家大模型 API 平台，你只对接一次，就能在几家来源之间切换。" } },
+          { "@type": "Question", "name": "api 聚合网站是什么？和 API 中转站是一回事吗？", "acceptedAnswer": { "@type": "Answer", "text": "基本是一回事，叫法不同。它们都是站在你和各家模型平台之间的那层接入入口，不训练模型。" } },
           { "@type": "Question", "name": "API 聚合网站是模型官方吗？", "acceptedAnswer": { "@type": "Answer", "text": "不是。聚合网站不训练模型，也不属于任何一家模型官方，它是你与各家平台之间的接入入口层。" } },
           { "@type": "Question", "name": "用聚合入口会不会比官方直连贵？", "acceptedAnswer": { "@type": "Answer", "text": "不一定。不同入口对同一家模型的每百万 token 单价可能不同，接入前要按各家自己公布的价格页逐家核对。" } },
           { "@type": "Question", "name": "聚合平台停运了怎么办？", "acceptedAnswer": { "@type": "Answer", "text": "入口层停运时，记在平台那里的余额会受影响。充值前看它的关停记录和状态更新时间。" } }
