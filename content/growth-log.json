@@ -8,6 +8,13 @@
       "intent": "查 API 中转站现在还能不能用、各家现在卖多少钱",
       "landingPage": "/station-prices/",
       "decision": "主承接页记为 /station-prices/（中转站价格与状态页已存在并已核对）；不新增 /api-price-status 路由，不重复建页。"
+    },
+    {
+      "id": "rec2",
+      "keyword": "api 聚合网站是什么",
+      "intent": "想弄明白 API 聚合网站是什么、和官方直连有什么区别、适不适合自己用",
+      "landingPage": "/what-is-api-aggregator/",
+      "decision": "主承接页记为 /what-is-api-aggregator/（PRD M1 纯科普指南页，本页上线路由与内容一致）；首页已带锚文本「api 聚合网站是什么」的入链。记录号 strat-2026-12-31-6f3d70c8。"
     }
   ]
 }
