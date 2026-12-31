@@ -21,6 +21,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 - 2026-12-02 · 免费比价在访客浏览器里按随页面打包的单价算完，付费只卖云端核价（专业版 $6/月 150 次、年付 $60、7 天包 $3 含 20 次）；免费结果完整、可存图、不加遮挡，绝不做免费云端试算。 — why: 站长指令「保留收费，换实现方式」，PRD 2.5 把免费那一半整体搬进浏览器，收费位置从展示位换到核价。 (from run_ef5004c8-047-design)
 
 ## Open issues
+- 2026-12-30 · 本站设计阶段 render_draft/self_check_draft 渲染因站主停用 Cloudflare 浏览器额度被拒（owner_browser_unavailable:cloud_browser_held）；设计契约已通过 check_design，首页首屏草稿已成并经静态校验 clear，出图待额度恢复后补做即可，勿重画草稿或重跑 check_design。 — why: 2026-12-29 起连续两轮同一阻塞（run_debc1947-345-design、本轮）；渲染不可用不代表草稿未交付，避免下一轮误判需重画。 (from run_420128e2-120-design)
 - 2026-12-29 · 本站设计阶段的 render_draft 因站主停用 Cloudflare 浏览器额度不可用；首页首屏草稿已按冻结文案写成并经 self_check_draft 静态校验 clear，正式出图待额度恢复后补做。 — why: run 设计阶段（2026-12-29）报 owner_browser_unavailable:cloud_browser_held；渲染不可用不代表草稿未交付，避免下一轮误判需重画。 (from run_debc1947-345-design)
 - 2026-12-21 · 收款通道未核验：Waffo 工作区账号已验证，但本站结账（/api/pay/checkout?plan=pack-7d 等档位）在正式站从未跑通，最近一次预览检查还是测试凭据；价格页如实写「暂未开售：付费通道开放前不收款」。真实订单数必须记「未知」，不可记 0。 — why: 转化归因依赖真实订单读数；结账路径未经核验前，任何订单为 0 的结论都不成立。 (from dijiang:turn_1b1e27bed4bc460e8ba7)
 - 2026-12-09 · /contact/ 是联系表单工具（contact-message，form.contact-form）唯一所在页，即工具自己的页面：QA 的 article-embeds-instrument 检查把它误判成「指南页嵌了整站工具」，不要为此删掉或移走表单。 — why: post-launch finding A12（route-2:article-embeds-instrument）复核：ContactForm 只被 components/native/ContactPage.tsx 引用，工具只此一处；删表单会毁掉 contact-message 验收面。 (from run_6312c492-861)

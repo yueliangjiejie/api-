@@ -45,6 +45,34 @@
       "lastModified": "2026-12-29"
     },
     {
+      "path": "/what-is-api-aggregator/",
+      "contentKey": "what-is-api-aggregator",
+      "title": "API 聚合网站是什么：通俗解释、与官方直连的差别",
+      "description": "API 聚合网站是什么？通俗解释：一个入口接入多家大模型 API 的中转层。本页讲清它与官方直连在入口、计费、余额、稳定性上的四点差别，适合谁用，以及接入前怎么核对可靠性。",
+      "index": true,
+      "canonical": "/what-is-api-aggregator/",
+      "navLabel": "新手指南",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/what-is-api-aggregator/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": null,
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-31"
+    },
+    {
       "path": "/compare/",
       "contentKey": "compare",
       "title": "API 聚合平台对比：哪家好，看带核对日期的价格快照",
@@ -1024,9 +1052,13 @@
           "href": "/contact/"
         },
         {
-          "label": "退款说明",
-          "href": "/refunds/"
-        }
+    "label": "退款说明",
+    "href": "/refunds/"
+   },
+   {
+    "label": "新手指南：api 聚合网站是什么",
+    "href": "/what-is-api-aggregator/"
+   }
       ]
     },
     {
