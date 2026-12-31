@@ -162,7 +162,7 @@ const zh: UiStrings = {
     gapAmount: "贵 {amount}",
     savePng: "把这张账单存成图片",
     saveError: "图片没有生成出来，请再按一次。",
-    statusLine: "计算在本页浏览器完成，不上传用量；价格以核对日期为准。",
+    statusLine: "免费：账单在你浏览器里算完，不上传用量；专业版另加云端核价。",
   },
   form: {
     email: "你的邮箱",
@@ -252,7 +252,7 @@ const en: UiStrings = {
     gapAmount: "{amount} more",
     savePng: "Save this bill as an image",
     saveError: "The image did not come out; press again.",
-    statusLine: "Computed in this browser, nothing uploaded; prices carry their check dates.",
+    statusLine: "Free: the bill is computed in this browser, nothing uploaded; the Pro plan adds cloud-checked pricing.",
   },
   form: {
     ...zh.form,
