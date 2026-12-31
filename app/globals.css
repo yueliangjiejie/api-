@@ -789,10 +789,15 @@ a:hover { color: #27a57a; }
    screen keeps only what a letter needs. */
 .contact-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
   gap: clamp(24px, 5vw, 64px);
   align-items: start;
   padding-bottom: var(--space-5);
+}
+/* two tracks only on a wide desktop: below 1280px the letter copy is far
+   shorter than the form and a side column would sit mostly empty, so no rule
+   offers a second track and the copy spans the full width */
+@media (min-width: 1280px) {
+  .contact-grid { grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr); }
 }
 .contact-form { display: grid; gap: var(--space-3); max-width: 640px; }
 .contact-form .field textarea {
