@@ -35,13 +35,30 @@ export default function BillDesk({ strings }: { strings: UiStrings["bill"] }) {
   const [outTok, setOutTok] = useState("500000");
   const [unitId, setUnitId] = useState<UnitId>(UNIT_KINDS[0]);
   const [qty, setQty] = useState("100");
-  const [state, setState] = useState<BillState>("idle");
   const [inTokError, setInTokError] = useState<string | null>(null);
   const [outTokError, setOutTokError] = useState<string | null>(null);
   const [qtyError, setQtyError] = useState<string | null>(null);
-  const [ledger, setLedger] = useState<Ledger | null>(null);
+  const buildTokLedger = useCallback((mid: string, inNum: number, outNum: number): Ledger | null => {
+    const bill = computeTokenBill(mid, inNum, outNum);
+    if (!bill) return null;
+    return {
+      title: strings.outputLabel,
+      usage: fill(strings.usageLine, { model: bill.model, input: formatNumber(inNum), output: formatNumber(outNum) }),
+      lines: bill.lines,
+      verifiedCount: bill.verifiedCount,
+      unverifiedCount: bill.unverifiedCount,
+      max: bill.max,
+      min: bill.min,
+    };
+  }, [strings]);
+  /** 首屏即出真实账单：按已填好的默认输入/输出 token 数在打开时就算好，不等点击。 */
+  const [ledger, setLedger] = useState<Ledger | null>(() =>
+    buildTokLedger(TOKEN_MODELS[0]?.id ?? "", Number("1000000"), Number("500000")),
+  );
+  const [state, setState] = useState<BillState>(ledger ? "success" : "idle");
   const [saveError, setSaveError] = useState(false);
   const resultRef = useRef<HTMLDivElement | null>(null);
+  const skipInitialScroll = useRef(ledger !== null);
 
   const submit = useCallback(() => {
     setSaveError(false);
@@ -62,17 +79,9 @@ export default function BillDesk({ strings }: { strings: UiStrings["bill"] }) {
       }
       setInTokError(null);
       setOutTokError(null);
-      const bill = computeTokenBill(modelId, inNum, outNum);
+      const bill = buildTokLedger(modelId, inNum, outNum);
       if (!bill) return;
-      setLedger({
-        title: strings.outputLabel,
-        usage: fill(strings.usageLine, { model: bill.model, input: formatNumber(inNum), output: formatNumber(outNum) }),
-        lines: bill.lines,
-        verifiedCount: bill.verifiedCount,
-        unverifiedCount: bill.unverifiedCount,
-        max: bill.max,
-        min: bill.min,
-      });
+      setLedger(bill);
       setState("success");
       return;
     }
@@ -105,6 +114,10 @@ export default function BillDesk({ strings }: { strings: UiStrings["bill"] }) {
   /** 结果渲染提交后再滚动：手机上把账单滚到视口顶部，桌面只做最小滚动。 */
   useEffect(() => {
     if (!ledger) return;
+    if (skipInitialScroll.current) {
+      skipInitialScroll.current = false;
+      return;
+    }
     resultRef.current?.scrollIntoView({
       block: matchMedia("(max-width: 640px)").matches ? "start" : "nearest",
       behavior: "auto",
