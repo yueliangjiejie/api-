@@ -231,6 +231,7 @@ export function DocumentPage({
                       const step = itemText(raw);
                       return (
                         <li key={j}>
+                          {step.title ? <strong>{step.title}</strong> : null}{" "}
                           <CopyText text={step.body} className="doc-item-text" />
                         </li>
                       );
