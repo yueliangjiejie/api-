@@ -17,6 +17,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 - 2026-12-02 · 首页首屏不许预置任何示例结果：token 数填进去才出账单，示例只放在下面 example 段。 — why: 平台规则「访客输入前结果区不摆做好的示例结果」与冻结文案 tool 段（先填两个数）一致；PRD 里「默认预填示例用量并直接出结果」的写法与它冲突，以后者为准。 (from run_ef5004c8-047-design)
 
 ## Product decisions
+- 2027-01-01 · 2026-12-31 · BillDesk 首屏在打开时就按已预填的默认输入/输出 token 数算出真实账单并显示（ledger 用 useState 初始化，state 初始 success，首次不滚动）。这更新了旧的「首页首屏不许预置任何示例结果」决定：那条禁的是访客输入为空时摆做好的假示例；输入已预填时按可见默认值算真结果是平台 post-launch 要求（A25），不算预置示例。 — why: 平台 re-check A25：工具打开时已填好 input/output token 却要点一下才出结果；已改为加载即算，dev 实测首屏 data-state=success 且账单非空、无页面错误。 (from run_e8edd9fa-bef)
 - 2026-12-03 · 中文站的标题走系统宋体（Songti SC / 思源宋体 / Noto Serif CJK / STSong），正文走系统黑体（PingFang SC / 思源黑体 / 微软雅黑），不把 Noto Serif SC / Noto Sans SC 写进 design_system 的字体栈。 — why: 本工作区近期站点已把 Noto Serif SC 用烂（撞 6 次）、Noto Sans SC 3 次；系统宋黑在没有网络字体时也能在 macOS / Windows / Android 上落成宋体或思源，标题的书卷感和正文的清晰度都保得住。 (from run_200ecd95-aaa-design)
 - 2026-12-02 · 免费比价在访客浏览器里按随页面打包的单价算完，付费只卖云端核价（专业版 $6/月 150 次、年付 $60、7 天包 $3 含 20 次）；免费结果完整、可存图、不加遮挡，绝不做免费云端试算。 — why: 站长指令「保留收费，换实现方式」，PRD 2.5 把免费那一半整体搬进浏览器，收费位置从展示位换到核价。 (from run_ef5004c8-047-design)
 
